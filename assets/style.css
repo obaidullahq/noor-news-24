@@ -13,4 +13,36 @@
 }
 .masthead {
   flex-wrap: wrap;
+} 
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 3px solid var(--gold);
+}
+
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  flex: 0 0 100%;
+  border-radius: 10px;
+}
+
+.brand {
+  justify-content: center;
+  width: 100%;
+  padding: 12px;
+  background: #f6f8f5;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+.headnote {
+  width: 100%;
+  text-align: center;
 }

@@ -2,43 +2,120 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOOR NEWS 24 - Admin</title>
-  <style>
-    body {
-      background: #f1f5f2;
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
-    .panel {
-      max-width: 500px;
-      margin: 30px auto;
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-    }
-    h2 { color: #087443; }
-    input, textarea, button {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin: 8px 0;
-    }
-    button {
-      background: #087443;
-      color: white;
-      border: 0;
-      border-radius: 6px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOOR NEWS 24 - Admin</title>
+<style>
+body{font-family:Arial;background:#edf3ed;margin:0;padding:18px}
+.panel{max-width:500px;margin:25px auto;background:white;padding:22px;border-radius:12px}
+h2{color:#087443;text-align:center}
+input,textarea,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:6px}
+input,textarea{border:1px solid #ccc}
+button{background:#087443;color:white;border:0;font-weight:bold}
+#dashboard{display:none}
+#message{color:#087443}
+</style>
 </head>
 <body>
-  <div class="panel">
-    <h2>NOOR NEWS 24</h2>
-    <h3>Admin Panel</h3>
-    <p>Admin Panel প্রস্তুত করা হচ্ছে।</p>
-    <p>Firebase সংযোগ পরবর্তী ধাপে যুক্ত হবে।</p>
-  </div>
+<div class="panel">
+<h2>NOOR NEWS 24</h2>
+<h3>Admin Login</h3>
+
+<div id="login">
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</div>
+
+<div id="dashboard">
+<h3>নতুন নিউজ প্রকাশ করুন</h3>
+<input id="author" placeholder="লেখকের নাম">
+<input id="title" placeholder="নিউজের শিরোনাম">
+<input id="category" placeholder="বিভাগ">
+<textarea id="content" rows="7" placeholder="নিউজের বিস্তারিত লিখুন"></textarea>
+<input id="imageUrl" placeholder="ছবির URL (ঐচ্ছিক)">
+<button id="publishBtn">নিউজ প্রকাশ করুন</button>
+<button id="logoutBtn">Logout</button>
+<p id="message"></p>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAxmo8flcBDdHBM3igdCqH0RxjTx4Npdqs",
+ authDomain: "chapai-noor-news-24.firebaseapp.com",
+ projectId: "chapai-noor-news-24",
+ storageBucket: "chapai-noor-news-24.firebasestorage.app",
+ messagingSenderId: "228001702623",
+ appId: "1:228001702623:web:0ae9082d1033edad35bf6a",
+ measurementId: "G-HSGSDB1J69"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+document.getElementById("loginBtn").onclick = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("email").value.trim(),
+   document.getElementById("password").value
+  );
+ } catch(error) {
+  message.textContent = "Login হয়নি: " + error.message;
+ }
+};
+
+onAuthStateChanged(auth, user => {
+ login.style.display = user ? "none" : "block";
+ dashboard.style.display = user ? "block" : "none";
+});
+
+document.getElementById("publishBtn").onclick = async () => {
+ const title = document.getElementById("title").value.trim();
+ const content = document.getElementById("content").value.trim();
+
+ if (!title || !content) {
+  message.textContent = "শিরোনাম ও বিস্তারিত লিখুন।";
+  return;
+ }
+
+ try {
+  await addDoc(collection(db, "news"), {
+   author: document.getElementById("author").value.trim(),
+   title: title,
+   category: document.getElementById("category").value.trim(),
+   content: content,
+   date: new Date().toISOString(),
+   imageUrl: document.getElementById("imageUrl").value.trim()
+  });
+
+  message.textContent = "নিউজ সফলভাবে প্রকাশিত হয়েছে!";
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  document.getElementById("imageUrl").value = "";
+ } catch(error) {
+  message.textContent = "প্রকাশ হয়নি: " + error.message;
+ }
+};
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+</script>
 </body>
 </html>

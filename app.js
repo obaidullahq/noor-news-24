@@ -1,11 +1,13 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
   getFirestore,
   collection,
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+// Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyAxmo8flcBDdHBM3igdCqH0RxjTx4Npdqs",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
@@ -16,9 +18,11 @@ const firebaseConfig = {
   measurementId: "G-HSGSDB1J69"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// News Categories
 const labels = {
   national: "জাতীয়",
   international: "আন্তর্জাতিক",
@@ -27,25 +31,30 @@ const labels = {
   entertainment: "বিনোদন"
 };
 
+// Bengali Category Support
 const aliases = {
   "জাতীয়": "national",
   "বাংলাদেশ": "national",
+  "চাঁপাইনবাবগঞ্জ": "national",
   "আন্তর্জাতিক": "international",
   "বিশ্ব": "international",
   "খেলাধুলা": "sports",
   "খেলা": "sports",
   "প্রযুক্তি": "technology",
-  "বিনোদন": "entertainment",
-  "চাঁপাইনবাবগঞ্জ": "national"
+  "বিনোদন": "entertainment"
 };
 
 function categoryOf(value) {
   const raw = String(value || "").trim();
-  return labels[raw] ? raw : (aliases[raw] || raw.toLowerCase());
+
+  if (labels[raw]) return raw;
+
+  return aliases[raw] || raw.toLowerCase();
 }
 
+// Secure HTML Output
 function escapeHTML(value) {
-  return String(value || "").replace(/[&<>"']/g, c => ({
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -54,86 +63,158 @@ function escapeHTML(value) {
   })[c]);
 }
 
-function card(n) {
-  const category = categoryOf(n.category);
-  const title = escapeHTML(n.title);
-  const content = escapeHTML(n.content);
-  const author = escapeHTML(n.author || "NOOR NEWS 24");
+// Date Formatting
+function formatDate(value) {
+  if (!value) return "";
 
-  const date = n.date
-    ? new Date(n.date).toLocaleDateString("bn-BD")
-    : "";
+  let date = value;
 
-  const image = /^https?:\/\//i.test(n.imageUrl || "")
-    ? `<img src="${escapeHTML(n.imageUrl)}" alt="${title}" style="width:100%;height:100%;object-fit:cover">`
-    : (labels[category] || "NEWS");
+  if (value && typeof value.toDate === "function") {
+    date = value.toDate();
+  } else {
+    date = new Date(value);
+  }
+
+  if (isNaN(date.getTime())) return "";
+
+  return date.toLocaleDateString("bn-BD");
+}
+
+// News Card
+function card(news) {
+  const category = categoryOf(news.category);
+  const title = escapeHTML(news.title);
+  const content = escapeHTML(news.content);
+  const author = escapeHTML(news.author || "CHAPAI NOOR NEWS 24");
+  const date = formatDate(news.date);
+
+  const imageURL = String(news.imageUrl || "").trim();
+
+  const image = /^https?:\/\//i.test(imageURL)
+    ? `<img src="${escapeHTML(imageURL)}"
+        alt="${title}"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover"
+        onerror="this.style.display='none'">`
+    : `<div class="no-image">CHAPAI NOOR NEWS 24</div>`;
 
   return `
     <article class="news-card">
-      <div class="thumb">${image}</div>
-      <div class="cardbody">
-        <span class="category">${labels[category] || "সংবাদ"}</span>
-        <h3>${title}</h3>
-        <p>${content.slice(0, 180)}${content.length > 180 ? "..." : ""}</p>
-        <div class="meta">${date} · ${author}</div>
+
+      <div class="thumb">
+        ${image}
       </div>
+
+      <div class="cardbody">
+
+        <span class="category">
+          ${labels[category] || "সংবাদ"}
+        </span>
+
+        <h3>${title}</h3>
+
+        <p>
+          ${content.slice(0, 180)}
+          ${content.length > 180 ? "..." : ""}
+        </p>
+
+        <div class="meta">
+          ${date} · ${author}
+        </div>
+
+      </div>
+
     </article>
   `;
 }
 
+// Render News
 function render(id, items) {
-  const el = document.getElementById(id);
-  if (!el) return;
+  const element = document.getElementById(id);
 
-  el.innerHTML = items.length
-    ? items.map(card).join("")
-    : "<p>এখনো কোনো সংবাদ প্রকাশিত হয়নি।</p>";
+  if (!element) return;
+
+  if (!items.length) {
+    element.innerHTML =
+      "<p>এখনো কোনো সংবাদ প্রকাশিত হয়নি।</p>";
+    return;
+  }
+
+  element.innerHTML = items.map(card).join("");
 }
 
+// Load Firebase News
 async function loadNews() {
+  const mainGrid = document.getElementById("news-grid");
+
+  if (mainGrid) {
+    mainGrid.innerHTML = "<p>সংবাদ লোড হচ্ছে...</p>";
+  }
+
   try {
-    const snapshot = await getDocs(collection(db, "news"));
+    const snapshot = await getDocs(
+      collection(db, "news")
+    );
 
     const all = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
     }));
 
-    all.sort((a, b) =>
-      new Date(b.date || 0) - new Date(a.date || 0)
-    );
+    // Latest News First
+    all.sort((a, b) => {
+      const dateA = a.date?.toDate
+        ? a.date.toDate().getTime()
+        : new Date(a.date || 0).getTime();
 
+      const dateB = b.date?.toDate
+        ? b.date.toDate().getTime()
+        : new Date(b.date || 0).getTime();
+
+      return dateB - dateA;
+    });
+
+    // Latest News
     render("news-grid", all.slice(0, 6));
 
+    // Category News
     Object.keys(labels).forEach(category => {
+      const filtered = all.filter(news =>
+        categoryOf(news.category) === category
+      );
+
       render(
         category + "-grid",
-        all.filter(n => categoryOf(n.category) === category).slice(0, 3)
+        filtered.slice(0, 3)
       );
     });
 
   } catch (error) {
     console.error("Firebase News Error:", error);
 
-    const grid = document.getElementById("news-grid");
-    if (grid) {
-      grid.innerHTML =
-        "<p>সংবাদ লোড হয়নি। Firebase Rules পরীক্ষা করুন।</p>";
+    if (mainGrid) {
+      mainGrid.innerHTML =
+        "<p>সংবাদ লোড হয়নি। Firebase Rules এবং Internet সংযোগ পরীক্ষা করুন।</p>";
     }
   }
 }
 
+// Today's Date
 const today = document.getElementById("today");
-const year = document.getElementById("year");
 
 if (today) {
-  today.textContent = new Intl.DateTimeFormat("bn-BD", {
-    dateStyle: "full"
-  }).format(new Date());
+  today.textContent = new Intl.DateTimeFormat(
+    "bn-BD",
+    { dateStyle: "full" }
+  ).format(new Date());
 }
+
+// Current Year
+const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+// Start Website
 loadNews();

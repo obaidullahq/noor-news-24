@@ -5,51 +5,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOOR NEWS 24 - Admin</title>
+
 <style>
-body{font-family:Arial;background:#edf3ed;margin:0;padding:18px}
-.panel{max-width:500px;margin:25px auto;background:white;padding:22px;border-radius:12px}
-h2{color:#087443;text-align:center}
-input,textarea,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:6px}
+body{
+ font-family:Arial,sans-serif;
+ background:#edf3ed;
+ margin:0;
+ padding:15px;
+}
+.panel{
+ max-width:600px;
+ margin:20px auto;
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 2px 10px #ccc;
+}
+h2,h3{color:#087443;text-align:center}
+input,textarea,button{
+ box-sizing:border-box;
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:6px;
+}
 input,textarea{border:1px solid #ccc}
-button{background:#087443;color:white;border:0;font-weight:bold}
+button{
+ background:#087443;
+ color:white;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
 #dashboard{display:none}
 #message{color:#087443}
+.news-item{
+ border:1px solid #ddd;
+ padding:13px;
+ margin:12px 0;
+ border-radius:8px;
+ overflow-wrap:anywhere;
+}
+.news-item h3{text-align:left}
+.delete{background:#c62828}
+.edit{background:#b8860b}
+.news-link{
+ display:block;
+ color:#087443;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
 </style>
 </head>
+
 <body>
+
 <div class="panel">
+
 <h2>NOOR NEWS 24</h2>
-<h3>Admin Login</h3>
+<p style="text-align:center">Admin Dashboard</p>
 
 <div id="login">
+<h3>Admin Login</h3>
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
 </div>
 
 <div id="dashboard">
+
 <h3>নতুন নিউজ প্রকাশ করুন</h3>
+
 <input id="author" placeholder="লেখকের নাম">
 <input id="title" placeholder="নিউজের শিরোনাম">
 <input id="category" placeholder="বিভাগ">
-<textarea id="content" rows="7" placeholder="নিউজের বিস্তারিত লিখুন"></textarea>
+
+<textarea id="content" rows="7"
+placeholder="নিউজের বিস্তারিত লিখুন"></textarea>
+
 <input id="imageUrl" placeholder="ছবির URL (ঐচ্ছিক)">
+
 <button id="publishBtn">নিউজ প্রকাশ করুন</button>
-<button id="logoutBtn">Logout</button>
+
 <p id="message"></p>
+
+<hr>
+
+<h3>প্রকাশিত নিউজের তালিকা</h3>
+
+<button id="refreshBtn">নিউজ তালিকা Refresh করুন</button>
+
+<div id="newsList">নিউজ লোড হচ্ছে...</div>
+
+<button id="logoutBtn" style="background:#555">
+Logout
+</button>
+
 </div>
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore, collection, addDoc
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ query,
+ orderBy,
+ doc,
+ updateDoc,
+ deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -69,6 +145,7 @@ const db = getFirestore(app);
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
+const newsList = document.getElementById("newsList");
 
 document.getElementById("loginBtn").onclick = async () => {
  try {
@@ -82,40 +159,164 @@ document.getElementById("loginBtn").onclick = async () => {
  }
 };
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
  login.style.display = user ? "none" : "block";
  dashboard.style.display = user ? "block" : "none";
+
+ if(user){
+  await loadNews();
+ }
 });
 
+async function loadNews(){
+
+ newsList.textContent = "নিউজ লোড হচ্ছে...";
+
+ try {
+
+  const q = query(
+   collection(db,"news"),
+   orderBy("date","desc")
+  );
+
+  const snapshot = await getDocs(q);
+
+  newsList.replaceChildren();
+
+  if(snapshot.empty){
+   newsList.textContent = "এখনো কোনো নিউজ পাওয়া যায়নি।";
+   return;
+  }
+
+  snapshot.forEach(item => {
+
+   const data = item.data();
+
+   const card = document.createElement("div");
+   card.className = "news-item";
+
+   const heading = document.createElement("h3");
+   heading.textContent = data.title || "শিরোনাম নেই";
+
+   const category = document.createElement("p");
+   category.textContent = "বিভাগ: " + (data.category || "");
+
+   const author = document.createElement("p");
+   author.textContent = "লেখক: " + (data.author || "");
+
+   const link = document.createElement("a");
+   link.className = "news-link";
+   link.href = "./news.html?id=" + encodeURIComponent(item.id);
+   link.textContent = "নিউজের আলাদা লিংক খুলুন";
+
+   const editBtn = document.createElement("button");
+   editBtn.className = "edit";
+   editBtn.textContent = "Edit নিউজ";
+
+   editBtn.onclick = async () => {
+
+    const newTitle = prompt("নতুন শিরোনাম:",data.title || "");
+    if(newTitle === null) return;
+
+    const newContent = prompt("নতুন বিস্তারিত:",data.content || "");
+    if(newContent === null) return;
+
+    try{
+     await updateDoc(doc(db,"news",item.id),{
+      title:newTitle.trim(),
+      content:newContent.trim()
+     });
+
+     message.textContent = "নিউজ আপডেট হয়েছে!";
+     await loadNews();
+
+    }catch(error){
+     message.textContent = "Edit হয়নি: " + error.message;
+    }
+   };
+
+   const deleteBtn = document.createElement("button");
+   deleteBtn.className = "delete";
+   deleteBtn.textContent = "Delete নিউজ";
+
+   deleteBtn.onclick = async () => {
+
+    if(!confirm("আপনি কি এই নিউজটি মুছে ফেলতে চান?")) return;
+
+    try{
+     await deleteDoc(doc(db,"news",item.id));
+     message.textContent = "নিউজ মুছে ফেলা হয়েছে!";
+     await loadNews();
+
+    }catch(error){
+     message.textContent = "Delete হয়নি: " + error.message;
+    }
+   };
+
+   card.append(
+    heading,
+    category,
+    author,
+    link,
+    editBtn,
+    deleteBtn
+   );
+
+   newsList.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  newsList.textContent =
+   "নিউজ লোড হয়নি: " + error.message;
+
+ }
+}
+
 document.getElementById("publishBtn").onclick = async () => {
+
  const title = document.getElementById("title").value.trim();
  const content = document.getElementById("content").value.trim();
 
- if (!title || !content) {
+ if(!title || !content){
   message.textContent = "শিরোনাম ও বিস্তারিত লিখুন।";
   return;
  }
 
- try {
-  await addDoc(collection(db, "news"), {
-   author: document.getElementById("author").value.trim(),
-   title: title,
-   category: document.getElementById("category").value.trim(),
-   content: content,
-   date: new Date().toISOString(),
-   imageUrl: document.getElementById("imageUrl").value.trim()
+ try{
+
+  await addDoc(collection(db,"news"),{
+
+   author:document.getElementById("author").value.trim(),
+   title:title,
+   category:document.getElementById("category").value.trim(),
+   content:content,
+   date:new Date().toISOString(),
+   imageUrl:document.getElementById("imageUrl").value.trim()
+
   });
 
   message.textContent = "নিউজ সফলভাবে প্রকাশিত হয়েছে!";
+
   document.getElementById("title").value = "";
   document.getElementById("content").value = "";
   document.getElementById("imageUrl").value = "";
- } catch(error) {
+
+  await loadNews();
+
+ }catch(error){
+
   message.textContent = "প্রকাশ হয়নি: " + error.message;
+
  }
 };
 
+document.getElementById("refreshBtn").onclick = loadNews;
+
 document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
 </script>
+
 </body>
 </html>

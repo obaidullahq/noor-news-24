@@ -112,6 +112,9 @@ function card(news) {
         </span>
 
         <h3>${title}</h3>
+        <a href="?news=${encodeURIComponent(news.id)}" class="read-more">
+  বিস্তারিত পড়ুন
+</a>
 
         <p>
           ${content}

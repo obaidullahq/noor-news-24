@@ -114,8 +114,7 @@ function card(news) {
         <h3>${title}</h3>
 
         <p>
-          ${content.slice(0, 180)}
-          ${content.length > 180 ? "..." : ""}
+          ${content}
         </p>
 
         <div class="meta">

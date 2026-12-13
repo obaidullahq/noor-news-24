@@ -10,114 +10,300 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#222;line-height:1.8}
-header{background:#075b38;color:#fff;padding:12px;text-align:center;border-bottom:4px solid #d6ad35}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7f5;
+ color:#222;
+ line-height:1.8;
+}
+header{
+ background:#075b38;
+ color:white;
+ padding:12px;
+ text-align:center;
+ border-bottom:4px solid #d6ad35;
+}
 header h2{margin:0;font-size:22px}
 header p{margin:2px 0;color:#f5d875}
 .container{max-width:900px;margin:18px auto;padding:15px}
-.back{display:inline-block;background:#d6ad35;color:#222;text-decoration:none;padding:8px 15px;border-radius:5px;margin-bottom:12px}
-.article{background:#fff;padding:22px;border-radius:10px;box-shadow:0 2px 12px #00000012}
-.category{display:inline-block;background:#075b38;color:#fff;padding:3px 12px;border-radius:4px;font-size:13px}
-h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
-.meta{color:#777;font-size:13px;border-bottom:1px solid #eee;padding-bottom:12px}
-.cover{width:100%;max-height:450px;object-fit:contain;border-radius:8px;margin:12px 0}
-.content{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
-.actions button{border:0;padding:11px 14px;border-radius:6px;color:#fff;background:#075b38;font-size:14px;cursor:pointer;flex:1 1 40%;min-height:44px}
+.back{
+ display:inline-block;
+ background:#d6ad35;
+ color:#222;
+ text-decoration:none;
+ padding:8px 15px;
+ border-radius:5px;
+ margin-bottom:12px;
+}
+.article{
+ background:white;
+ padding:22px;
+ border-radius:10px;
+ box-shadow:0 2px 12px #00000012;
+}
+.category{
+ display:inline-block;
+ background:#075b38;
+ color:white;
+ padding:3px 12px;
+ border-radius:4px;
+ font-size:13px;
+}
+h1{
+ font-size:27px;
+ line-height:1.5;
+ color:#123d2b;
+ margin:12px 0;
+}
+.meta{
+ color:#777;
+ font-size:13px;
+ border-bottom:1px solid #eee;
+ padding-bottom:12px;
+}
+.cover{
+ width:100%;
+ max-height:450px;
+ object-fit:contain;
+ border-radius:8px;
+ margin:12px 0;
+}
+.content{
+ font-size:18px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:25px;
+}
+.actions button{
+ border:0;
+ padding:11px 14px;
+ border-radius:6px;
+ color:white;
+ background:#075b38;
+ font-size:14px;
+ cursor:pointer;
+ flex:1 1 40%;
+ min-height:44px;
+}
 .pdf{background:#bd3030!important}
 .facebook{background:#1877f2!important}
 .whatsapp{background:#168b45!important}
 #message{margin-top:12px;color:#075b38;font-size:14px}
 #qrcode{margin-top:20px;text-align:center}
 #qr img{max-width:150px}
-#status{background:#fff;padding:20px;border-radius:8px;text-align:center}
+#status{
+ background:white;
+ padding:20px;
+ border-radius:8px;
+ text-align:center;
+}
 .print-sheet{display:none}
 
 @media print{
-@page{size:A4;margin:12mm}
-body{background:#fff!important;color:#222}
-header,.back,.actions,#qrcode,#message,#status{display:none!important}
-.container{margin:0!important;padding:0!important;max-width:100%!important}
-.article{display:none!important}
-.print-sheet{display:block!important;color:#222;font-family:Arial,sans-serif}
-.print-masthead{display:flex;align-items:center;justify-content:center;border-bottom:3px solid #d6ad35;padding:0 0 10px;margin-bottom:12px}
-.print-logo{display:block;width:100%;max-height:100px;object-fit:contain;object-position:left center}
-.print-meta{display:flex;justify-content:space-between;gap:10px;background:#f0f2ef;padding:7px 10px;border-radius:5px;font-size:11pt;margin-bottom:14px}
-.print-category{display:inline-block;background:#075b38;color:#fff;padding:3px 10px;border-radius:4px;font-size:10pt;margin-bottom:8px}
-.print-title{font-size:22pt;line-height:1.45;color:#06432f;margin:5px 0 12px;border-bottom:3px solid #d6ad35;padding-bottom:9px}
-.print-meta2{font-size:10pt;color:#555;margin-bottom:12px}
-.print-top{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:start;margin:10px 0 16px;break-inside:avoid}
-.print-photo{width:100%;height:auto;max-height:270px;object-fit:contain;border:1px solid #075b38;padding:3px}
-.print-intro{font-size:12pt;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.print-body{font-size:12pt;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
-.print-footer{margin-top:22px;padding:10px;text-align:center;background:#06432f;color:#f7e6a6;border-top:3px solid #d6ad35;font-size:11pt}
+ @page{
+  size:A4 portrait;
+  margin:8mm;
+ }
+ html,body{
+  margin:0!important;
+  padding:0!important;
+  background:white!important;
+  color:#222!important;
+  font-family:Arial,sans-serif;
+ }
+ header,footer,.back,.actions,#qrcode,#message,#status{
+  display:none!important;
+ }
+ .container{
+  margin:0!important;
+  padding:0!important;
+  max-width:100%!important;
+ }
+ .article{display:none!important}
+ .print-sheet{
+  display:block!important;
+  width:100%;
+  height:277mm;
+  overflow:hidden;
+  padding:5mm;
+  border:1px solid #075b38;
+  background:white;
+  color:#222;
+  font-family:Arial,sans-serif;
+  transform-origin:top left;
+ }
+ .print-masthead{
+  text-align:center;
+  border-bottom:4px double #075b38;
+  padding-bottom:7px;
+  margin-bottom:8px;
+ }
+ .print-logo{
+  display:block;
+  width:100%;
+  height:65px;
+  object-fit:contain;
+ }
+ .print-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:9pt;
+  padding:6px 8px;
+  background:#edf4ef!important;
+  border-bottom:1px solid #d6ad35;
+  margin-bottom:9px;
+ }
+ .print-category{
+  display:inline-block;
+  background:#075b38!important;
+  color:white!important;
+  padding:3px 9px;
+  font-size:9pt;
+  margin-bottom:5px;
+ }
+ .print-title{
+  font-size:21pt;
+  line-height:1.35;
+  color:#06432f!important;
+  margin:5px 0;
+  padding-bottom:8px;
+  border-bottom:2px solid #d6ad35;
+ }
+ .print-meta2{
+  font-size:9pt;
+  color:#555;
+  margin:7px 0;
+ }
+ .print-top{
+  display:grid;
+  grid-template-columns:40% 1fr;
+  gap:12px;
+  align-items:start;
+  margin:8px 0 12px;
+ }
+ .print-photo{
+  width:100%;
+  max-height:170px;
+  object-fit:contain;
+  border:1px solid #d6ad35;
+  padding:3px;
+ }
+ .print-intro{
+  font-size:10pt;
+  line-height:1.5;
+  text-align:justify;
+  overflow-wrap:anywhere;
+ }
+ .print-body{
+  column-count:2;
+  column-gap:16px;
+  column-rule:1px solid #ddd;
+  font-size:9.5pt;
+  line-height:1.55;
+  text-align:justify;
+  overflow-wrap:anywhere;
+ }
+ .print-footer{
+  margin-top:12px;
+  padding:7px;
+  text-align:center;
+  background:#06432f!important;
+  color:#f7e6a6!important;
+  border-top:3px solid #d6ad35;
+  font-size:9pt;
+ }
 }
 @media(max-width:600px){
-h1{font-size:21px}
-.content{font-size:17px}
-.article{padding:14px}
+ h1{font-size:21px}
+ .content{font-size:17px}
+ .article{padding:14px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<h2>CHAPAI NOOR NEWS 24</h2>
-<p>সত্যের পথে, সংবাদের সাথে</p>
+ <h2>CHAPAI NOOR NEWS 24</h2>
+ <p>সত্যের পথে, সংবাদের সাথে</p>
 </header>
 
 <div class="container">
-<a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
-<div id="status">সংবাদ লোড হচ্ছে...</div>
+ <a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
+ <div id="status">সংবাদ লোড হচ্ছে...</div>
 
-<article class="article" id="article" style="display:none">
-<span class="category" id="category"></span>
-<h1 id="title"></h1>
-<div class="meta"><span id="date"></span> | <span id="author"></span></div>
-<img id="cover" class="cover" style="display:none" alt="সংবাদের ছবি">
-<div class="content" id="content"></div>
+ <article class="article" id="article" style="display:none">
+  <span class="category" id="category"></span>
+  <h1 id="title"></h1>
+  <div class="meta">
+   <span id="date"></span> | <span id="author"></span>
+  </div>
+  <img id="cover" class="cover" style="display:none" alt="সংবাদের ছবি">
+  <div class="content" id="content"></div>
 
-<div class="actions">
-<button type="button" id="printBtn">🖨️ Print Copy</button>
-<button type="button" class="pdf" id="pdfBtn">📄 PDF Save</button>
-<button type="button" class="facebook" id="facebookBtn">Facebook</button>
-<button type="button" class="whatsapp" id="whatsappBtn">WhatsApp</button>
-<button type="button" id="shareBtn">🔗 লিংক শেয়ার</button>
-</div>
+  <div class="actions">
+   <button type="button" id="printBtn">🖨️ Print Copy</button>
+   <button type="button" class="pdf" id="pdfBtn">📄 PDF Save</button>
+   <button type="button" class="facebook" id="facebookBtn">Facebook</button>
+   <button type="button" class="whatsapp" id="whatsappBtn">WhatsApp</button>
+   <button type="button" id="shareBtn">🔗 লিংক শেয়ার</button>
+  </div>
 
-<div id="message" aria-live="polite"></div>
-<div id="qrcode"><p>এই সংবাদের QR কোড</p><div id="qr"></div></div>
-</article>
+  <div id="message" aria-live="polite"></div>
+  <div id="qrcode">
+   <p>এই সংবাদের QR কোড</p>
+   <div id="qr"></div>
+  </div>
+ </article>
 
-<section class="print-sheet" id="printSheet">
-<div class="print-masthead">
-<img class="print-logo" src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai-noor-news24-logo-1.png" alt="CHAPAI NOOR NEWS 24 Logo">
-</div>
-<div class="print-meta">
-<span id="pDate"></span>
-<span>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</span>
-</div>
-<span class="print-category" id="pCategory"></span>
-<h1 class="print-title" id="pTitle"></h1>
-<div class="print-meta2"><span id="pAuthor"></span></div>
-<div class="print-top">
-<div id="pPhotoWrap" style="display:none">
-<img id="pPhoto" class="print-photo" alt="সংবাদের ছবি">
-</div>
-<div class="print-intro" id="pIntro"></div>
-</div>
-<div class="print-body" id="pBody"></div>
-<div class="print-footer">সত্যের পথে, সংবাদের সাথে<br><b>CHAPAI NOOR NEWS 24</b></div>
-</section>
+ <section class="print-sheet" id="printSheet">
+  <div class="print-masthead">
+   <img class="print-logo"
+    src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai-noor-news24-logo-1.png"
+    alt="CHAPAI NOOR NEWS 24 Logo">
+  </div>
+
+  <div class="print-meta">
+   <span id="pDate"></span>
+   <span>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</span>
+  </div>
+
+  <span class="print-category" id="pCategory"></span>
+  <h1 class="print-title" id="pTitle"></h1>
+  <div class="print-meta2" id="pAuthor"></div>
+
+  <div class="print-top">
+   <div id="pPhotoWrap" style="display:none">
+    <img id="pPhoto" class="print-photo" alt="সংবাদের ছবি">
+   </div>
+   <div class="print-intro" id="pIntro"></div>
+  </div>
+
+  <div class="print-body" id="pBody"></div>
+
+  <div class="print-footer">
+   সত্যের পথে, সংবাদের সাথে<br>
+   <b>CHAPAI NOOR NEWS 24</b>
+  </div>
+ </section>
 </div>
 
 <footer style="background:#075b38;color:white;text-align:center;padding:15px;margin-top:25px;border-top:3px solid #d6ad35">
-© 2026 CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
+ © 2026 CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
 </footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {getFirestore,doc,getDoc}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAxmo8flcBDdHBM3igdqC0HrxjTx4Npdqs",
@@ -131,8 +317,10 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+
 const newsId=new URLSearchParams(location.search).get("news");
 const $=id=>document.getElementById(id);
+
 const statusBox=$("status");
 const article=$("article");
 const message=$("message");
@@ -141,14 +329,15 @@ function formatDate(value){
  if(!value)return "তারিখ উল্লেখ নেই";
  const date=value.toDate?value.toDate():new Date(value);
  if(isNaN(date.getTime()))return "তারিখ উল্লেখ নেই";
- return date.toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
+ return date.toLocaleDateString("bn-BD",{
+  year:"numeric",month:"long",day:"numeric"
+ });
 }
 
 function showMessage(text){
  message.textContent=text;
 }
 
-// পুরোনো URL এবং নতুন গ্যালারির ছবি—দুটিই গ্রহণ করবে।
 function validImage(value){
  return typeof value==="string" && (
   /^https?:\/\//i.test(value) ||
@@ -195,10 +384,8 @@ async function loadArticle(){
   $("author").textContent=author;
   $("content").textContent=body;
 
-  // নিউজের ছবির জন্য
   showImage(imageURL);
 
-  // Print ও PDF-এর জন্য
   $("pTitle").textContent=title;
   $("pCategory").textContent=category;
   $("pDate").textContent="প্রকাশিত: "+dateText;
@@ -214,7 +401,8 @@ async function loadArticle(){
   document.title=title+" | CHAPAI NOOR NEWS 24";
 
   const qrImg=document.createElement("img");
-  qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(location.href);
+  qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+
+   encodeURIComponent(location.href);
   qrImg.alt="সংবাদের QR কোড";
   $("qr").appendChild(qrImg);
 
@@ -225,7 +413,8 @@ async function loadArticle(){
 }
 
 function printNews(){
- const images=Array.from($("printSheet").querySelectorAll("img"));
+ const sheet=$("printSheet");
+ const images=Array.from(sheet.querySelectorAll("img"));
 
  Promise.all(images.map(img=>{
   if(!img.src||img.complete)return Promise.resolve();
@@ -233,18 +422,25 @@ function printNews(){
    img.onload=resolve;
    img.onerror=resolve;
   });
- })).then(()=>window.print());
+ })).then(()=>{
+  window.print();
+ });
 }
 
 $("printBtn").addEventListener("click",printNews);
 $("pdfBtn").addEventListener("click",printNews);
 
 $("facebookBtn").addEventListener("click",()=>{
- window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank");
+ window.open(
+  "https://www.facebook.com/sharer/sharer.php?u="+
+  encodeURIComponent(location.href),"_blank"
+ );
 });
 
 $("whatsappBtn").addEventListener("click",()=>{
- const text=encodeURIComponent($("title").textContent+"\n"+location.href);
+ const text=encodeURIComponent(
+  $("title").textContent+"\n"+location.href
+ );
  window.open("https://wa.me/?text="+text,"_blank");
 });
 
@@ -253,9 +449,15 @@ $("shareBtn").addEventListener("click",async()=>{
 
  if(navigator.share){
   try{
-   await navigator.share({title,text:"CHAPAI NOOR NEWS 24",url:location.href});
+   await navigator.share({
+    title,
+    text:"CHAPAI NOOR NEWS 24",
+    url:location.href
+   });
   }catch(error){
-   if(error.name!=="AbortError")showMessage("শেয়ার করা যায়নি। লিংক: "+location.href);
+   if(error.name!=="AbortError"){
+    showMessage("শেয়ার করা যায়নি। লিংক: "+location.href);
+   }
   }
  }else{
   try{

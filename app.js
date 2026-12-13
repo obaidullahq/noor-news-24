@@ -4,7 +4,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getFirestore,
   collection,
-  getDocs
+  onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Firebase Configuration
@@ -44,7 +44,9 @@ const aliases = {
 
 function categoryOf(value) {
   const raw = String(value || "").trim();
+
   if (labels[raw]) return raw;
+
   return aliases[raw] || raw.toLowerCase();
 }
 
@@ -63,13 +65,14 @@ function formatDate(value) {
 
   let date = value;
 
-  if (value && typeof value.toDate === "function") {
+  if (typeof value.toDate === "function") {
     date = value.toDate();
   } else {
     date = new Date(value);
   }
 
   if (isNaN(date.getTime())) return "";
+
   return date.toLocaleDateString("bn-BD");
 }
 
@@ -78,9 +81,11 @@ function card(news) {
   const category = categoryOf(news.category);
   const title = escapeHTML(news.title);
   const content = escapeHTML(news.content);
+
   const author = escapeHTML(
     news.author || "CHAPAI NOOR NEWS 24"
   );
+
   const date = formatDate(news.date);
 
   const imageURL = String(news.imageUrl || "").trim();
@@ -149,6 +154,7 @@ window.toggleNews = function(button) {
 // Render News
 function render(id, items) {
   const element = document.getElementById(id);
+
   if (!element) return;
 
   if (!items.length) {
@@ -160,52 +166,125 @@ function render(id, items) {
   element.innerHTML = items.map(card).join("");
 }
 
-// Load Firebase News
-async function loadNews() {
+// Breaking News System
+let breakingNews = [];
+let breakingIndex = 0;
+let breakingTimer = null;
+
+const breakingText = document.querySelector(
+  ".breaking span"
+);
+
+function showBreakingNews() {
+  if (!breakingText) return;
+
+  if (!breakingNews.length) {
+    breakingText.textContent =
+      "দেশ ও বিশ্বের সর্বশেষ সংবাদ জানতে আমাদের সঙ্গে থাকুন।";
+    return;
+  }
+
+  breakingText.style.opacity = "0";
+
+  setTimeout(() => {
+    const news = breakingNews[breakingIndex];
+
+    breakingText.textContent =
+      news.title || "সর্বশেষ সংবাদ";
+
+    breakingText.style.opacity = "1";
+
+    breakingIndex =
+      (breakingIndex + 1) % breakingNews.length;
+
+  }, 250);
+}
+
+function startBreakingNews(newsList) {
+  breakingNews = newsList.filter(
+    news => String(news.title || "").trim()
+  );
+
+  breakingIndex = 0;
+
+  if (breakingTimer) {
+    clearInterval(breakingTimer);
+  }
+
+  showBreakingNews();
+
+  breakingTimer = setInterval(
+    showBreakingNews,
+    7000
+  );
+}
+
+// Load and Automatically Update Firebase News
+function startNews() {
   const mainGrid = document.getElementById("news-grid");
 
   if (mainGrid) {
     mainGrid.innerHTML = "<p>সংবাদ লোড হচ্ছে...</p>";
   }
 
-  try {
-    const snapshot = await getDocs(collection(db, "news"));
+  onSnapshot(
+    collection(db, "news"),
 
-    const all = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+    snapshot => {
 
-    all.sort((a, b) => {
-      const dateA = a.date?.toDate
-        ? a.date.toDate().getTime()
-        : new Date(a.date || 0).getTime();
+      const all = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
 
-      const dateB = b.date?.toDate
-        ? b.date.toDate().getTime()
-        : new Date(b.date || 0).getTime();
+      all.sort((a, b) => {
+        const dateA = a.date?.toDate
+          ? a.date.toDate().getTime()
+          : new Date(a.date || 0).getTime();
 
-      return dateB - dateA;
-    });
+        const dateB = b.date?.toDate
+          ? b.date.toDate().getTime()
+          : new Date(b.date || 0).getTime();
 
-    render("news-grid", all.slice(0, 6));
+        return dateB - dateA;
+      });
 
-    Object.keys(labels).forEach(category => {
-      const filtered = all.filter(news =>
-        categoryOf(news.category) === category
-      );
+      // Update Breaking News
+      startBreakingNews(all);
 
-      render(category + "-grid", filtered.slice(0, 3));
-    });
+      // Latest News
+      render("news-grid", all.slice(0, 6));
 
-  } catch (error) {
-    console.error("Firebase News Error:", error);
+      // Category News
+      Object.keys(labels).forEach(category => {
 
-    if (mainGrid) {
-      mainGrid.innerHTML =
-        "<p>সংবাদ লোড হয়নি। Firebase Rules এবং Internet সংযোগ পরীক্ষা করুন।</p>";
+        const filtered = all.filter(news =>
+          categoryOf(news.category) === category
+        );
+
+        render(
+          category + "-grid",
+          filtered.slice(0, 3)
+        );
+
+      });
+
+    },
+
+    error => {
+      console.error("Firebase News Error:", error);
+
+      if (mainGrid) {
+        mainGrid.innerHTML =
+          "<p>সংবাদ লোড হয়নি। Firebase Rules এবং Internet সংযোগ পরীক্ষা করুন।</p>";
+      }
+
+      if (breakingText) {
+        breakingText.textContent =
+          "সংবাদ লোড করা যাচ্ছে না।";
+      }
     }
-  }
+  );
 }
 
 // Today's Date
@@ -226,4 +305,4 @@ if (year) {
 }
 
 // Start Website
-loadNews();
+startNews();

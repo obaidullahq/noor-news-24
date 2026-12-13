@@ -271,9 +271,10 @@ main { padding-top:18px; }
   font-size:16px;
   line-height:1.8;
   overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
 
-/* সংবাদ কার্ডে মাত্র দুই লাইন */
+/* প্রথমে মাত্র দুই লাইন দেখাবে */
 .news-card .news-summary {
   display:-webkit-box;
   -webkit-line-clamp:2;
@@ -283,16 +284,27 @@ main { padding-top:18px; }
   margin:8px 0;
 }
 
+/* বিস্তারিত চাপলে সম্পূর্ণ সংবাদ দেখাবে */
+.news-card .news-summary.expanded {
+  display:block;
+  -webkit-line-clamp:unset;
+  -webkit-box-orient:initial;
+  overflow:visible;
+}
+
 .read-more {
   display:inline-block;
   background:var(--green);
   color:white;
   text-decoration:none;
+  border:0;
   padding:8px 15px;
   border-radius:6px;
   font-size:15px;
   font-weight:600;
   margin:5px 0 12px;
+  cursor:pointer;
+  font-family:inherit;
 }
 
 .read-more:hover {

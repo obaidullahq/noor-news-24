@@ -21,7 +21,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// News Categories
+// Categories
 const labels = {
   national: "জাতীয়",
   international: "আন্তর্জাতিক",
@@ -63,13 +63,9 @@ function escapeHTML(value) {
 function formatDate(value) {
   if (!value) return "";
 
-  let date = value;
-
-  if (typeof value.toDate === "function") {
-    date = value.toDate();
-  } else {
-    date = new Date(value);
-  }
+  let date = typeof value.toDate === "function"
+    ? value.toDate()
+    : new Date(value);
 
   if (isNaN(date.getTime())) return "";
 
@@ -78,17 +74,22 @@ function formatDate(value) {
 
 // News Card
 function card(news) {
+
   const category = categoryOf(news.category);
   const title = escapeHTML(news.title);
-  const content = escapeHTML(news.content);
+  const content = escapeHTML(
+    news.content || news.description || ""
+  );
 
   const author = escapeHTML(
-    news.author || "CHAPAI NOOR NEWS 24"
+    news.author || news.writer || "CHAPAI NOOR NEWS 24"
   );
 
   const date = formatDate(news.date);
 
-  const imageURL = String(news.imageUrl || "").trim();
+  const imageURL = String(
+    news.imageUrl || news.image || ""
+  ).trim();
 
   const image = /^https?:\/\//i.test(imageURL)
     ? `<img src="${escapeHTML(imageURL)}"
@@ -97,6 +98,10 @@ function card(news) {
         style="width:100%;height:100%;object-fit:cover"
         onerror="this.style.display='none'">`
     : `<div class="no-image">CHAPAI NOOR NEWS 24</div>`;
+
+  // Individual News URL
+  const newsLink =
+    "news.html?news=" + encodeURIComponent(news.id);
 
   return `
     <article class="news-card">
@@ -115,12 +120,10 @@ function card(news) {
 
         <p class="news-summary">${content}</p>
 
-        <button type="button"
-          class="read-more"
-          aria-expanded="false"
-          onclick="toggleNews(this)">
-          বিস্তারিত পড়ুন
-        </button>
+        <a class="read-more"
+           href="${newsLink}">
+           বিস্তারিত পড়ুন →
+        </a>
 
         <div class="meta">
           ${date} · ${author}
@@ -132,27 +135,9 @@ function card(news) {
   `;
 }
 
-// Expand and Collapse News
-window.toggleNews = function(button) {
-  const cardBody = button.closest(".cardbody");
-  const summary = cardBody.querySelector(".news-summary");
-
-  const isExpanded =
-    button.getAttribute("aria-expanded") === "true";
-
-  if (isExpanded) {
-    summary.classList.remove("expanded");
-    button.textContent = "বিস্তারিত পড়ুন";
-    button.setAttribute("aria-expanded", "false");
-  } else {
-    summary.classList.add("expanded");
-    button.textContent = "সংক্ষেপে দেখুন";
-    button.setAttribute("aria-expanded", "true");
-  }
-};
-
 // Render News
 function render(id, items) {
+
   const element = document.getElementById(id);
 
   if (!element) return;
@@ -166,7 +151,7 @@ function render(id, items) {
   element.innerHTML = items.map(card).join("");
 }
 
-// Breaking News System
+// Breaking News
 let breakingNews = [];
 let breakingIndex = 0;
 let breakingTimer = null;
@@ -176,6 +161,7 @@ const breakingText = document.querySelector(
 );
 
 function showBreakingNews() {
+
   if (!breakingText) return;
 
   if (!breakingNews.length) {
@@ -187,6 +173,7 @@ function showBreakingNews() {
   breakingText.style.opacity = "0";
 
   setTimeout(() => {
+
     const news = breakingNews[breakingIndex];
 
     breakingText.textContent =
@@ -201,6 +188,7 @@ function showBreakingNews() {
 }
 
 function startBreakingNews(newsList) {
+
   breakingNews = newsList.filter(
     news => String(news.title || "").trim()
   );
@@ -219,8 +207,9 @@ function startBreakingNews(newsList) {
   );
 }
 
-// Load and Automatically Update Firebase News
+// Load Firebase News
 function startNews() {
+
   const mainGrid = document.getElementById("news-grid");
 
   if (mainGrid) {
@@ -237,7 +226,9 @@ function startNews() {
         ...item.data()
       }));
 
+      // Latest First
       all.sort((a, b) => {
+
         const dateA = a.date?.toDate
           ? a.date.toDate().getTime()
           : new Date(a.date || 0).getTime();
@@ -249,7 +240,7 @@ function startNews() {
         return dateB - dateA;
       });
 
-      // Update Breaking News
+      // Breaking News
       startBreakingNews(all);
 
       // Latest News
@@ -272,17 +263,19 @@ function startNews() {
     },
 
     error => {
+
       console.error("Firebase News Error:", error);
 
       if (mainGrid) {
         mainGrid.innerHTML =
-          "<p>সংবাদ লোড হয়নি। Firebase Rules এবং Internet সংযোগ পরীক্ষা করুন।</p>";
+          "<p>সংবাদ লোড হয়নি। Firebase Rules এবং Internet পরীক্ষা করুন।</p>";
       }
 
       if (breakingText) {
         breakingText.textContent =
           "সংবাদ লোড করা যাচ্ছে না।";
       }
+
     }
   );
 }
@@ -304,5 +297,5 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// Start Website
+// Start
 startNews();

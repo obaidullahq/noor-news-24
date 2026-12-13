@@ -18,7 +18,6 @@ const firebaseConfig = {
   measurementId: "G-HSGSDB1J69"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
@@ -31,7 +30,6 @@ const labels = {
   entertainment: "বিনোদন"
 };
 
-// Bengali Category Support
 const aliases = {
   "জাতীয়": "national",
   "বাংলাদেশ": "national",
@@ -44,16 +42,12 @@ const aliases = {
   "বিনোদন": "entertainment"
 };
 
-// Category Function
 function categoryOf(value) {
   const raw = String(value || "").trim();
-
   if (labels[raw]) return raw;
-
   return aliases[raw] || raw.toLowerCase();
 }
 
-// Secure HTML Output
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -64,7 +58,6 @@ function escapeHTML(value) {
   })[c]);
 }
 
-// Date Formatting
 function formatDate(value) {
   if (!value) return "";
 
@@ -77,7 +70,6 @@ function formatDate(value) {
   }
 
   if (isNaN(date.getTime())) return "";
-
   return date.toLocaleDateString("bn-BD");
 }
 
@@ -116,16 +108,16 @@ function card(news) {
 
         <h3>${title}</h3>
 
-        <p>${content}</p>
-
-        <div class="meta">
-          ${date} · ${author}
-        </div>
+        <p class="news-summary">${content}</p>
 
         <a href="news.html?news=${encodeURIComponent(news.id)}"
            class="read-more">
           বিস্তারিত পড়ুন
         </a>
+
+        <div class="meta">
+          ${date} · ${author}
+        </div>
 
       </div>
 
@@ -136,7 +128,6 @@ function card(news) {
 // Render News
 function render(id, items) {
   const element = document.getElementById(id);
-
   if (!element) return;
 
   if (!items.length) {
@@ -157,16 +148,13 @@ async function loadNews() {
   }
 
   try {
-    const snapshot = await getDocs(
-      collection(db, "news")
-    );
+    const snapshot = await getDocs(collection(db, "news"));
 
     const all = snapshot.docs.map(item => ({
       id: item.id,
       ...item.data()
     }));
 
-    // Latest News First
     all.sort((a, b) => {
       const dateA = a.date?.toDate
         ? a.date.toDate().getTime()
@@ -179,19 +167,14 @@ async function loadNews() {
       return dateB - dateA;
     });
 
-    // Latest News
     render("news-grid", all.slice(0, 6));
 
-    // Category News
     Object.keys(labels).forEach(category => {
       const filtered = all.filter(news =>
         categoryOf(news.category) === category
       );
 
-      render(
-        category + "-grid",
-        filtered.slice(0, 3)
-      );
+      render(category + "-grid", filtered.slice(0, 3));
     });
 
   } catch (error) {

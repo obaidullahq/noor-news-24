@@ -11,85 +11,38 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f7f5;
- color:#222;
- line-height:1.8;
+ margin:0;font-family:Arial,sans-serif;
+ background:#f4f7f5;color:#222;line-height:1.8;
 }
 header{
- background:#075b38;
- color:white;
- padding:12px;
- text-align:center;
- border-bottom:4px solid #d6ad35;
+ background:#075b38;color:white;padding:12px;
+ text-align:center;border-bottom:4px solid #d6ad35;
 }
 header h2{margin:0;font-size:22px}
 header p{margin:2px 0;color:#f5d875}
 .container{max-width:900px;margin:18px auto;padding:15px}
 .back{
- display:inline-block;
- background:#d6ad35;
- color:#222;
- text-decoration:none;
- padding:8px 15px;
- border-radius:5px;
- margin-bottom:12px;
+ display:inline-block;background:#d6ad35;color:#222;
+ text-decoration:none;padding:8px 15px;
+ border-radius:5px;margin-bottom:12px;
 }
 .article{
- background:white;
- padding:22px;
- border-radius:10px;
+ background:white;padding:22px;border-radius:10px;
  box-shadow:0 2px 12px #00000012;
 }
 .category{
- display:inline-block;
- background:#075b38;
- color:white;
- padding:3px 12px;
- border-radius:4px;
- font-size:13px;
+ display:inline-block;background:#075b38;color:white;
+ padding:3px 12px;border-radius:4px;font-size:13px;
 }
-h1{
- font-size:27px;
- line-height:1.5;
- color:#123d2b;
- margin:12px 0;
-}
-.meta{
- color:#777;
- font-size:13px;
- border-bottom:1px solid #eee;
- padding-bottom:12px;
-}
-.cover{
- width:100%;
- max-height:450px;
- object-fit:contain;
- border-radius:8px;
- margin:12px 0;
-}
-.content{
- font-size:18px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:25px;
-}
+h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
+.meta{color:#777;font-size:13px;border-bottom:1px solid #eee;padding-bottom:12px}
+.cover{width:100%;max-height:450px;object-fit:contain;border-radius:8px;margin:12px 0}
+.content{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
 .actions button{
- border:0;
- padding:11px 14px;
- border-radius:6px;
- color:white;
- background:#075b38;
- font-size:14px;
- cursor:pointer;
- flex:1 1 40%;
- min-height:44px;
+ border:0;padding:11px 14px;border-radius:6px;color:white;
+ background:#075b38;font-size:14px;cursor:pointer;
+ flex:1 1 40%;min-height:44px;
 }
 .pdf{background:#bd3030!important}
 .facebook{background:#1877f2!important}
@@ -97,35 +50,27 @@ h1{
 #message{margin-top:12px;color:#075b38;font-size:14px}
 #qrcode{margin-top:20px;text-align:center}
 #qr img{max-width:150px}
-#status{
- background:white;
- padding:20px;
- border-radius:8px;
- text-align:center;
-}
+#status{background:white;padding:20px;border-radius:8px;text-align:center}
 .print-sheet{display:none}
 
 @media print{
- @page{
-  size:A4 portrait;
-  margin:8mm;
- }
+ @page{size:A4 portrait;margin:8mm}
+
  html,body{
-  margin:0!important;
-  padding:0!important;
-  background:white!important;
-  color:#222!important;
+  margin:0!important;padding:0!important;
+  background:white!important;color:#222!important;
   font-family:Arial,sans-serif;
  }
+
  header,footer,.back,.actions,#qrcode,#message,#status{
   display:none!important;
  }
+
  .container{
-  margin:0!important;
-  padding:0!important;
-  max-width:100%!important;
+  margin:0!important;padding:0!important;max-width:100%!important;
  }
  .article{display:none!important}
+
  .print-sheet{
   display:block!important;
   width:100%;
@@ -136,30 +81,55 @@ h1{
   background:white;
   color:#222;
   font-family:Arial,sans-serif;
-  transform-origin:top left;
  }
+
  .print-masthead{
-  text-align:center;
-  border-bottom:4px double #075b38;
-  padding-bottom:7px;
-  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:15px;
+  border-bottom:5px double #075b38;
+  padding:5px 5px 10px;
+  margin-bottom:9px;
+  background:linear-gradient(90deg,#ffffff,#f0f8f1);
  }
+
  .print-logo{
   display:block;
-  width:100%;
-  height:65px;
+  width:100px;
+  height:85px;
   object-fit:contain;
+  filter:brightness(1.18) saturate(1.3) contrast(1.08);
+  flex-shrink:0;
  }
+
+ .masthead-text{text-align:left;flex:1}
+ .masthead-text h2{
+  margin:0;
+  color:#006332!important;
+  font-size:23pt;
+  font-weight:900;
+  line-height:1.2;
+  text-shadow:0 1px 1px #d6ad35;
+ }
+ .masthead-text p{
+  margin:5px 0 0;
+  color:#a27608!important;
+  font-size:11pt;
+  font-weight:bold;
+ }
+
  .print-meta{
   display:flex;
   justify-content:space-between;
   gap:10px;
   font-size:9pt;
   padding:6px 8px;
-  background:#edf4ef!important;
-  border-bottom:1px solid #d6ad35;
+  background:#edf5ed!important;
+  border-bottom:2px solid #d6ad35;
   margin-bottom:9px;
  }
+
  .print-category{
   display:inline-block;
   background:#075b38!important;
@@ -168,19 +138,22 @@ h1{
   font-size:9pt;
   margin-bottom:5px;
  }
+
  .print-title{
   font-size:21pt;
   line-height:1.35;
-  color:#06432f!important;
+  color:#004b2b!important;
   margin:5px 0;
   padding-bottom:8px;
-  border-bottom:2px solid #d6ad35;
+  border-bottom:3px solid #d6ad35;
  }
+
  .print-meta2{
   font-size:9pt;
   color:#555;
   margin:7px 0;
  }
+
  .print-top{
   display:grid;
   grid-template-columns:40% 1fr;
@@ -188,38 +161,44 @@ h1{
   align-items:start;
   margin:8px 0 12px;
  }
+
  .print-photo{
   width:100%;
-  max-height:170px;
+  max-height:165px;
   object-fit:contain;
-  border:1px solid #d6ad35;
+  border:2px solid #d6ad35;
   padding:3px;
  }
+
  .print-intro{
   font-size:10pt;
   line-height:1.5;
   text-align:justify;
   overflow-wrap:anywhere;
  }
+
  .print-body{
   column-count:2;
   column-gap:16px;
-  column-rule:1px solid #ddd;
+  column-rule:1px solid #ccc;
   font-size:9.5pt;
-  line-height:1.55;
+  line-height:1.5;
   text-align:justify;
   overflow-wrap:anywhere;
  }
+
  .print-footer{
-  margin-top:12px;
+  margin-top:10px;
   padding:7px;
   text-align:center;
-  background:#06432f!important;
-  color:#f7e6a6!important;
-  border-top:3px solid #d6ad35;
+  background:#075b38!important;
+  color:#ffe49a!important;
+  border-top:4px solid #d6ad35;
   font-size:9pt;
+  font-weight:bold;
  }
 }
+
 @media(max-width:600px){
  h1{font-size:21px}
  .content{font-size:17px}
@@ -267,6 +246,11 @@ h1{
    <img class="print-logo"
     src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai-noor-news24-logo-1.png"
     alt="CHAPAI NOOR NEWS 24 Logo">
+
+   <div class="masthead-text">
+    <h2>CHAPAI NOOR NEWS 24</h2>
+    <p>সত্যের পথে, সংবাদের সাথে</p>
+   </div>
   </div>
 
   <div class="print-meta">
@@ -289,7 +273,7 @@ h1{
 
   <div class="print-footer">
    সত্যের পথে, সংবাদের সাথে<br>
-   <b>CHAPAI NOOR NEWS 24</b>
+   CHAPAI NOOR NEWS 24
   </div>
  </section>
 </div>
@@ -301,7 +285,6 @@ h1{
 <script type="module">
 import {initializeApp}
  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
 import {getFirestore,doc,getDoc}
  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -317,7 +300,6 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-
 const newsId=new URLSearchParams(location.search).get("news");
 const $=id=>document.getElementById(id);
 
@@ -347,10 +329,8 @@ function validImage(value){
 
 function showImage(image){
  if(!validImage(image))return;
-
  $("cover").src=image;
  $("cover").style.display="block";
-
  $("pPhoto").src=image;
  $("pPhotoWrap").style.display="block";
 }
@@ -413,8 +393,7 @@ async function loadArticle(){
 }
 
 function printNews(){
- const sheet=$("printSheet");
- const images=Array.from(sheet.querySelectorAll("img"));
+ const images=Array.from($("printSheet").querySelectorAll("img"));
 
  Promise.all(images.map(img=>{
   if(!img.src||img.complete)return Promise.resolve();
@@ -422,9 +401,7 @@ function printNews(){
    img.onload=resolve;
    img.onerror=resolve;
   });
- })).then(()=>{
-  window.print();
- });
+ })).then(()=>window.print());
 }
 
 $("printBtn").addEventListener("click",printNews);
@@ -438,9 +415,7 @@ $("facebookBtn").addEventListener("click",()=>{
 });
 
 $("whatsappBtn").addEventListener("click",()=>{
- const text=encodeURIComponent(
-  $("title").textContent+"\n"+location.href
- );
+ const text=encodeURIComponent($("title").textContent+"\n"+location.href);
  window.open("https://wa.me/?text="+text,"_blank");
 });
 

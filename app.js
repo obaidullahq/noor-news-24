@@ -21,38 +21,48 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Categories
+// ৮টি বিভাগ
 const labels = {
-  national: "চাঁপাইনবাবগঞ্জ ও জাতীয়",
+  national: "জাতীয়",
   international: "আন্তর্জাতিক",
+  chapai: "চাঁপাইনবাবগঞ্জ",
+  politics: "রাজনীতি",
   sports: "খেলাধুলা",
-  technology: "প্রযুক্তি",
-  entertainment: "বিনোদন"
+  entertainment: "বিনোদন",
+  education: "শিক্ষা",
+  others: "অন্যান্য"
 };
 
-// Category aliases
+// বিভাগ অনুযায়ী নাম মিলানো
 const aliases = {
   "জাতীয়": "national",
   "জাতীয়": "national",
   "বাংলাদেশ": "national",
-  "চাঁপাইনবাবগঞ্জ": "national",
-  "চাঁপাইনবাবগঞ্জ ও জাতীয়": "national",
-  "চাঁপাইনবাবগঞ্জ ও জাতীয়": "national",
   "national": "national",
 
   "আন্তর্জাতিক": "international",
   "বিশ্ব": "international",
   "international": "international",
 
+  "চাঁপাইনবাবগঞ্জ": "chapai",
+  "chapai": "chapai",
+
+  "রাজনীতি": "politics",
+  "politics": "politics",
+
   "খেলাধুলা": "sports",
   "খেলা": "sports",
   "sports": "sports",
 
-  "প্রযুক্তি": "technology",
-  "technology": "technology",
-
   "বিনোদন": "entertainment",
-  "entertainment": "entertainment"
+  "entertainment": "entertainment",
+
+  "শিক্ষা": "education",
+  "education": "education",
+
+  "অন্যান্য": "others",
+  "অন্যান্য সংবাদ": "others",
+  "others": "others"
 };
 
 function categoryOf(value) {
@@ -60,7 +70,7 @@ function categoryOf(value) {
   return aliases[raw] || raw.toLowerCase();
 }
 
-// HTML Safety
+// HTML নিরাপত্তা
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -71,7 +81,7 @@ function escapeHTML(value) {
   })[c]);
 }
 
-// Date Format
+// তারিখ
 function formatDate(value) {
   if (!value) return "";
 
@@ -84,20 +94,24 @@ function formatDate(value) {
   return date.toLocaleDateString("bn-BD");
 }
 
-// Image URL
+// ছবির লিংক
 function getImage(news) {
   const url = String(
-    news.imageUrl ||
-    news.image ||
-    ""
+    news.imageUrl || news.image || ""
   ).trim();
 
-  return /^https?:\/\//i.test(url) ? url : "";
+  if (/^https?:\/\//i.test(url)) return url;
+
+  // Admin Panel থেকে সংরক্ষিত Base64 ছবিও দেখাবে
+  if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(url)) {
+    return url;
+  }
+
+  return "";
 }
 
-// News Card
+// সংবাদ কার্ড
 function card(news) {
-
   const category = categoryOf(news.category);
 
   const title = escapeHTML(
@@ -107,46 +121,33 @@ function card(news) {
   const content = escapeHTML(
     news.description ||
     news.content ||
-    "এই সংবাদের বিস্তারিত জানতে বিস্তারিত পড়ুন বাটনে চাপ দিন।"
+    "এই সংবাদের বিস্তারিত জানতে পড়ুন।"
   );
 
   const author = escapeHTML(
-    news.author ||
-    news.writer ||
-    "CHAPAI NOOR NEWS 24"
+    news.author || news.writer || "CHAPAI NOOR NEWS 24"
   );
 
-  const date = formatDate(
-    news.date || news.createdAt
-  );
-
+  const date = formatDate(news.date || news.createdAt);
   const imageURL = getImage(news);
 
   const image = imageURL
-    ? `<img
-         src="${escapeHTML(imageURL)}"
+    ? `<img src="${escapeHTML(imageURL)}"
          alt="${title}"
          loading="lazy"
-         onerror="this.parentElement.innerHTML='CHAPAI NOOR NEWS 24'"
-       >`
-    : `<div class="no-image">
-         CHAPAI NOOR NEWS 24
-       </div>`;
+         onerror="this.style.display='none'">`
+    : `<div class="no-image">CHAPAI NOOR NEWS 24</div>`;
 
-  // Individual News Page
   const newsLink =
-    "./news.html?news=" +
-    encodeURIComponent(news.id);
+    "./news.html?news=" + encodeURIComponent(news.id);
 
   return `
     <article class="news-card">
-
       <div class="thumb">
         ${image}
       </div>
 
       <div class="cardbody">
-
         <span class="category">
           ${escapeHTML(labels[category] || "সংবাদ")}
         </span>
@@ -155,25 +156,21 @@ function card(news) {
 
         <p class="news-summary">${content}</p>
 
-        <a class="read-more"
-           href="${newsLink}">
-           বিস্তারিত পড়ুন →
+        <a class="read-more" href="${newsLink}">
+          বিস্তারিত পড়ুন →
         </a>
 
         <div class="meta">
           ${date ? date + " · " : ""}${author}
         </div>
-
       </div>
     </article>
   `;
 }
 
-// Render News
+// সংবাদ প্রদর্শন
 function render(id, items) {
-
   const element = document.getElementById(id);
-
   if (!element) return;
 
   if (!items.length) {
@@ -185,7 +182,7 @@ function render(id, items) {
   element.innerHTML = items.map(card).join("");
 }
 
-// Breaking News
+// ব্রেকিং নিউজ
 let breakingNews = [];
 let breakingIndex = 0;
 let breakingTimer = null;
@@ -195,7 +192,6 @@ const breakingText =
   document.querySelector(".breaking span");
 
 function showBreakingNews() {
-
   if (!breakingText) return;
 
   if (!breakingNews.length) {
@@ -206,12 +202,9 @@ function showBreakingNews() {
 
   breakingText.style.opacity = "0";
 
-  if (breakingTimeout) {
-    clearTimeout(breakingTimeout);
-  }
+  if (breakingTimeout) clearTimeout(breakingTimeout);
 
   breakingTimeout = setTimeout(() => {
-
     const news = breakingNews[breakingIndex];
 
     breakingText.textContent =
@@ -221,21 +214,17 @@ function showBreakingNews() {
 
     breakingIndex =
       (breakingIndex + 1) % breakingNews.length;
-
   }, 250);
 }
 
 function startBreakingNews(newsList) {
-
   breakingNews = newsList.filter(news =>
     String(news.title || "").trim()
   );
 
   breakingIndex = 0;
 
-  if (breakingTimer) {
-    clearInterval(breakingTimer);
-  }
+  if (breakingTimer) clearInterval(breakingTimer);
 
   showBreakingNews();
 
@@ -245,11 +234,9 @@ function startBreakingNews(newsList) {
   );
 }
 
-// Sort Latest News
+// সংবাদ প্রকাশের সময়
 function getTime(news) {
-
   const value = news.date || news.createdAt;
-
   if (!value) return 0;
 
   const date = typeof value.toDate === "function"
@@ -261,44 +248,34 @@ function getTime(news) {
   return isNaN(time) ? 0 : time;
 }
 
-// Load Firebase News
+// Firebase থেকে সংবাদ লোড
 function startNews() {
-
-  const mainGrid =
-    document.getElementById("news-grid");
+  const mainGrid = document.getElementById("news-grid");
 
   if (mainGrid) {
-    mainGrid.innerHTML =
-      "<p>সংবাদ লোড হচ্ছে...</p>";
+    mainGrid.innerHTML = "<p>সংবাদ লোড হচ্ছে...</p>";
   }
 
   onSnapshot(
     collection(db, "news"),
 
     snapshot => {
-
       const all = snapshot.docs.map(item => ({
         ...item.data(),
         id: item.id
       }));
 
-      // Latest First
-      all.sort((a, b) =>
-        getTime(b) - getTime(a)
-      );
+      // সর্বশেষ সংবাদ আগে
+      all.sort((a, b) => getTime(b) - getTime(a));
 
-      // Breaking News
+      // ব্রেকিং নিউজ
       startBreakingNews(all);
 
-      // Latest News
-      render(
-        "news-grid",
-        all.slice(0, 6)
-      );
+      // সর্বশেষ ৬টি সংবাদ
+      render("news-grid", all.slice(0, 6));
 
-      // Category News
+      // ৮টি আলাদা বিভাগের সংবাদ
       Object.keys(labels).forEach(category => {
-
         const filtered = all.filter(news =>
           categoryOf(news.category) === category
         );
@@ -307,17 +284,11 @@ function startNews() {
           category + "-grid",
           filtered.slice(0, 3)
         );
-
       });
-
     },
 
     error => {
-
-      console.error(
-        "Firebase News Error:",
-        error
-      );
+      console.error("Firebase News Error:", error);
 
       if (mainGrid) {
         mainGrid.innerHTML =
@@ -328,31 +299,26 @@ function startNews() {
         breakingText.textContent =
           "সংবাদ লোড করা যাচ্ছে না।";
       }
-
     }
   );
 }
 
-// Today's Date
-const today =
-  document.getElementById("today");
+// তারিখ
+const today = document.getElementById("today");
 
 if (today) {
-  today.textContent =
-    new Intl.DateTimeFormat(
-      "bn-BD",
-      { dateStyle: "full" }
-    ).format(new Date());
+  today.textContent = new Intl.DateTimeFormat(
+    "bn-BD",
+    { dateStyle: "full" }
+  ).format(new Date());
 }
 
-// Current Year
-const year =
-  document.getElementById("year");
+// বছর
+const year = document.getElementById("year");
 
 if (year) {
-  year.textContent =
-    new Date().getFullYear();
+  year.textContent = new Date().getFullYear();
 }
 
-// Start Website
+// ওয়েবসাইট চালু
 startNews();

@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b38">
+<title>সংবাদের বিস্তারিত | CHAPAI NOOR NEWS 24</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#075b38;
+  --dark:#043d27;
+  --gold:#d9ae48;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#f5f8f5;
+  color:#17251d;
+  font-family:'Hind Siliguri',sans-serif;
+}
+.wrap {
+  width:min(850px,94%);
+  margin:auto;
+}
+header {
+  background:var(--dark);
+  color:white;
+  padding:20px 0;
+  border-bottom:4px solid var(--gold);
+}
+header h2 {margin:0;color:var(--gold)}
+header a {color:white;text-decoration:none}
+main {padding:25px 0}
+.article {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 3px 15px #00000010;
+}
+.category {color:#987322;font-weight:bold}
+h1 {
+  font-size:clamp(25px,5vw,36px);
+  line-height:1.5;
+}
+.meta {color:#718078;font-size:14px}
+.cover {
+  width:100%;
+  max-height:450px;
+  object-fit:cover;
+  border-radius:10px;
+  margin:15px 0;
+}
+.content {
+  font-size:19px;
+  line-height:2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+button {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:11px 20px;
+  border-radius:7px;
+  font-family:inherit;
+  font-size:16px;
+  margin:10px 5px 0 0;
+}
+.back {background:var(--gold);color:#17251d}
+footer {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:30px;
+}
+@media(max-width:500px) {
+  .article {padding:17px}
+  .content {font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="./"><h2>CHAPAI NOOR NEWS 24</h2></a>
+    <div>সত্যের পথে, সংবাদের সাথে</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article" id="article">
+    <p>সংবাদ লোড হচ্ছে...</p>
+  </article>
+</main>
+
+<footer>
+  © <span id="year"></span> CHAPAI NOOR NEWS 24
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore, doc, getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* Firebase configuration */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const article = document.getElementById("article");
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+async function loadArticle() {
+  if (!id) {
+    article.innerHTML = "<h2>সংবাদ পাওয়া যায়নি</h2>";
+    return;
+  }
+
+  try {
+    const snap = await getDoc(doc(db, "news", id));
+
+    if (!snap.exists()) {
+      article.innerHTML = "<h2>সংবাদ পাওয়া যায়নি</h2>";
+      return;
+    }
+
+    const data = snap.data();
+
+    const title = data.title || data.headline || "সংবাদের শিরোনাম";
+    const content = data.content || data.description || data.body || "";
+    const image = data.imageUrl || data.image || data.imageURL || "";
+    const category = data.category || "সর্বশেষ সংবাদ";
+    const author = data.author || data.reporter || "NOOR NEWS 24";
+    let date = data.date || "";
+
+    if (date && typeof date.toDate === "function") {
+      date = date.toDate().toLocaleDateString("bn-BD");
+    }
+
+    article.innerHTML = `
+      <div class="category">${safe(category)}</div>
+      <h1>${safe(title)}</h1>
+      <div class="meta">
+        প্রকাশ: ${safe(date || "তারিখ পাওয়া যায়নি")}
+        | প্রতিবেদক: ${safe(author)}
+      </div>
+      ${image ? `<img class="cover" src="${safe(image)}" alt="${safe(title)}">` : ""}
+      <div class="content">${safe(content)}</div>
+      <button onclick="shareNews()">Facebook-এ শেয়ার করুন</button>
+      <button class="back" onclick="location.href='./'">হোম পেজে ফিরুন</button>
+    `;
+
+  } catch (error) {
+    console.error(error);
+    article.innerHTML =
+    "<h2>সংবাদ লোড করা যায়নি। Firebase সেটিং পরীক্ষা করুন।</h2>";
+  }
+}
+
+window.shareNews = function() {
+  const url = encodeURIComponent(location.href);
+  const text = encodeURIComponent(document.title);
+  window.open(
+    "https://www.facebook.com/sharer/sharer.php?u=" + url,
+    "_blank"
+  );
+};
+
+loadArticle();
+</script>
+
+</body>
+</html>

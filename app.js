@@ -44,10 +44,7 @@ const aliases = {
 
 function categoryOf(value) {
   const raw = String(value || "").trim();
-
-  if (labels[raw]) return raw;
-
-  return aliases[raw] || raw.toLowerCase();
+  return labels[raw] ? raw : (aliases[raw] || raw.toLowerCase());
 }
 
 function escapeHTML(value) {
@@ -63,7 +60,7 @@ function escapeHTML(value) {
 function formatDate(value) {
   if (!value) return "";
 
-  let date = typeof value.toDate === "function"
+  const date = typeof value.toDate === "function"
     ? value.toDate()
     : new Date(value);
 
@@ -74,9 +71,9 @@ function formatDate(value) {
 
 // News Card
 function card(news) {
-
   const category = categoryOf(news.category);
-  const title = escapeHTML(news.title);
+  const title = escapeHTML(news.title || "শিরোনাম নেই");
+
   const content = escapeHTML(
     news.content || news.description || ""
   );
@@ -85,7 +82,7 @@ function card(news) {
     news.author || news.writer || "CHAPAI NOOR NEWS 24"
   );
 
-  const date = formatDate(news.date);
+  const date = formatDate(news.date || news.createdAt);
 
   const imageURL = String(
     news.imageUrl || news.image || ""
@@ -99,19 +96,17 @@ function card(news) {
         onerror="this.style.display='none'">`
     : `<div class="no-image">CHAPAI NOOR NEWS 24</div>`;
 
-  // Individual News URL
+  // Individual News Link
   const newsLink =
-    "news.html?news=" + encodeURIComponent(news.id);
+    "./news.html?news=" + encodeURIComponent(news.id);
 
   return `
     <article class="news-card">
-
       <div class="thumb">
         ${image}
       </div>
 
       <div class="cardbody">
-
         <span class="category">
           ${labels[category] || "সংবাদ"}
         </span>
@@ -128,23 +123,18 @@ function card(news) {
         <div class="meta">
           ${date} · ${author}
         </div>
-
       </div>
-
     </article>
   `;
 }
 
 // Render News
 function render(id, items) {
-
   const element = document.getElementById(id);
-
   if (!element) return;
 
   if (!items.length) {
-    element.innerHTML =
-      "<p>এখনো কোনো সংবাদ প্রকাশিত হয়নি।</p>";
+    element.innerHTML = "<p>এখনো কোনো সংবাদ প্রকাশিত হয়নি।</p>";
     return;
   }
 
@@ -156,12 +146,9 @@ let breakingNews = [];
 let breakingIndex = 0;
 let breakingTimer = null;
 
-const breakingText = document.querySelector(
-  ".breaking span"
-);
+const breakingText = document.querySelector(".breaking span");
 
 function showBreakingNews() {
-
   if (!breakingText) return;
 
   if (!breakingNews.length) {
@@ -173,7 +160,6 @@ function showBreakingNews() {
   breakingText.style.opacity = "0";
 
   setTimeout(() => {
-
     const news = breakingNews[breakingIndex];
 
     breakingText.textContent =
@@ -183,33 +169,25 @@ function showBreakingNews() {
 
     breakingIndex =
       (breakingIndex + 1) % breakingNews.length;
-
   }, 250);
 }
 
 function startBreakingNews(newsList) {
-
   breakingNews = newsList.filter(
     news => String(news.title || "").trim()
   );
 
   breakingIndex = 0;
 
-  if (breakingTimer) {
-    clearInterval(breakingTimer);
-  }
+  if (breakingTimer) clearInterval(breakingTimer);
 
   showBreakingNews();
 
-  breakingTimer = setInterval(
-    showBreakingNews,
-    7000
-  );
+  breakingTimer = setInterval(showBreakingNews, 7000);
 }
 
 // Load Firebase News
 function startNews() {
-
   const mainGrid = document.getElementById("news-grid");
 
   if (mainGrid) {
@@ -220,27 +198,24 @@ function startNews() {
     collection(db, "news"),
 
     snapshot => {
-
       const all = snapshot.docs.map(item => ({
-        id: item.id,
-        ...item.data()
+        ...item.data(),
+        id: item.id
       }));
 
       // Latest First
       all.sort((a, b) => {
-
         const dateA = a.date?.toDate
           ? a.date.toDate().getTime()
-          : new Date(a.date || 0).getTime();
+          : new Date(a.date || a.createdAt || 0).getTime();
 
         const dateB = b.date?.toDate
           ? b.date.toDate().getTime()
-          : new Date(b.date || 0).getTime();
+          : new Date(b.date || b.createdAt || 0).getTime();
 
         return dateB - dateA;
       });
 
-      // Breaking News
       startBreakingNews(all);
 
       // Latest News
@@ -248,22 +223,15 @@ function startNews() {
 
       // Category News
       Object.keys(labels).forEach(category => {
-
         const filtered = all.filter(news =>
           categoryOf(news.category) === category
         );
 
-        render(
-          category + "-grid",
-          filtered.slice(0, 3)
-        );
-
+        render(category + "-grid", filtered.slice(0, 3));
       });
-
     },
 
     error => {
-
       console.error("Firebase News Error:", error);
 
       if (mainGrid) {
@@ -272,10 +240,8 @@ function startNews() {
       }
 
       if (breakingText) {
-        breakingText.textContent =
-          "সংবাদ লোড করা যাচ্ছে না।";
+        breakingText.textContent = "সংবাদ লোড করা যাচ্ছে না।";
       }
-
     }
   );
 }

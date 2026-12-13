@@ -110,10 +110,12 @@ function card(news) {
 
         <p class="news-summary">${content}</p>
 
-        <a href="news.html?news=${encodeURIComponent(news.id)}"
-           class="read-more">
+        <button type="button"
+          class="read-more"
+          aria-expanded="false"
+          onclick="toggleNews(this)">
           বিস্তারিত পড়ুন
-        </a>
+        </button>
 
         <div class="meta">
           ${date} · ${author}
@@ -124,6 +126,25 @@ function card(news) {
     </article>
   `;
 }
+
+// Expand and Collapse News
+window.toggleNews = function(button) {
+  const cardBody = button.closest(".cardbody");
+  const summary = cardBody.querySelector(".news-summary");
+
+  const isExpanded =
+    button.getAttribute("aria-expanded") === "true";
+
+  if (isExpanded) {
+    summary.classList.remove("expanded");
+    button.textContent = "বিস্তারিত পড়ুন";
+    button.setAttribute("aria-expanded", "false");
+  } else {
+    summary.classList.add("expanded");
+    button.textContent = "সংক্ষেপে দেখুন";
+    button.setAttribute("aria-expanded", "true");
+  }
+};
 
 // Render News
 function render(id, items) {

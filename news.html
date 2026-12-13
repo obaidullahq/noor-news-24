@@ -5,167 +5,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b38">
-
 <meta name="description" content="CHAPAI NOOR NEWS 24 - বিস্তারিত সংবাদ">
-
-<title>সংবাদের বিস্তারিত | CHAPAI NOOR NEWS 24</title>
+<title>বিস্তারিত সংবাদ | CHAPAI NOOR NEWS 24</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
   margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#f3f6f4;
+  font-family:Arial,sans-serif;
+  background:#f4f7f5;
   color:#222;
   line-height:1.8;
 }
-
 header{
   background:#075b38;
   color:white;
+  padding:16px 12px;
   text-align:center;
-  padding:18px 10px;
-  border-bottom:4px solid #d4af37;
+  border-bottom:4px solid #d6ad35;
 }
-
-header h1{
-  margin:0;
-  font-size:25px;
-}
-
-header p{
-  margin:4px 0 0;
-  color:#f4d875;
-}
-
+header h2{margin:0;font-size:23px}
+header p{margin:3px 0 0;color:#f5d875}
 .container{
   max-width:850px;
-  margin:20px auto;
+  margin:18px auto;
   padding:15px;
 }
-
-.article-box{
+.article{
   background:white;
   padding:20px;
   border-radius:10px;
-  box-shadow:0 2px 10px #0001;
+  box-shadow:0 2px 12px #00000012;
 }
-
 .category{
   display:inline-block;
   background:#075b38;
   color:white;
-  padding:4px 12px;
-  border-radius:5px;
-  font-size:14px;
+  padding:3px 12px;
+  border-radius:4px;
+  font-size:13px;
 }
-
-h2{
-  font-size:27px;
+h1{
+  font-size:25px;
   line-height:1.5;
-  color:#123d2a;
   margin:12px 0;
+  color:#123d2b;
 }
-
 .meta{
-  color:#666;
-  font-size:14px;
-  border-bottom:1px solid #ddd;
+  color:#777;
+  font-size:13px;
+  border-bottom:1px solid #eee;
   padding-bottom:12px;
-  margin-bottom:15px;
 }
-
-.news-image{
+.cover{
   width:100%;
   max-height:450px;
   object-fit:cover;
   border-radius:8px;
-  margin:10px 0;
+  margin:15px 0;
 }
-
 .content{
   font-size:18px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-
 .actions{
-  display:flex;
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
   flex-wrap:wrap;
-  gap:10px;
-  margin:20px 0;
+  gap:9px;
+  margin-top:25px;
 }
-
 .actions button{
   border:0;
-  padding:11px 16px;
+  padding:10px 14px;
   border-radius:6px;
-  background:#075b38;
   color:white;
-  font-size:15px;
+  background:#075b38;
+  font-size:14px;
   cursor:pointer;
 }
-
-.actions .pdf{
-  background:#bd8d16;
-  color:#111;
-}
-
+.actions .pdf{background:#bd3030}
 .actions .facebook{background:#1877f2}
-.actions .whatsapp{background:#128c4a}
-
+.actions .whatsapp{background:#168b45}
+#qrcode{
+  margin-top:20px;
+  text-align:center;
+}
+#qrcode img{margin:auto}
 .back{
   display:inline-block;
-  margin-top:15px;
-  color:#075b38;
   text-decoration:none;
-  font-weight:bold;
+  background:#d6ad35;
+  color:#222;
+  padding:8px 15px;
+  border-radius:5px;
+  margin-bottom:12px;
 }
-
-.message{
+#status{
+  background:white;
+  padding:20px;
+  border-radius:8px;
   text-align:center;
-  padding:30px 10px;
-  color:#666;
 }
-
-.print-footer{
-  display:none;
-  text-align:center;
-  border-top:2px solid #075b38;
-  margin-top:30px;
-  padding-top:15px;
-  font-size:13px;
-}
-
-.print-footer img{
-  width:100px;
-  height:100px;
-  margin-top:8px;
-}
-
 footer{
   background:#075b38;
   color:white;
   text-align:center;
   padding:15px;
   margin-top:25px;
+  border-top:3px solid #d6ad35;
 }
-
 @media(max-width:600px){
-  .container{padding:10px}
-  .article-box{padding:14px}
-  h2{font-size:23px}
+  h1{font-size:21px}
   .content{font-size:17px}
+  .article{padding:14px}
+  .actions button{flex:1 1 42%}
 }
-
 @media print{
+  header,footer,.back,.actions,#qrcode{display:none !important}
   body{background:white}
-  header,footer,.actions,.back{display:none!important}
-  .container{max-width:100%;margin:0;padding:0}
-  .article-box{box-shadow:none;padding:0}
-  .print-footer{display:block}
-  .news-image{max-height:350px;object-fit:contain}
+  .container{margin:0;padding:0;max-width:100%}
+  .article{box-shadow:none;padding:0}
+  .content{font-size:16px}
 }
 </style>
 </head>
@@ -173,69 +136,47 @@ footer{
 <body>
 
 <header>
-  <h1>CHAPAI NOOR NEWS 24</h1>
+  <h2>CHAPAI NOOR NEWS 24</h2>
   <p>সত্যের পথে, সংবাদের সাথে</p>
 </header>
 
 <div class="container">
+  <a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
 
-<div class="article-box">
+  <div id="status">সংবাদ লোড হচ্ছে...</div>
 
-  <div id="article">
-    <div class="message">সংবাদ লোড হচ্ছে...</div>
-  </div>
+  <article class="article" id="article" style="display:none">
+    <span class="category" id="category"></span>
+    <h1 id="title"></h1>
+    <div class="meta">
+      <span id="date"></span> |
+      <span id="author"></span>
+    </div>
 
-  <div class="actions" id="actions" style="display:none">
+    <img id="cover" class="cover" style="display:none" alt="সংবাদের ছবি">
 
-    <button onclick="window.print()">
-      🖨️ Print Copy
-    </button>
+    <div class="content" id="content"></div>
 
-    <button class="pdf" onclick="window.print()">
-      📄 PDF Save
-    </button>
+    <div class="actions" id="actions">
+      <button onclick="window.print()">🖨️ Print Copy</button>
+      <button class="pdf" onclick="window.print()">📄 PDF Save</button>
+      <button class="facebook" onclick="shareFacebook()">Facebook</button>
+      <button class="whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+      <button onclick="shareNative()">🔗 লিংক শেয়ার</button>
+    </div>
 
-    <button class="facebook" onclick="shareFacebook()">
-      Facebook
-    </button>
-
-    <button class="whatsapp" onclick="shareWhatsApp()">
-      WhatsApp
-    </button>
-
-    <button onclick="shareNative()">
-      🔗 লিংক শেয়ার
-    </button>
-
-  </div>
-
-  <a class="back" href="index.html">
-    ← হোম পেজে ফিরে যান
-  </a>
-
-  <div class="print-footer">
-
-    <p><strong>CHAPAI NOOR NEWS 24</strong></p>
-    <p>সত্যের পথে, সংবাদের সাথে</p>
-    <p>এই সংবাদটি প্রকাশিত হয়েছে আমাদের ওয়েবসাইটে।</p>
-
-    <p id="printLink"></p>
-
-    <img id="qrCode" alt="সংবাদের QR Code">
-
-    <p>QR Code স্ক্যান করে মূল সংবাদটি পড়ুন।</p>
-
-  </div>
-
-</div>
+    <div id="qrcode">
+      <p>এই সংবাদের QR কোড</p>
+      <div id="qr"></div>
+    </div>
+  </article>
 </div>
 
 <footer>
-  © CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
+  © 2026 CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
 </footer>
 
 <script type="module">
-
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -245,8 +186,6 @@ import {
   getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* Firebase Configuration */
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
@@ -261,214 +200,133 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const article = document.getElementById("article");
-const actions = document.getElementById("actions");
-
 const params = new URLSearchParams(window.location.search);
 const newsId = params.get("news");
 
-function safeText(value){
-  return String(value ?? "");
-}
-
-/* Date Format */
+const statusBox = document.getElementById("status");
+const article = document.getElementById("article");
 
 function formatDate(value){
+  if(!value) return "তারিখ উল্লেখ নেই";
 
-  if(!value) return "";
+  let date;
+  if(value.toDate){
+    date = value.toDate();
+  }else{
+    date = new Date(value);
+  }
 
-  const d = new Date(value);
+  if(isNaN(date.getTime())) return "তারিখ উল্লেখ নেই";
 
-  if(isNaN(d.getTime())) return safeText(value);
-
-  return d.toLocaleDateString("bn-BD",{
+  return date.toLocaleDateString("bn-BD",{
     year:"numeric",
     month:"long",
     day:"numeric"
   });
 }
 
-/* Load News */
-
 async function loadArticle(){
-
   if(!newsId){
-    article.innerHTML =
-      '<div class="message">সংবাদের লিংক পাওয়া যায়নি।</div>';
+    statusBox.textContent = "সংবাদের আইডি পাওয়া যায়নি।";
     return;
   }
 
   try{
-
-    const snap = await getDoc(doc(db,"news",newsId));
+    const ref = doc(db,"news",newsId);
+    const snap = await getDoc(ref);
 
     if(!snap.exists()){
-
-      article.innerHTML =
-        '<div class="message">দুঃখিত! সংবাদটি পাওয়া যায়নি।</div>';
-
+      statusBox.textContent = "দুঃখিত! সংবাদটি পাওয়া যায়নি।";
       return;
     }
 
     const data = snap.data();
 
-    const title = safeText(data.title);
-    const category = safeText(data.category || "জাতীয়");
-    const author = safeText(
-      data.author || data.writer || "নিজস্ব প্রতিবেদক"
-    );
+    document.getElementById("title").textContent =
+      data.title || "শিরোনাম নেই";
 
-    const date = formatDate(data.date);
+    document.getElementById("category").textContent =
+      data.category || "সংবাদ";
 
-    const content = safeText(
-      data.content || data.description || ""
-    );
+    document.getElementById("date").textContent =
+      formatDate(data.date || data.createdAt);
 
-    const image = safeText(
-      data.imageUrl || data.image || ""
-    );
+    document.getElementById("author").textContent =
+      data.author || "নিজস্ব প্রতিবেদক";
 
-    document.title =
-      title + " | CHAPAI NOOR NEWS 24";
+    document.getElementById("content").textContent =
+      data.content || data.description || "সংবাদের বিস্তারিত পাওয়া যায়নি।";
 
-    /* Create Article */
-
-    article.innerHTML = `
-      <span class="category" id="newsCategory"></span>
-
-      <h2 id="newsTitle"></h2>
-
-      <div class="meta">
-        <span id="newsDate"></span>
-        |
-        লেখক:
-        <span id="newsAuthor"></span>
-      </div>
-
-      <div id="imageArea"></div>
-
-      <div class="content" id="newsContent"></div>
-    `;
-
-    document.getElementById("newsCategory").textContent =
-      category;
-
-    document.getElementById("newsTitle").textContent =
-      title;
-
-    document.getElementById("newsDate").textContent =
-      date;
-
-    document.getElementById("newsAuthor").textContent =
-      author;
-
-    document.getElementById("newsContent").textContent =
-      content;
-
-    /* News Image */
-
-    if(image){
-
-      const img = document.createElement("img");
-
-      img.className = "news-image";
-      img.src = image;
-      img.alt = title;
-      img.loading = "lazy";
-
-      img.onerror = function(){
-        this.style.display = "none";
-      };
-
-      document.getElementById("imageArea").appendChild(img);
+    if(data.image){
+      const cover = document.getElementById("cover");
+      cover.src = data.image;
+      cover.style.display = "block";
     }
 
-    /* QR Code */
+    statusBox.style.display = "none";
+    article.style.display = "block";
 
-    const currentUrl = window.location.href;
+    document.getElementById("actions").style.display = "flex";
 
-    document.getElementById("printLink").textContent =
-      currentUrl;
-
-    document.getElementById("qrCode").src =
+    const qrUrl =
       "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
-      encodeURIComponent(currentUrl);
+      encodeURIComponent(window.location.href);
 
-    actions.style.display = "flex";
+    const qrImg = document.createElement("img");
+    qrImg.src = qrUrl;
+    qrImg.alt = "সংবাদের QR কোড";
+    document.getElementById("qr").appendChild(qrImg);
+
+    document.title =
+      (data.title || "বিস্তারিত সংবাদ") + " | CHAPAI NOOR NEWS 24";
 
   }catch(error){
-
-    console.error("Firebase Error:",error);
-
-    article.innerHTML =
-      '<div class="message">সংবাদ লোড করা যায়নি। ইন্টারনেট, Firebase এবং Firestore Rules পরীক্ষা করুন।</div>';
-
+    console.error(error);
+    statusBox.textContent =
+      "সংবাদ লোড করা যায়নি। Firebase সংযোগ অথবা অনুমতি পরীক্ষা করুন।";
   }
 }
 
-/* Facebook Share */
-
 window.shareFacebook = function(){
-
   const url = encodeURIComponent(window.location.href);
-
   window.open(
     "https://www.facebook.com/sharer/sharer.php?u=" + url,
     "_blank"
   );
-
 };
-
-/* WhatsApp Share */
 
 window.shareWhatsApp = function(){
-
-  const url = encodeURIComponent(
-    document.title + "\n" + window.location.href
+  const text = encodeURIComponent(
+    document.getElementById("title").textContent +
+    "\n" + window.location.href
   );
-
-  window.open(
-    "https://wa.me/?text=" + url,
-    "_blank"
-  );
-
+  window.open("https://wa.me/?text=" + text,"_blank");
 };
 
-/* Native Share */
-
 window.shareNative = async function(){
-
   const shareData = {
-    title:document.title,
-    text:"CHAPAI NOOR NEWS 24 - বিস্তারিত সংবাদ",
-    url:window.location.href
+    title: document.getElementById("title").textContent,
+    text: "CHAPAI NOOR NEWS 24",
+    url: window.location.href
   };
 
   if(navigator.share){
-
     try{
       await navigator.share(shareData);
     }catch(error){
       console.log(error);
     }
-
   }else{
-
     try{
       await navigator.clipboard.writeText(window.location.href);
-      alert("সংবাদের লিংক কপি হয়েছে।");
+      alert("সংবাদের লিংক কপি হয়েছে!");
     }catch(error){
-      alert("এই ব্রাউজারে লিংক কপি করা যাচ্ছে না।");
+      alert("এই লিংকটি কপি করুন: " + window.location.href);
     }
-
   }
-
 };
 
-/* Start */
-
 loadArticle();
-
 </script>
 
 </body>

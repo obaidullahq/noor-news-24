@@ -9,7 +9,7 @@ import {
 
 // Firebase Configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyAxmo8flcBDdHBM3igdCqH0RxjTx4Npdqs",
+  apiKey: "AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
   projectId: "chapai-noor-news-24",
   storageBucket: "chapai-noor-news-24.firebasestorage.app",
@@ -44,6 +44,7 @@ const aliases = {
   "বিনোদন": "entertainment"
 };
 
+// Category Function
 function categoryOf(value) {
   const raw = String(value || "").trim();
 
@@ -85,7 +86,9 @@ function card(news) {
   const category = categoryOf(news.category);
   const title = escapeHTML(news.title);
   const content = escapeHTML(news.content);
-  const author = escapeHTML(news.author || "CHAPAI NOOR NEWS 24");
+  const author = escapeHTML(
+    news.author || "CHAPAI NOOR NEWS 24"
+  );
   const date = formatDate(news.date);
 
   const imageURL = String(news.imageUrl || "").trim();
@@ -112,17 +115,17 @@ function card(news) {
         </span>
 
         <h3>${title}</h3>
-        <a href="?news=${encodeURIComponent(news.id)}" class="read-more">
-  বিস্তারিত পড়ুন
-</a>
 
-        <p>
-          ${content}
-        </p>
+        <p>${content}</p>
 
         <div class="meta">
           ${date} · ${author}
         </div>
+
+        <a href="news.html?news=${encodeURIComponent(news.id)}"
+           class="read-more">
+          বিস্তারিত পড়ুন
+        </a>
 
       </div>
 
@@ -146,44 +149,6 @@ function render(id, items) {
 }
 
 // Load Firebase News
-const params = new URLSearchParams(window.location.search);
-const newsId = params.get("news");
-
-async function showSingleNews() {
-  if (!newsId) return;
-
-  const container = document.getElementById("news-grid");
-  if (!container) return;
-
-  try {
-    const { getDoc, doc } = await import(
-      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-    );
-
-    const snapshot = await getDoc(doc(db, "news", newsId));
-
-    if (!snapshot.exists()) {
-      container.innerHTML = "<p>সংবাদটি পাওয়া যায়নি।</p>";
-      return;
-    }
-
-    const news = snapshot.data();
-
-    container.innerHTML = `
-      <article class="news-card">
-        <h2>${escapeHTML(news.title)}</h2>
-        <p>${escapeHTML(news.content)}</p>
-        <p>${escapeHTML(news.author || "CHAPAI NOOR NEWS 24")}</p>
-      </article>
-    `;
-  } catch (error) {
-    container.innerHTML = "<p>সংবাদ দেখানো যাচ্ছে না।</p>";
-  }
-}
-
-if (newsId) {
-  showSingleNews();
-}
 async function loadNews() {
   const mainGrid = document.getElementById("news-grid");
 
@@ -196,9 +161,9 @@ async function loadNews() {
       collection(db, "news")
     );
 
-    const all = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
+    const all = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
     }));
 
     // Latest News First

@@ -25,11 +25,20 @@ header{
   border-bottom:4px solid #d6ad35;
 }
 header h2{margin:0;font-size:23px}
-header p{margin:3px 0 0;color:#f5d875}
+header p{margin:3px 0;color:#f5d875}
 .container{
   max-width:850px;
   margin:18px auto;
   padding:15px;
+}
+.back{
+  display:inline-block;
+  background:#d6ad35;
+  color:#222;
+  text-decoration:none;
+  padding:8px 15px;
+  border-radius:5px;
+  margin-bottom:12px;
 }
 .article{
   background:white;
@@ -48,7 +57,6 @@ header p{margin:3px 0 0;color:#f5d875}
 h1{
   font-size:25px;
   line-height:1.5;
-  margin:12px 0;
   color:#123d2b;
 }
 .meta{
@@ -70,39 +78,36 @@ h1{
   overflow-wrap:anywhere;
 }
 .actions{
-  display:flex !important;
-  visibility:visible !important;
-  opacity:1 !important;
+  display:flex;
   flex-wrap:wrap;
   gap:9px;
   margin-top:25px;
 }
 .actions button{
   border:0;
-  padding:10px 14px;
+  padding:11px 14px;
   border-radius:6px;
   color:white;
   background:#075b38;
   font-size:14px;
   cursor:pointer;
+  flex:1 1 40%;
+  min-height:44px;
 }
-.actions .pdf{background:#bd3030}
-.actions .facebook{background:#1877f2}
-.actions .whatsapp{background:#168b45}
+.actions button:active{opacity:.7}
+.pdf{background:#bd3030!important}
+.facebook{background:#1877f2!important}
+.whatsapp{background:#168b45!important}
+#message{
+  margin-top:12px;
+  color:#075b38;
+  font-size:14px;
+}
 #qrcode{
   margin-top:20px;
   text-align:center;
 }
-#qrcode img{margin:auto}
-.back{
-  display:inline-block;
-  text-decoration:none;
-  background:#d6ad35;
-  color:#222;
-  padding:8px 15px;
-  border-radius:5px;
-  margin-bottom:12px;
-}
+#qr img{max-width:150px}
 #status{
   background:white;
   padding:20px;
@@ -121,10 +126,11 @@ footer{
   h1{font-size:21px}
   .content{font-size:17px}
   .article{padding:14px}
-  .actions button{flex:1 1 42%}
 }
 @media print{
-  header,footer,.back,.actions,#qrcode{display:none !important}
+  header,footer,.back,.actions,#qrcode,#message{
+    display:none!important;
+  }
   body{background:white}
   .container{margin:0;padding:0;max-width:100%}
   .article{box-shadow:none;padding:0}
@@ -141,42 +147,67 @@ footer{
 </header>
 
 <div class="container">
-  <a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
 
-  <div id="status">সংবাদ লোড হচ্ছে...</div>
+<a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
 
-  <article class="article" id="article" style="display:none">
-    <span class="category" id="category"></span>
-    <h1 id="title"></h1>
-    <div class="meta">
-      <span id="date"></span> |
-      <span id="author"></span>
-    </div>
+<div id="status">সংবাদ লোড হচ্ছে...</div>
 
-    <img id="cover" class="cover" style="display:none" alt="সংবাদের ছবি">
+<article class="article" id="article" style="display:none">
 
-    <div class="content" id="content"></div>
+  <span class="category" id="category"></span>
 
-    <div class="actions" id="actions">
-      <button onclick="window.print()">🖨️ Print Copy</button>
-      <button class="pdf" onclick="window.print()">📄 PDF Save</button>
-      <button class="facebook" onclick="shareFacebook()">Facebook</button>
-      <button class="whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
-      <button onclick="shareNative()">🔗 লিংক শেয়ার</button>
-    </div>
+  <h1 id="title"></h1>
 
-    <div id="qrcode">
-      <p>এই সংবাদের QR কোড</p>
-      <div id="qr"></div>
-    </div>
-  </article>
+  <div class="meta">
+    <span id="date"></span> |
+    <span id="author"></span>
+  </div>
+
+  <img id="cover" class="cover"
+       style="display:none" alt="সংবাদের ছবি">
+
+  <div class="content" id="content"></div>
+
+  <div class="actions" id="actions">
+
+    <button type="button" id="printBtn">
+      🖨️ Print Copy
+    </button>
+
+    <button type="button" class="pdf" id="pdfBtn">
+      📄 PDF Save
+    </button>
+
+    <button type="button" class="facebook" id="facebookBtn">
+      Facebook
+    </button>
+
+    <button type="button" class="whatsapp" id="whatsappBtn">
+      WhatsApp
+    </button>
+
+    <button type="button" id="shareBtn">
+      🔗 লিংক শেয়ার
+    </button>
+
+  </div>
+
+  <div id="message" aria-live="polite"></div>
+
+  <div id="qrcode">
+    <p>এই সংবাদের QR কোড</p>
+    <div id="qr"></div>
+  </div>
+
+</article>
 </div>
 
 <footer>
-  © 2026 CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
+© 2026 CHAPAI NOOR NEWS 24 | সর্বস্বত্ব সংরক্ষিত
 </footer>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -200,21 +231,19 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(location.search);
 const newsId = params.get("news");
 
 const statusBox = document.getElementById("status");
 const article = document.getElementById("article");
+const message = document.getElementById("message");
 
 function formatDate(value){
   if(!value) return "তারিখ উল্লেখ নেই";
 
-  let date;
-  if(value.toDate){
-    date = value.toDate();
-  }else{
-    date = new Date(value);
-  }
+  const date = value.toDate
+    ? value.toDate()
+    : new Date(value);
 
   if(isNaN(date.getTime())) return "তারিখ উল্লেখ নেই";
 
@@ -225,18 +254,24 @@ function formatDate(value){
   });
 }
 
+function showMessage(text){
+  message.textContent = text;
+}
+
 async function loadArticle(){
+
   if(!newsId){
-    statusBox.textContent = "সংবাদের আইডি পাওয়া যায়নি।";
+    statusBox.textContent = "সংবাদের ID পাওয়া যায়নি।";
     return;
   }
 
   try{
+
     const ref = doc(db,"news",newsId);
     const snap = await getDoc(ref);
 
     if(!snap.exists()){
-      statusBox.textContent = "দুঃখিত! সংবাদটি পাওয়া যায়নি।";
+      statusBox.textContent = "সংবাদটি পাওয়া যায়নি।";
       return;
     }
 
@@ -252,81 +287,125 @@ async function loadArticle(){
       formatDate(data.date || data.createdAt);
 
     document.getElementById("author").textContent =
-      data.author || "নিজস্ব প্রতিবেদক";
+      data.author || data.writer || "নিজস্ব প্রতিবেদক";
 
     document.getElementById("content").textContent =
-      data.content || data.description || "সংবাদের বিস্তারিত পাওয়া যায়নি।";
+      data.content || data.description || "বিস্তারিত পাওয়া যায়নি।";
 
-    if(data.image){
+    const imageURL = data.imageUrl || data.image || "";
+
+    if(/^https?:\/\//i.test(imageURL)){
       const cover = document.getElementById("cover");
-      cover.src = data.image;
+      cover.src = imageURL;
       cover.style.display = "block";
     }
 
     statusBox.style.display = "none";
     article.style.display = "block";
 
-    document.getElementById("actions").style.display = "flex";
-
-    const qrUrl =
-      "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
-      encodeURIComponent(window.location.href);
+    document.title =
+      (data.title || "বিস্তারিত সংবাদ") +
+      " | CHAPAI NOOR NEWS 24";
 
     const qrImg = document.createElement("img");
-    qrImg.src = qrUrl;
+    qrImg.src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
+      encodeURIComponent(location.href);
     qrImg.alt = "সংবাদের QR কোড";
-    document.getElementById("qr").appendChild(qrImg);
 
-    document.title =
-      (data.title || "বিস্তারিত সংবাদ") + " | CHAPAI NOOR NEWS 24";
+    document.getElementById("qr").appendChild(qrImg);
 
   }catch(error){
     console.error(error);
     statusBox.textContent =
-      "সংবাদ লোড করা যায়নি। Firebase সংযোগ অথবা অনুমতি পরীক্ষা করুন।";
+      "সংবাদ লোড হয়নি। ইন্টারনেট ও Firebase পরীক্ষা করুন।";
   }
 }
 
-window.shareFacebook = function(){
-  const url = encodeURIComponent(window.location.href);
+// Print Copy
+document.getElementById("printBtn").addEventListener("click",()=>{
+  window.print();
+});
+
+// PDF Save
+document.getElementById("pdfBtn").addEventListener("click",()=>{
+  window.print();
+  showMessage("Print মেনু থেকে Save as PDF নির্বাচন করুন।");
+});
+
+// Facebook Share
+document.getElementById("facebookBtn").addEventListener("click",()=>{
+  const url = encodeURIComponent(location.href);
+
   window.open(
     "https://www.facebook.com/sharer/sharer.php?u=" + url,
     "_blank"
   );
-};
+});
 
-window.shareWhatsApp = function(){
+// WhatsApp Share
+document.getElementById("whatsappBtn").addEventListener("click",()=>{
+  const title = document.getElementById("title").textContent;
+
   const text = encodeURIComponent(
-    document.getElementById("title").textContent +
-    "\n" + window.location.href
+    title + "\n" + location.href
   );
-  window.open("https://wa.me/?text=" + text,"_blank");
-};
 
-window.shareNative = async function(){
-  const shareData = {
-    title: document.getElementById("title").textContent,
-    text: "CHAPAI NOOR NEWS 24",
-    url: window.location.href
-  };
+  window.open(
+    "https://wa.me/?text=" + text,
+    "_blank"
+  );
+});
+
+// General Share
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+
+  const title = document.getElementById("title").textContent;
+  const url = location.href;
 
   if(navigator.share){
+
     try{
-      await navigator.share(shareData);
+      await navigator.share({
+        title:title,
+        text:"CHAPAI NOOR NEWS 24",
+        url:url
+      });
     }catch(error){
-      console.log(error);
+      if(error.name !== "AbortError"){
+        showMessage("শেয়ার করা যায়নি। লিংকটি কপি করুন: " + url);
+      }
     }
+
   }else{
+
     try{
-      await navigator.clipboard.writeText(window.location.href);
-      alert("সংবাদের লিংক কপি হয়েছে!");
+
+      const temp = document.createElement("textarea");
+      temp.value = url;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+
+      const copied = document.execCommand("copy");
+      temp.remove();
+
+      if(copied){
+        showMessage("সংবাদের লিংক কপি হয়েছে!");
+      }else{
+        showMessage("লিংক কপি করুন: " + url);
+      }
+
     }catch(error){
-      alert("এই লিংকটি কপি করুন: " + window.location.href);
+      showMessage("লিংক কপি করুন: " + url);
     }
+
   }
-};
+});
 
 loadArticle();
+
 </script>
 
 </body>

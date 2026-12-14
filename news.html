@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -8,79 +7,61 @@
 <meta name="description" content="চাঁপাই নূর নিউজ - বিস্তারিত সংবাদ">
 <title>বিস্তারিত সংবাদ | চাঁপাই নূর নিউজ</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Hind Siliguri',Arial,sans-serif;background:#f4f7f5;color:#222;line-height:1.8}
 header{background:#075b38;color:#fff;padding:12px;text-align:center;border-bottom:4px solid #d6ad35}
-header h2{margin:0;font-size:25px}
-header p{margin:2px 0;color:#f5d875}
+header h2{margin:0;font-size:25px} header p{margin:2px 0;color:#f5d875}
 .container{max-width:900px;margin:18px auto;padding:15px}
 .back{display:inline-block;background:#d6ad35;color:#222;text-decoration:none;padding:8px 15px;border-radius:5px;margin-bottom:12px}
 .article{background:#fff;padding:22px;border-radius:10px;box-shadow:0 2px 12px #00000012}
 .category{display:inline-block;background:#075b38;color:#fff;padding:3px 12px;border-radius:4px;font-size:13px}
 h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
 .meta{color:#777;font-size:13px;border-bottom:1px solid #eee;padding-bottom:12px}
-.cover{width:100%;max-height:450px;object-fit:cover;border-radius:8px;margin:0}
+.cover{display:block;width:100%;max-height:450px;object-fit:contain;border-radius:8px;margin:14px 0;background:#f3f3f3}
 .content{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
 .actions button{border:0;padding:11px 14px;border-radius:6px;color:#fff;background:#075b38;font-size:14px;cursor:pointer;flex:1 1 40%;min-height:44px;font-family:inherit}
 .actions button:disabled{opacity:.6}
-.pdf{background:#bd3030!important}
-.photo{background:#b58a16!important;color:#111!important}
-.facebook{background:#1877f2!important}
-.whatsapp{background:#168b45!important}
+.pdf{background:#bd3030!important}.photo{background:#b58a16!important;color:#111!important}
+.facebook{background:#1877f2!important}.whatsapp{background:#168b45!important}
 #message{margin-top:12px;color:#075b38;font-size:14px}
-#qrcode{margin-top:20px;text-align:center}
-#qr img{max-width:150px}
+#qrcode{margin-top:20px;text-align:center}#qr img{max-width:150px}
 #status{background:#fff;padding:20px;border-radius:8px;text-align:center}
 .print-sheet{display:none}
-
 @media print{
-@page{size:A4;margin:12mm}
-body{background:#fff!important;color:#222}
-header,.back,.actions,#qrcode,#message,#status{display:none!important}
-.container{margin:0!important;padding:0!important;max-width:100%!important}
-.article{display:none!important}
-.print-sheet{display:block!important;color:#222;font-family:'Hind Siliguri',Arial,sans-serif}
-.print-masthead{display:flex;align-items:center;justify-content:center;border-bottom:3px solid #d6ad35;padding:0 0 10px;margin-bottom:12px}
-.print-logo{display:block;width:100%;max-height:100px;object-fit:contain;object-position:left center}
-.print-meta{display:flex;justify-content:space-between;gap:10px;background:#f0f2ef;padding:7px 10px;border-radius:5px;font-size:11pt;margin-bottom:14px}
-.print-category{display:inline-block;background:#075b38;color:#fff;padding:3px 10px;border-radius:4px;font-size:10pt;margin-bottom:8px}
-.print-title{font-size:22pt;line-height:1.45;color:#06432f;margin:5px 0 12px;border-bottom:3px solid #d6ad35;padding-bottom:9px}
-.print-meta2{font-size:10pt;color:#555;margin-bottom:12px}
-.print-top{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:start;margin:10px 0 16px;break-inside:avoid}
-.print-photo{width:100%;height:auto;max-height:270px;object-fit:contain;border:1px solid #075b38;padding:3px}
-.print-intro{font-size:12pt;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.print-body{font-size:12pt;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
-.print-footer{margin-top:22px;padding:10px;text-align:center;background:#06432f;color:#f7e6a6;border-top:3px solid #d6ad35;font-size:11pt}
+ @page{size:A4;margin:12mm}
+ body{background:#fff!important;color:#222}
+ header,.back,.actions,#qrcode,#message,#status{display:none!important}
+ .container{margin:0!important;padding:0!important;max-width:100%!important}
+ .article{display:none!important}
+ .print-sheet{display:block!important;color:#222;font-family:'Hind Siliguri',Arial,sans-serif}
+ .print-masthead{display:flex;align-items:center;justify-content:center;border-bottom:3px solid #d6ad35;padding:0 0 10px;margin-bottom:12px}
+ .print-logo{display:block;width:100%;max-height:100px;object-fit:contain;object-position:left center}
+ .print-meta{display:flex;justify-content:space-between;gap:10px;background:#f0f2ef;padding:7px 10px;border-radius:5px;font-size:11pt;margin-bottom:14px}
+ .print-category{display:inline-block;background:#075b38;color:#fff;padding:3px 10px;border-radius:4px;font-size:10pt;margin-bottom:8px}
+ .print-title{font-size:22pt;line-height:1.45;color:#06432f;margin:5px 0 12px;border-bottom:3px solid #d6ad35;padding-bottom:9px}
+ .print-meta2{font-size:10pt;color:#555;margin-bottom:12px}
+ .print-top{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:start;margin:10px 0 16px;break-inside:avoid}
+ .print-photo{width:100%;height:auto;max-height:270px;object-fit:contain;border:1px solid #075b38;padding:3px}
+ .print-intro{font-size:12pt;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+ .print-body{font-size:12pt;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+ .print-footer{margin-top:22px;padding:10px;text-align:center;background:#06432f;color:#f7e6a6;border-top:3px solid #d6ad35;font-size:11pt}
 }
-@media(max-width:600px){
-h1{font-size:21px}
-.content{font-size:17px}
-.article{padding:14px}
-}
+@media(max-width:600px){h1{font-size:21px}.content{font-size:17px}.article{padding:14px}}
 </style>
 </head>
-
 <body>
-<header>
-<h2>চাঁপাই নূর নিউজ</h2>
-<p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
-</header>
-
+<header><h2>চাঁপাই নূর নিউজ</h2><p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p></header>
 <div class="container">
 <a class="back" href="index.html">← মূল পাতায় ফিরে যান</a>
-
 <div id="status">সংবাদ লোড হচ্ছে...</div>
-
 <article class="article" id="article" style="display:none">
 <span class="category" id="category"></span>
 <h1 id="title"></h1>
 <div class="meta"><span id="date"></span> | <span id="author"></span></div>
 <img id="cover" class="cover" style="display:none" alt="সংবাদের ছবি">
 <div class="content" id="content"></div>
-
 <div class="actions">
 <button type="button" id="printBtn">🖨️ Print Copy</button>
 <button type="button" class="pdf" id="pdfBtn">📄 PDF Save</button>
@@ -89,19 +70,12 @@ h1{font-size:21px}
 <button type="button" class="whatsapp" id="whatsappBtn">WhatsApp</button>
 <button type="button" id="shareBtn">🔗 লিংক শেয়ার</button>
 </div>
-
 <div id="message" aria-live="polite"></div>
 <div id="qrcode"><p>এই সংবাদের QR কোড</p><div id="qr"></div></div>
 </article>
-
 <section class="print-sheet" id="printSheet">
-<div class="print-masthead">
-<img class="print-logo" src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai-noor-news24-logo-1.png" alt="চাঁপাই নূর নিউজ">
-</div>
-<div class="print-meta">
-<span id="pDate"></span>
-<span>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</span>
-</div>
+<div class="print-masthead"><img class="print-logo" src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai-noor-news24-logo-1.png" alt="চাঁপাই নূর নিউজ"></div>
+<div class="print-meta"><span id="pDate"></span><span>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</span></div>
 <span class="print-category" id="pCategory"></span>
 <h1 class="print-title" id="pTitle"></h1>
 <div class="print-meta2"><span id="pAuthor"></span></div>
@@ -113,314 +87,208 @@ h1{font-size:21px}
 <div class="print-footer">সত্যের পথে, অন্যায়ের বিরুদ্ধে<br><b>চাঁপাই নূর নিউজ</b></div>
 </section>
 </div>
-
-<footer style="background:#075b38;color:white;text-align:center;padding:15px;margin-top:25px;border-top:3px solid #d6ad35">
-© ২০২৬ চাঁপাই নূর নিউজ | সর্বস্বত্ব সংরক্ষিত
-</footer>
+<footer style="background:#075b38;color:white;text-align:center;padding:15px;margin-top:25px;border-top:3px solid #d6ad35">© ২০২৬ চাঁপাই নূর নিউজ | সর্বস্বত্ব সংরক্ষিত</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
-authDomain:"chapai-noor-news-24.firebaseapp.com",
-projectId:"chapai-noor-news-24",
-storageBucket:"chapai-noor-news-24.firebasestorage.app",
-messagingSenderId:"228001702623",
-appId:"1:228001702623:web:0ae9082d1033edad35bf6a",
-measurementId:"G-HSGSDB1J69"
+ apiKey:"AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
+ authDomain:"chapai-noor-news-24.firebaseapp.com",
+ projectId:"chapai-noor-news-24",
+ storageBucket:"chapai-noor-news-24.firebasestorage.app",
+ messagingSenderId:"228001702623",
+ appId:"1:228001702623:web:0ae9082d1033edad35bf6a",
+ measurementId:"G-HSGSDB1J69"
 };
-
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 const params=new URLSearchParams(location.search);
 const newsId=params.get("news")||params.get("id");
 const $=id=>document.getElementById(id);
-const statusBox=$("status");
-const article=$("article");
-const message=$("message");
+const statusBox=$("status"),article=$("article"),message=$("message");
 let currentNews={};
 
 function formatDate(value){
-if(!value)return "তারিখ উল্লেখ নেই";
-const date=value.toDate?value.toDate():new Date(value);
-if(isNaN(date.getTime()))return "তারিখ উল্লেখ নেই";
-return date.toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
+ if(!value)return "তারিখ উল্লেখ নেই";
+ const date=value.toDate?value.toDate():new Date(value);
+ if(isNaN(date.getTime()))return "তারিখ উল্লেখ নেই";
+ return date.toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
 }
+function showMessage(text){message.textContent=text;}
 
-function showMessage(text){
-message.textContent=text;
+/* HTTP image URL এবং Base64 data:image—দুই ধরনের ছবিই গ্রহণ করবে */
+function getNewsImage(data){
+ const value=data.imageUrl||data.imageURL||data.image||data.photoUrl||data.photo||"";
+ return typeof value==="string"?value.trim():"";
+}
+function isUsableImage(value){
+ return typeof value==="string" && /^(https?:\/\/|data:image\/)/i.test(value);
+}
+function setImage(img,wrap,url){
+ if(!isUsableImage(url)){wrap.style.display="none";return;}
+ img.onload=()=>{wrap.style.display="";};
+ img.onerror=()=>{wrap.style.display="none";};
+ img.src=url;
+ if(img.complete&&img.naturalWidth>0)wrap.style.display="";
 }
 
 async function loadArticle(){
-if(!newsId){
-statusBox.textContent="সংবাদের ID পাওয়া যায়নি।";
-return;
-}
+ if(!newsId){statusBox.textContent="সংবাদের ID পাওয়া যায়নি।";return;}
+ try{
+  const snap=await getDoc(doc(db,"news",newsId));
+  if(!snap.exists()){statusBox.textContent="সংবাদটি পাওয়া যায়নি।";return;}
+  const data=snap.data();
+  currentNews=data;
+  const title=data.title||"শিরোনাম নেই";
+  const category=data.category||"সংবাদ";
+  const dateText=formatDate(data.date||data.createdAt);
+  const author=data.author||data.writer||"নিজস্ব প্রতিবেদক";
+  const body=data.content||data.description||"বিস্তারিত পাওয়া যায়নি।";
+  const imageURL=getNewsImage(data);
 
-try{
-const snap=await getDoc(doc(db,"news",newsId));
+  $("title").textContent=title;
+  $("category").textContent=category;
+  $("date").textContent=dateText;
+  $("author").textContent=author;
+  $("content").textContent=body;
 
-if(!snap.exists()){
-statusBox.textContent="সংবাদটি পাওয়া যায়নি।";
-return;
-}
+  if(isUsableImage(imageURL)){
+   setImage($("cover"),$("cover"),imageURL);
+  }else{
+   $("cover").style.display="none";
+  }
 
-const data=snap.data();
-currentNews=data;
+  $("pTitle").textContent=title;
+  $("pCategory").textContent=category;
+  $("pDate").textContent="প্রকাশিত: "+dateText;
+  $("pAuthor").textContent="প্রতিবেদক: "+author;
+  $("pBody").textContent=body;
+  const introSource=data.description||body;
+  $("pIntro").textContent=String(introSource).trim().split(/\n\s*\n/)[0];
+  setImage($("pPhoto"),$("pPhotoWrap"),imageURL);
 
-const title=data.title||"শিরোনাম নেই";
-const category=data.category||"সংবাদ";
-const dateText=formatDate(data.date||data.createdAt);
-const author=data.author||data.writer||"নিজস্ব প্রতিবেদক";
-const body=data.content||data.description||"বিস্তারিত পাওয়া যায়নি।";
-const imageURL=data.imageUrl||data.image||"";
-
-$("title").textContent=title;
-$("category").textContent=category;
-$("date").textContent=dateText;
-$("author").textContent=author;
-$("content").textContent=body;
-
-if(/^https?:\/\//i.test(imageURL)){
-$("cover").src=imageURL;
-$("cover").style.display="block";
-}
-
-$("pTitle").textContent=title;
-$("pCategory").textContent=category;
-$("pDate").textContent="প্রকাশিত: "+dateText;
-$("pAuthor").textContent="প্রতিবেদক: "+author;
-$("pBody").textContent=body;
-
-const introSource=data.description||body;
-$("pIntro").textContent=String(introSource).trim().split(/\n\s*\n/)[0];
-
-if(/^https?:\/\//i.test(imageURL)){
-$("pPhoto").src=imageURL;
-$("pPhotoWrap").style.display="block";
-}
-
-statusBox.style.display="none";
-article.style.display="block";
-document.title=title+" | চাঁপাই নূর নিউজ";
-
-const qrImg=document.createElement("img");
-qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(location.href);
-qrImg.alt="সংবাদের QR কোড";
-$("qr").appendChild(qrImg);
-
-}catch(error){
-console.error(error);
-statusBox.textContent="সংবাদ লোড হয়নি। ইন্টারনেট ও Firebase পরীক্ষা করুন।";
-}
+  statusBox.style.display="none";
+  article.style.display="block";
+  document.title=title+" | চাঁপাই নূর নিউজ";
+  const qrImg=document.createElement("img");
+  qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(location.href);
+  qrImg.alt="সংবাদের QR কোড";
+  $("qr").appendChild(qrImg);
+ }catch(error){
+  console.error(error);
+  statusBox.textContent="সংবাদ লোড হয়নি। ইন্টারনেট ও Firebase পরীক্ষা করুন।";
+ }
 }
 
 function printNews(){
-const images=Array.from(document.querySelectorAll("#printSheet img")).filter(img=>img.offsetParent!==null);
-Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
-img.onload=resolve;
-img.onerror=resolve;
-}))).then(()=>window.print());
+ const images=Array.from(document.querySelectorAll("#printSheet img")).filter(img=>img.offsetParent!==null);
+ Promise.all(images.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
+  img.onload=resolve;img.onerror=resolve;
+ }))).then(()=>window.print());
 }
-
 function roundedRect(ctx,x,y,w,h,r){
-ctx.beginPath();
-ctx.moveTo(x+r,y);
-ctx.arcTo(x+w,y,x+w,y+h,r);
-ctx.arcTo(x+w,y+h,x,y+h,r);
-ctx.arcTo(x,y+h,x,y,r);
-ctx.arcTo(x,y,x+w,y,r);
-ctx.closePath();
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
-
 function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
-const words=String(text).split(/\s+/);
-let line="";
-let lines=[];
-
-for(const word of words){
-const test=line?line+" "+word:word;
-if(ctx.measureText(test).width>maxWidth&&line){
-lines.push(line);
-line=word;
-}else{
-line=test;
+ const words=String(text).split(/\s+/);let line="",lines=[];
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}
+  else line=test;
+ }
+ if(line)lines.push(line);
+ if(lines.length>maxLines){
+  lines=lines.slice(0,maxLines);let last=lines[maxLines-1];
+  while(ctx.measureText(last+"…").width>maxWidth&&last.length)last=last.slice(0,-1);
+  lines[maxLines-1]=last+"…";
+ }
+ lines.forEach((item,index)=>ctx.fillText(item,x,y+index*lineHeight));
+ return lines.length;
 }
-}
-if(line)lines.push(line);
-
-if(lines.length>maxLines){
-lines=lines.slice(0,maxLines);
-let last=lines[maxLines-1];
-while(ctx.measureText(last+"…").width>maxWidth&&last.length){
-last=last.slice(0,-1);
-}
-lines[maxLines-1]=last+"…";
-}
-
-lines.forEach((item,index)=>ctx.fillText(item,x,y+index*lineHeight));
-return lines.length;
-}
-
 async function downloadPhotoCard(){
-const btn=$("photoBtn");
-btn.disabled=true;
-btn.textContent="কার্ড তৈরি হচ্ছে...";
+ const btn=$("photoBtn");btn.disabled=true;btn.textContent="কার্ড তৈরি হচ্ছে...";
+ try{
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1200;
+  const ctx=canvas.getContext("2d");
+  const title=currentNews.title||"চাঁপাই নূর নিউজ";
+  const category=currentNews.category||"সংবাদ";
+  const dateText=formatDate(currentNews.date||currentNews.createdAt);
+  const imageURL=getNewsImage(currentNews);
+  const bg=ctx.createLinearGradient(0,0,1200,1200);
+  bg.addColorStop(0,"#06452d");bg.addColorStop(.55,"#087443");bg.addColorStop(1,"#032c1c");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1200,1200);
+  ctx.strokeStyle="#e5bd42";ctx.lineWidth=12;ctx.strokeRect(12,12,1176,1176);
+  ctx.fillStyle="#e5bd42";ctx.font="bold 58px 'Hind Siliguri', sans-serif";ctx.textAlign="center";
+  ctx.fillText("চাঁপাই নূর নিউজ",600,90);
+  ctx.fillStyle="#fff";ctx.font="30px 'Hind Siliguri', sans-serif";
+  ctx.fillText("সত্যের পথে, অন্যায়ের বিরুদ্ধে",600,137);
+  ctx.strokeStyle="#e5bd42";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(55,165);ctx.lineTo(1145,165);ctx.stroke();
 
-try{
-if(document.fonts&&document.fonts.ready){
-await document.fonts.ready;
-}
-
-const canvas=document.createElement("canvas");
-canvas.width=1200;
-canvas.height=1200;
-const ctx=canvas.getContext("2d");
-
-const title=currentNews.title||"চাঁপাই নূর নিউজ";
-const category=currentNews.category||"সংবাদ";
-const dateText=formatDate(currentNews.date||currentNews.createdAt);
-const imageURL=currentNews.imageUrl||currentNews.image||"";
-
-const bg=ctx.createLinearGradient(0,0,1200,1200);
-bg.addColorStop(0,"#06452d");
-bg.addColorStop(.55,"#087443");
-bg.addColorStop(1,"#032c1c");
-ctx.fillStyle=bg;
-ctx.fillRect(0,0,1200,1200);
-
-ctx.strokeStyle="#e5bd42";
-ctx.lineWidth=12;
-ctx.strokeRect(12,12,1176,1176);
-
-ctx.fillStyle="#e5bd42";
-ctx.font="bold 58px 'Hind Siliguri', sans-serif";
-ctx.textAlign="center";
-ctx.fillText("চাঁপাই নূর নিউজ",600,90);
-
-ctx.fillStyle="#ffffff";
-ctx.font="30px 'Hind Siliguri', sans-serif";
-ctx.fillText("সত্যের পথে, অন্যায়ের বিরুদ্ধে",600,137);
-
-ctx.strokeStyle="#e5bd42";
-ctx.lineWidth=3;
-ctx.beginPath();
-ctx.moveTo(55,165);
-ctx.lineTo(1145,165);
-ctx.stroke();
-
-if(imageURL){
-try{
-const img=new Image();
-img.crossOrigin="anonymous";
-img.src=imageURL;
-await new Promise((resolve,reject)=>{
-img.onload=resolve;
-img.onerror=reject;
-});
-
-const boxX=55,boxY=190,boxW=1090,boxH=420;
-const scale=Math.max(boxW/img.width,boxH/img.height);
-const sw=boxW/scale,sh=boxH/scale;
-const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
-
-ctx.save();
-roundedRect(ctx,boxX,boxY,boxW,boxH,18);
-ctx.clip();
-ctx.drawImage(img,sx,sy,sw,sh,boxX,boxY,boxW,boxH);
-ctx.restore();
-}catch(error){
-ctx.fillStyle="#d6ad35";
-ctx.font="30px 'Hind Siliguri', sans-serif";
-ctx.fillText("সংবাদের ছবি লোড করা যায়নি",600,390);
-}
-}else{
-ctx.fillStyle="#d6ad35";
-ctx.font="34px 'Hind Siliguri', sans-serif";
-ctx.fillText("চাঁপাই নূর নিউজ",600,390);
-}
-
-roundedRect(ctx,55,640,300,62,12);
-ctx.fillStyle="#d92727";
-ctx.fill();
-
-ctx.fillStyle="#ffffff";
-ctx.font="bold 32px 'Hind Siliguri', sans-serif";
-ctx.textAlign="center";
-ctx.fillText(category,205,682);
-
-ctx.textAlign="left";
-ctx.fillStyle="#ffffff";
-ctx.font="bold 54px 'Hind Siliguri', sans-serif";
-const lineCount=drawWrappedText(ctx,title,60,770,1080,72,4);
-
-const footerY=Math.max(930,790+lineCount*72);
-ctx.fillStyle="#e5bd42";
-ctx.fillRect(55,footerY,1090,5);
-
-ctx.fillStyle="#ffffff";
-ctx.font="30px 'Hind Siliguri', sans-serif";
-ctx.textAlign="left";
-ctx.fillText("প্রকাশ: "+dateText,65,footerY+65);
-
-ctx.textAlign="center";
-ctx.fillStyle="#f5d875";
-ctx.font="bold 29px 'Hind Siliguri', sans-serif";
-ctx.fillText("চাঁপাইনবাবগঞ্জ, বাংলাদেশ",600,footerY+120);
-
-ctx.fillStyle="#ffffff";
-ctx.font="25px 'Hind Siliguri', sans-serif";
-ctx.fillText("চাঁপাই নূর নিউজ",600,footerY+165);
-
-const link=document.createElement("a");
-link.download="chapai-noor-news-photo-card.png";
-link.href=canvas.toDataURL("image/png");
-link.click();
-
-showMessage("Photo Card তৈরি হয়েছে। PNG ছবি ডাউনলোড হয়েছে!");
-
-}catch(error){
-console.error(error);
-showMessage("Photo Card তৈরি হয়নি। ছবির লিংক বা ইন্টারনেট পরীক্ষা করুন।");
-}finally{
-btn.disabled=false;
-btn.textContent="🖼️ Photo Card ডাউনলোড";
-}
+  if(isUsableImage(imageURL)){
+   try{
+    const img=new Image();
+    if(/^https?:\/\//i.test(imageURL))img.crossOrigin="anonymous";
+    img.src=imageURL;
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+    const boxX=55,boxY=190,boxW=1090,boxH=420;
+    const scale=Math.max(boxW/img.width,boxH/img.height);
+    const sw=boxW/scale,sh=boxH/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+    ctx.save();roundedRect(ctx,boxX,boxY,boxW,boxH,18);ctx.clip();
+    ctx.drawImage(img,sx,sy,sw,sh,boxX,boxY,boxW,boxH);ctx.restore();
+   }catch(error){
+    ctx.fillStyle="#d6ad35";ctx.font="30px 'Hind Siliguri', sans-serif";
+    ctx.fillText("সংবাদের ছবি লোড করা যায়নি",600,390);
+   }
+  }else{
+   ctx.fillStyle="#d6ad35";ctx.font="34px 'Hind Siliguri', sans-serif";
+   ctx.fillText("চাঁপাই নূর নিউজ",600,390);
+  }
+  roundedRect(ctx,55,640,300,62,12);ctx.fillStyle="#d92727";ctx.fill();
+  ctx.fillStyle="#fff";ctx.font="bold 32px 'Hind Siliguri', sans-serif";ctx.textAlign="center";
+  ctx.fillText(category,205,682);
+  ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="bold 54px 'Hind Siliguri', sans-serif";
+  const lineCount=drawWrappedText(ctx,title,60,770,1080,72,4);
+  const footerY=Math.max(930,790+lineCount*72);
+  ctx.fillStyle="#e5bd42";ctx.fillRect(55,footerY,1090,5);
+  ctx.fillStyle="#fff";ctx.font="30px 'Hind Siliguri', sans-serif";ctx.textAlign="left";
+  ctx.fillText("প্রকাশ: "+dateText,65,footerY+65);
+  ctx.textAlign="center";ctx.fillStyle="#f5d875";ctx.font="bold 29px 'Hind Siliguri', sans-serif";
+  ctx.fillText("চাঁপাইনবাবগঞ্জ, বাংলাদেশ",600,footerY+120);
+  ctx.fillStyle="#fff";ctx.font="25px 'Hind Siliguri', sans-serif";
+  ctx.fillText("চাঁপাই নূর নিউজ",600,footerY+165);
+  const link=document.createElement("a");link.download="chapai-noor-news-photo-card.png";
+  link.href=canvas.toDataURL("image/png");link.click();
+  showMessage("Photo Card তৈরি হয়েছে। PNG ছবি ডাউনলোড হয়েছে!");
+ }catch(error){
+  console.error(error);showMessage("Photo Card তৈরি হয়নি। ছবির লিংক বা ইন্টারনেট পরীক্ষা করুন।");
+ }finally{btn.disabled=false;btn.textContent="🖼️ Photo Card ডাউনলোড";}
 }
 
 $("printBtn").addEventListener("click",printNews);
 $("pdfBtn").addEventListener("click",printNews);
 $("photoBtn").addEventListener("click",downloadPhotoCard);
-
 $("facebookBtn").addEventListener("click",()=>{
-window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank");
+ window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank");
 });
-
 $("whatsappBtn").addEventListener("click",()=>{
-const text=encodeURIComponent($("title").textContent+"\n"+location.href);
-window.open("https://wa.me/?text="+text,"_blank");
+ const text=encodeURIComponent($("title").textContent+"\n"+location.href);
+ window.open("https://wa.me/?text="+text,"_blank");
 });
-
 $("shareBtn").addEventListener("click",async()=>{
-const title=$("title").textContent;
-if(navigator.share){
-try{
-await navigator.share({title,text:"চাঁপাই নূর নিউজ",url:location.href});
-}catch(error){
-if(error.name!=="AbortError")showMessage("শেয়ার করা যায়নি। লিংক: "+location.href);
-}
-}else{
-try{
-await navigator.clipboard.writeText(location.href);
-showMessage("সংবাদের লিংক কপি হয়েছে!");
-}catch(error){
-showMessage("লিংক কপি করুন: "+location.href);
-}
-}
+ const title=$("title").textContent;
+ if(navigator.share){
+  try{await navigator.share({title,text:"চাঁপাই নূর নিউজ",url:location.href});}
+  catch(error){if(error.name!=="AbortError")showMessage("শেয়ার করা যায়নি। লিংক: "+location.href);}
+ }else{
+  try{await navigator.clipboard.writeText(location.href);showMessage("সংবাদের লিংক কপি হয়েছে!");}
+  catch(error){showMessage("লিংক কপি করুন: "+location.href);}
+ }
 });
-
 loadArticle();
 </script>
 </body>

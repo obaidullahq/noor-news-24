@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b38">
-<meta name="description" content="CHAPAI NOOR NEWS 24 - সর্বশেষ সংবাদ">
-<title>CHAPAI NOOR NEWS 24 | সত্যের পথে, সংবাদের সাথে</title>
+<meta name="description" content="চাঁপাই নূর নিউজ - সত্যের পথে, অন্যায়ের বিরুদ্ধে">
+<title>চাঁপাই নূর নিউজ | সত্যের পথে, অন্যায়ের বিরুদ্ধে</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 :root{
 --green:#075b38;
 --dark:#043d27;
---gold:#e5bd56;
+--gold:#f5d36a;
 --bg:#f3f7f3;
 --text:#17251d;
 --muted:#68796e;
@@ -28,22 +28,49 @@ font-family:'Hind Siliguri',sans-serif;
 }
 .wrap{width:min(1100px,94%);margin:auto}
 
-.topline{background:var(--dark);color:white;padding:8px 0;font-size:14px}
-.topinner{display:flex;justify-content:space-between;gap:10px}
-
-.masthead{background:white;padding:17px 0}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--green)}
-.logo{
-width:70px;height:70px;border-radius:14px;
-display:grid;place-items:center;background:var(--green);
-color:var(--gold);font-size:29px;font-weight:800;
-border:3px solid var(--gold);flex-shrink:0;
+.topline{
+background:var(--dark);color:white;padding:9px 0;font-size:14px
 }
-.brand h1{font-size:clamp(20px,4vw,32px);font-weight:800;margin:0;line-height:1.4}
-.brand p{margin:0;color:var(--muted)}
+.topinner{
+display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+#today{line-height:1.8}
 
-.nav{background:var(--green);border-bottom:4px solid var(--gold)}
-.navinner{display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin}
+.masthead{
+background:linear-gradient(135deg,#075b38,#043d27);
+padding:20px 0;
+border-bottom:4px solid var(--gold);
+}
+.brand{
+display:flex;align-items:center;gap:14px;
+text-decoration:none;color:white;
+}
+.logo{
+width:70px;height:70px;border-radius:15px;
+display:grid;place-items:center;
+background:#043d27;color:var(--gold);
+font-size:25px;font-weight:800;
+border:3px solid var(--gold);
+flex-shrink:0;
+box-shadow:0 0 16px #f5d36a70;
+}
+.brand h1{
+font-size:clamp(24px,5vw,38px);
+font-weight:800;margin:0;line-height:1.35;
+color:#ffe28b;
+text-shadow:0 0 5px #f5d36a,0 0 14px #e5bd5680;
+}
+.brand p{
+margin:3px 0 0;color:white;
+font-size:17px;font-weight:600;
+}
+
+.nav{
+background:var(--green);border-bottom:4px solid var(--gold)
+}
+.navinner{
+display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin
+}
 .nav a{
 color:white;text-decoration:none;padding:12px 15px;
 white-space:nowrap;font-weight:600;flex-shrink:0;
@@ -54,14 +81,19 @@ main{padding-top:18px}
 
 .breaking{
 background:white;padding:12px;border-left:5px solid #c7352b;
-display:flex;align-items:center;gap:12px;border-radius:7px;margin-bottom:20px;
+display:flex;align-items:center;gap:12px;
+border-radius:7px;margin-bottom:20px;
 }
-.breaking strong{background:#c7352b;color:white;padding:5px 10px;border-radius:4px;white-space:nowrap}
-.breaking span{transition:opacity .2s;font-weight:600}
+.breaking strong{
+background:#c7352b;color:white;padding:5px 10px;
+border-radius:4px;white-space:nowrap
+}
+.breaking span{font-weight:600}
 
 .hero{
 display:grid;grid-template-columns:1.2fr .8fr;
-background:var(--dark);color:white;border-radius:15px;overflow:hidden;margin-bottom:30px;
+background:var(--dark);color:white;
+border-radius:15px;overflow:hidden;margin-bottom:30px;
 }
 .hero-copy{padding:30px}
 .hero-copy .tag{color:var(--gold);font-weight:bold}
@@ -76,7 +108,10 @@ font-weight:bold;margin-top:10px;
 min-height:220px;display:grid;place-items:center;text-align:center;
 padding:20px;background:linear-gradient(145deg,#0d7549,#022d1c);
 }
-.hero-art div{color:#f5d98e;font-size:30px;font-weight:bold}
+.hero-art div{
+color:#ffe28b;font-size:30px;font-weight:bold;
+text-shadow:0 0 12px #f5d36a;
+}
 
 .section{margin:32px 0;scroll-margin-top:15px}
 .section-title{
@@ -84,7 +119,8 @@ display:flex;align-items:center;justify-content:space-between;
 border-bottom:3px solid var(--green);margin-bottom:18px;
 }
 .section-title h2{
-margin:0;padding:9px 20px;color:white;background:var(--green);font-size:23px;
+margin:0;padding:9px 20px;color:white;
+background:var(--green);font-size:23px;
 }
 .section-title span{color:var(--muted)}
 
@@ -96,22 +132,29 @@ background:white;border:1px solid #e1e9e2;border-radius:13px;
 overflow:hidden;box-shadow:0 4px 15px #153b2110;min-width:0;
 }
 .news-card .thumb{
-width:100%;height:205px;background:linear-gradient(135deg,#e5efdf,#f5e9c8);
-display:grid;place-items:center;overflow:hidden;color:var(--green);font-weight:bold;
+width:100%;height:205px;
+background:linear-gradient(135deg,#e5efdf,#f5e9c8);
+display:grid;place-items:center;overflow:hidden;
+color:var(--green);font-weight:bold;
 }
-.news-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-card .thumb img{
+width:100%;height:100%;object-fit:cover;display:block
+}
 .no-image{padding:15px;text-align:center}
 .cardbody{padding:17px}
 .category{color:#987322;font-size:14px;font-weight:bold}
-.news-card h3{font-size:21px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.news-card h3{
+font-size:21px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere
+}
 .news-summary{
 color:#53645a;font-size:16px;line-height:1.8;margin:8px 0 12px;
-display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
-overflow:hidden;overflow-wrap:anywhere;
+display:-webkit-box;-webkit-line-clamp:3;
+-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
 }
 .read-more{
-display:inline-block;background:var(--green);color:white;text-decoration:none;
-padding:9px 17px;border-radius:6px;font-size:16px;font-weight:700;
+display:inline-block;background:var(--green);color:white;
+text-decoration:none;padding:9px 17px;border-radius:6px;
+font-size:16px;font-weight:700;
 }
 .read-more:hover{background:var(--dark)}
 .meta{display:block;margin-top:12px;color:#89938c;font-size:13px}
@@ -127,7 +170,9 @@ background:white;border-left:4px solid var(--gold);
 padding:16px;border-radius:8px;margin:30px 0;line-height:1.8;
 }
 footer{background:var(--dark);color:white;margin-top:40px}
-.foot{padding:25px 0;display:flex;justify-content:space-between;gap:20px}
+.foot{
+padding:25px 0;display:flex;justify-content:space-between;gap:20px
+}
 .foot p{color:#d0e1d5}
 .foot a{color:var(--gold);text-decoration:none}
 
@@ -144,6 +189,7 @@ footer{background:var(--dark);color:white;margin-top:40px}
 .compact .cardbody{padding:9px}
 .brand{gap:9px}
 .logo{width:55px;height:55px}
+.brand p{font-size:15px}
 }
 </style>
 </head>
@@ -152,18 +198,22 @@ footer{background:var(--dark);color:white;margin-top:40px}
 
 <div class="topline">
 <div class="wrap topinner">
-<span>সত্যের পথে, সংবাদের সাথে</span>
-<span id="today"></span>
+<span>সত্যের পথে, অন্যায়ের বিরুদ্ধে</span>
+<div id="today">
+<div id="bangla-date">বাংলা তারিখ লোড হচ্ছে...</div>
+<div id="hijri-date">হিজরি তারিখ লোড হচ্ছে...</div>
+<div id="english-date">ইংরেজি তারিখ লোড হচ্ছে...</div>
+</div>
 </div>
 </div>
 
 <header class="masthead">
 <div class="wrap">
 <a class="brand" href="./">
-<div class="logo">NN</div>
+<div class="logo">চাঁপাই</div>
 <div>
-<h1>CHAPAI NOOR NEWS 24</h1>
-<p>সত্যের পথে, সংবাদের সাথে</p>
+<h1>চাঁপাই নূর নিউজ</h1>
+<p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
 </div>
 </a>
 </div>
@@ -193,13 +243,13 @@ footer{background:var(--dark);color:white;margin-top:40px}
 
 <section class="hero">
 <div class="hero-copy">
-<span class="tag">CHAPAI NOOR NEWS 24</span>
+<span class="tag">চাঁপাই নূর নিউজ</span>
 <h2>সত্য ও বস্তুনিষ্ঠ সংবাদ পৌঁছে দেওয়াই আমাদের অঙ্গীকার</h2>
 <p>চাঁপাইনবাবগঞ্জ, বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ খবর পড়ুন এক জায়গায়।</p>
 <a class="goldbtn" href="#latest">সর্বশেষ সংবাদ দেখুন</a>
 </div>
 <div class="hero-art">
-<div>সত্যের পথে<br>সংবাদের সাথে<br>NOOR NEWS 24</div>
+<div>সত্যের পথে<br>অন্যায়ের বিরুদ্ধে<br>চাঁপাই নূর নিউজ</div>
 </div>
 </section>
 
@@ -254,7 +304,7 @@ footer{background:var(--dark);color:white;margin-top:40px}
 
 <div class="notice">
 <strong>সম্পাদকের নোট:</strong>
-CHAPAI NOOR NEWS 24-এ প্রকাশিত সংবাদ যাচাই করে পড়ুন।
+চাঁপাই নূর নিউজে প্রকাশিত সংবাদ যাচাই করে পড়ুন।
 সংবাদ ও তথ্যের নির্ভরযোগ্য সূত্রকে গুরুত্ব দিন।
 </div>
 
@@ -263,24 +313,57 @@ CHAPAI NOOR NEWS 24-এ প্রকাশিত সংবাদ যাচাই
 <footer>
 <div class="wrap foot">
 <div>
-<h3>CHAPAI NOOR NEWS 24</h3>
-<p>সত্যের পথে, সংবাদের সাথে</p>
+<h3>চাঁপাই নূর নিউজ</h3>
+<p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
 </div>
 <div>
 <p>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</p>
-<p>© <span id="year"></span> CHAPAI NOOR NEWS 24</p>
-<a href="admin.html">Admin Login</a>
+<p>© <span id="year"></span> চাঁপাই নূর নিউজ</p>
+<a href="admin.html">অ্যাডমিন লগইন</a>
 </div>
 </div>
 </footer>
 
 <script>
-document.getElementById("today").textContent =
-new Date().toLocaleDateString("bn-BD",{
-year:"numeric",month:"long",day:"numeric"
-});
-document.getElementById("year").textContent =
-new Date().getFullYear();
+function updateDates(){
+ const now = new Date();
+
+ // বাংলা তারিখ
+ document.getElementById("bangla-date").textContent =
+ "বাংলা: " + new Intl.DateTimeFormat("bn-BD-u-ca-beng",{
+   year:"numeric",month:"long",day:"numeric",
+   timeZone:"Asia/Dhaka"
+ }).format(now);
+
+ // হিজরি তারিখ (গণনাভিত্তিক; চাঁদ দেখার ঘোষণায় পার্থক্য হতে পারে)
+ let hijri;
+ try{
+   hijri = new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{
+     year:"numeric",month:"long",day:"numeric",
+     timeZone:"Asia/Dhaka"
+   }).format(now);
+ }catch(e){
+   hijri = new Intl.DateTimeFormat("bn-BD-u-ca-islamic",{
+     year:"numeric",month:"long",day:"numeric",
+     timeZone:"Asia/Dhaka"
+   }).format(now);
+ }
+ document.getElementById("hijri-date").textContent =
+ "হিজরি: " + hijri;
+
+ // ইংরেজি তারিখ
+ document.getElementById("english-date").textContent =
+ "ইংরেজি: " + new Intl.DateTimeFormat("en-GB",{
+   year:"numeric",month:"long",day:"numeric",
+   timeZone:"Asia/Dhaka"
+ }).format(now);
+
+ document.getElementById("year").textContent =
+ new Intl.DateTimeFormat("en",{
+   year:"numeric",timeZone:"Asia/Dhaka"
+ }).format(now);
+}
+updateDates();
 </script>
 
 <script type="module" src="app.js"></script>

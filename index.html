@@ -176,6 +176,8 @@ padding:25px 0;display:flex;justify-content:space-between;gap:20px
 }
 .foot p{color:#d0e1d5}
 .foot a{color:var(--gold);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.footer-links{display:flex;flex-direction:column;gap:7px}
 
 @media(max-width:750px){
 .news-grid{grid-template-columns:1fr}
@@ -184,6 +186,7 @@ padding:25px 0;display:flex;justify-content:space-between;gap:20px
 .hero-art{min-height:150px}
 .news-card .thumb{height:210px}
 .foot{display:block}
+.footer-links{margin-top:15px}
 }
 @media(max-width:380px){
 .compact .thumb{width:90px}
@@ -313,15 +316,24 @@ padding:25px 0;display:flex;justify-content:space-between;gap:20px
 
 <footer>
 <div class="wrap foot">
+
 <div>
 <h3>চাঁপাই নূর নিউজ</h3>
 <p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
-</div>
-<div>
 <p>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</p>
-<p>© <span id="year"></span> চাঁপাই নূর নিউজ</p>
+</div>
+
+<div>
+<h3>গুরুত্বপূর্ণ লিংক</h3>
+<div class="footer-links">
+<a href="about.html">আমাদের সম্পর্কে</a>
+<a href="contact.html">যোগাযোগ</a>
+<a href="privacy.html">গোপনীয়তা নীতি</a>
 <a href="admin.html">অ্যাডমিন লগইন</a>
 </div>
+<p>© <span id="year"></span> চাঁপাই নূর নিউজ</p>
+</div>
+
 </div>
 </footer>
 

@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b38">
+<meta name="description" content="চাঁপাই নূর নিউজ ২৪-এর সম্পাদকীয় টিম">
+<title>আমাদের টিম | চাঁপাই নূর নিউজ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--green:#075b38;
+--dark:#043d27;
+--gold:#f5d36a;
+--bg:#f3f7f3;
+--text:#17251d;
+--muted:#68796e;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:'Hind Siliguri',sans-serif;
+}
+
+.wrap{
+width:min(1100px,94%);
+margin:auto;
+}
+
+header{
+background:linear-gradient(135deg,var(--green),var(--dark));
+color:white;
+padding:25px 0;
+border-bottom:4px solid var(--gold);
+}
+
+.header-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.brand h1{
+margin:0;
+font-size:30px;
+color:#ffe28b;
+}
+
+.brand p{
+margin:3px 0 0;
+}
+
+.home-btn{
+background:var(--gold);
+color:var(--dark);
+padding:10px 17px;
+border-radius:7px;
+text-decoration:none;
+font-weight:700;
+}
+
+.hero{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:35px 15px;
+margin:25px 0;
+border-radius:14px;
+}
+
+.hero h2{
+font-size:30px;
+margin:0 0 8px;
+color:var(--gold);
+}
+
+.hero p{
+margin:0;
+line-height:1.8;
+}
+
+.section-title{
+border-bottom:3px solid var(--green);
+margin:30px 0 20px;
+}
+
+.section-title h2{
+display:inline-block;
+background:var(--green);
+color:white;
+padding:9px 20px;
+margin:0;
+font-size:22px;
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:20px;
+margin-bottom:35px;
+}
+
+.team-card{
+background:white;
+border:1px solid #e1e9e2;
+border-radius:13px;
+padding:22px 15px;
+text-align:center;
+box-shadow:0 4px 15px #153b2110;
+}
+
+.profile{
+width:95px;
+height:95px;
+border-radius:50%;
+background:linear-gradient(135deg,#075b38,#043d27);
+border:4px solid var(--gold);
+display:grid;
+place-items:center;
+margin:0 auto 14px;
+color:var(--gold);
+font-size:35px;
+font-weight:bold;
+}
+
+.team-card h3{
+margin:7px 0;
+color:var(--green);
+font-size:20px;
+}
+
+.position{
+display:inline-block;
+background:#e8f1e9;
+color:var(--green);
+padding:5px 12px;
+border-radius:20px;
+font-size:14px;
+font-weight:700;
+}
+
+.team-card p{
+color:var(--muted);
+font-size:15px;
+line-height:1.7;
+margin:12px 0 0;
+}
+
+footer{
+background:var(--dark);
+color:white;
+padding:25px 0;
+margin-top:35px;
+text-align:center;
+}
+
+footer p{
+margin:5px 0;
+color:#d0e1d5;
+}
+
+footer a{
+color:var(--gold);
+text-decoration:none;
+}
+
+@media(max-width:750px){
+.team-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.team-card{
+padding:17px 9px;
+}
+.brand h1{font-size:24px}
+.hero h2{font-size:25px}
+}
+
+@media(max-width:420px){
+.team-grid{
+grid-template-columns:1fr;
+}
+.header-content{
+display:block;
+}
+.home-btn{
+display:inline-block;
+margin-top:12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap header-content">
+<div class="brand">
+<h1>চাঁপাই নূর নিউজ</h1>
+<p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
+</div>
+<a class="home-btn" href="./">← হোম পেজ</a>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+<h2>আমাদের টিম</h2>
+<p>
+চাঁপাই নূর নিউজের সম্পাদকীয় ও সংবাদকর্মী টিম।
+সত্য ও বস্তুনিষ্ঠ সংবাদ পরিবেশনে আমরা প্রতিশ্রুতিবদ্ধ।
+</p>
+</section>
+
+<div class="section-title">
+<h2>সম্পাদকীয় বিভাগ</h2>
+</div>
+
+<section class="team-grid" id="editorial-team">
+
+<div class="team-card">
+<div class="profile">১</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">প্রকাশক ও মালিক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">২</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">সম্পাদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৩</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">নির্বাহী সম্পাদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৪</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">বার্তা সম্পাদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৫</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">সহকারী বার্তা সম্পাদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+</section>
+
+<div class="section-title">
+<h2>সংবাদ ও অনলাইন বিভাগ</h2>
+</div>
+
+<section class="team-grid">
+
+<div class="team-card">
+<div class="profile">৬</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">নিজস্ব প্রতিবেদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৭</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">ফটো ও ভিডিও সাংবাদিক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৮</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">উপজেলা প্রতিনিধি</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">৯</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">অনলাইন ও আইটি সম্পাদক</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+<div class="team-card">
+<div class="profile">১০</div>
+<h3>নাম যুক্ত হবে</h3>
+<span class="position">সোশ্যাল মিডিয়া ম্যানেজার</span>
+<p>পরিচিতি পরে যুক্ত করা হবে।</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<h3>চাঁপাই নূর নিউজ</h3>
+<p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
+<p>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</p>
+<p>© <span id="year"></span> চাঁপাই নূর নিউজ</p>
+<a href="./">হোম পেজে ফিরে যান</a>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+</html>

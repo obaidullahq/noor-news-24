@@ -4,32 +4,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b38">
 <title>Firebase Login Test</title>
 <style>
 body {
-  font-family: Arial, sans-serif;
-  background: #edf3ed;
+  margin: 0;
   padding: 20px;
+  background: #edf3ed;
+  font-family: Arial, sans-serif;
 }
 .box {
   max-width: 450px;
-  margin: 40px auto;
-  background: white;
+  margin: 50px auto;
   padding: 22px;
+  background: white;
   border-radius: 12px;
-  box-shadow: 0 4px 15px #0002;
 }
 input, button {
   width: 100%;
   padding: 13px;
-  margin: 8px 0;
+  margin: 9px 0;
   box-sizing: border-box;
+  border-radius: 7px;
 }
+input { border: 1px solid #ccc; }
 button {
   background: #075b38;
   color: white;
   border: 0;
-  border-radius: 7px;
   font-size: 16px;
 }
 #result {
@@ -41,11 +43,14 @@ button {
 <body>
 
 <div class="box">
-  <h2>Firebase Login Test</h2>
-  <input id="email" type="email" placeholder="আপনার Gmail">
-  <input id="password" type="password" placeholder="Password">
-  <button id="login">Login Test</button>
-  <p id="result">লগইন পরীক্ষার জন্য প্রস্তুত।</p>
+<h2>Firebase Login Test</h2>
+
+<input id="email" type="email" placeholder="Gmail">
+<input id="password" type="password" placeholder="Password">
+
+<button id="loginBtn">Login Test</button>
+
+<p id="result">লগইন পরীক্ষা করুন।</p>
 </div>
 
 <script type="module">
@@ -56,11 +61,11 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+// Admin Panel-এর Firebase Config
 const firebaseConfig = {
-  apiKey: "এখানে Firebase Config থেকে আসল API Key বসান",
+  apiKey: "এখানে Firebase-এর আসল API Key বসান",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
   projectId: "chapai-noor-news-24",
   storageBucket: "chapai-noor-news-24.firebasestorage.app",
@@ -72,40 +77,32 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const loginButton = document.getElementById("login");
-const result = document.getElementById("result");
-
-loginButton.addEventListener("click", async () => {
+document.getElementById("loginBtn").onclick = async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const result = document.getElementById("result");
 
   if (!email || !password) {
-    result.textContent = "Gmail এবং Password দিন।";
+    result.textContent = "Gmail ও Password লিখুন।";
     return;
   }
-
-  loginButton.disabled = true;
 
   try {
     result.textContent = "পরীক্ষা চলছে...";
 
-    const credential = await signInWithEmailAndPassword(
+    const user = await signInWithEmailAndPassword(
       auth, email, password
     );
 
-    result.textContent =
-      "SUCCESS: লগইন সফল হয়েছে!\n" +
-      credential.user.email;
+    result.textContent = "SUCCESS: " + user.user.email;
 
     await signOut(auth);
 
   } catch (error) {
     result.textContent =
       "ERROR: " + error.code + "\n" + error.message;
-  } finally {
-    loginButton.disabled = false;
   }
-});
+};
 </script>
 
 </body>

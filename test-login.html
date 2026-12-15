@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firebase Login Test</title>
-
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -39,25 +38,17 @@ button {
 }
 </style>
 </head>
-
 <body>
 
 <div class="box">
   <h2>Firebase Login Test</h2>
-
-  <input id="email" type="email"
-    placeholder="আপনার Gmail">
-
-  <input id="password" type="password"
-    placeholder="Password">
-
+  <input id="email" type="email" placeholder="আপনার Gmail">
+  <input id="password" type="password" placeholder="Password">
   <button id="login">Login Test</button>
-
-  <p id="result">লগইন পরীক্ষা করার জন্য প্রস্তুত।</p>
+  <p id="result">লগইন পরীক্ষার জন্য প্রস্তুত।</p>
 </div>
 
 <script type="module">
-
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -68,14 +59,13 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Firebase Configuration
 const firebaseConfig = {
-  apiKey: "এখানে Firebase-এর আসল API KEY বসান",
+  apiKey: "এখানে Firebase Config থেকে আসল API Key বসান",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
   projectId: "chapai-noor-news-24",
   storageBucket: "chapai-noor-news-24.firebasestorage.app",
   messagingSenderId: "228001702623",
-  appId: "1:228001702623:web:1daede63429dc45a35bf6a",
+  appId: "1:228001702623:web:0ae9082d1033edad35bf6a",
   measurementId: "G-HSGSDB1J69"
 };
 
@@ -86,7 +76,6 @@ const loginButton = document.getElementById("login");
 const result = document.getElementById("result");
 
 loginButton.addEventListener("click", async () => {
-
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -95,34 +84,29 @@ loginButton.addEventListener("click", async () => {
     return;
   }
 
+  loginButton.disabled = true;
+
   try {
-    loginButton.disabled = true;
-    result.textContent = "লগইন পরীক্ষা চলছে...";
+    result.textContent = "পরীক্ষা চলছে...";
 
     const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
+      auth, email, password
     );
 
     result.textContent =
-      "SUCCESS!\nলগইন সফল হয়েছে:\n" +
+      "SUCCESS: লগইন সফল হয়েছে!\n" +
       credential.user.email;
 
     await signOut(auth);
 
   } catch (error) {
-
     result.textContent =
-      "ERROR CODE: " + error.code +
-      "\nবিস্তারিত: " + error.message;
-
+      "ERROR: " + error.code + "\n" + error.message;
   } finally {
     loginButton.disabled = false;
   }
-
 });
-
 </script>
+
 </body>
 </html>

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b38">
 <title>চাঁপাই নূর নিউজ | অ্যাডমিন প্যানেল</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:15px;background:#edf3ed;font-family:Arial,sans-serif;color:#193126}
@@ -24,7 +25,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .reject,.delete{background:#a83232}
 .approve{background:#087443}
 #dashboard{display:none}
-#message{white-space:pre-wrap;line-height:1.6;color:#075b38}
+#message,#loginMessage{white-space:pre-wrap;line-height:1.6;color:#b42318}
+#loginMessage{font-size:14px}
 .small{font-size:13px;color:#66736a;line-height:1.6}
 .photo-box,.card{border:1px solid #d9e4dc;background:#f8fbf8;padding:12px;border-radius:9px;margin:12px 0}
 .photo-box label{display:block;font-weight:bold;color:#075b38}
@@ -40,35 +42,48 @@ hr{border:0;border-top:1px solid #e3eae5;margin:20px 0}
 .checkline input{width:auto;margin:0}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header>
 <h1>চাঁপাই নূর নিউজ</h1>
 <p>সুপার অ্যাডমিন প্যানেল</p>
 </header>
+
 <main>
 
 <section id="login">
 <h2>অ্যাডমিন লগইন</h2>
+
 <input id="email" type="email" placeholder="Admin Email" autocomplete="username">
+
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button id="loginBtn">লগইন করুন</button>
+
+<button type="button" id="loginBtn">লগইন করুন</button>
+
+<p id="loginMessage" role="alert"></p>
 </section>
 
 <section id="dashboard">
+
 <p id="welcome" class="small"></p>
 
 <h2>অপেক্ষমাণ সংবাদ অনুমোদন</h2>
 <p class="small">Writer-দের জমা দেওয়া সংবাদ যাচাই করে অনুমোদন বা বাতিল করুন।</p>
-<button id="refreshSubmissions" class="secondary">তালিকা Refresh করুন</button>
+
+<button type="button" id="refreshSubmissions" class="secondary">তালিকা Refresh করুন</button>
+
 <div id="submissionList">সংবাদ লোড হচ্ছে...</div>
 
 <hr>
 
 <h2>নিজে নতুন সংবাদ প্রকাশ করুন</h2>
+
 <input id="author" placeholder="লেখকের নাম ও পদবি">
 <input id="title" placeholder="নিউজের শিরোনাম">
 <input id="category" placeholder="বিভাগ">
+
 <textarea id="content" rows="7" placeholder="নিউজের বিস্তারিত লিখুন"></textarea>
 
 <div class="photo-box">
@@ -77,13 +92,15 @@ hr{border:0;border-top:1px solid #e3eae5;margin:20px 0}
 <div class="small">মোবাইলের Gallery থেকে ছবি বাছাই করুন।</div>
 <img id="imagePreview" alt="নির্বাচিত ছবির নমুনা">
 </div>
+
 <input id="imageUrl" type="url" placeholder="ছবির URL (ঐচ্ছিক)">
-<button id="publishBtn">নিউজ প্রকাশ করুন</button>
+
+<button type="button" id="publishBtn">নিউজ প্রকাশ করুন</button>
 
 <hr>
 
 <h2>বিজ্ঞাপন ব্যবস্থাপনা</h2>
-<p class="small">স্থানীয় দোকান, হাসপাতাল, রেস্টুরেন্ট, স্কুল বা ব্যবসার বিজ্ঞাপন এখানে যোগ করুন।</p>
+<p class="small">স্থানীয় দোকান, হাসপাতাল, রেস্টুরেন্ট, স্কুল বা ব্যবসার বিজ্ঞাপন যোগ করুন।</p>
 
 <input id="adBusiness" placeholder="ব্যবসা প্রতিষ্ঠানের নাম">
 <input id="adPhone" type="tel" placeholder="ফোন নম্বর">
@@ -109,32 +126,48 @@ hr{border:0;border-top:1px solid #e3eae5;margin:20px 0}
 বিজ্ঞাপন চালু রাখুন
 </label>
 
-<button id="saveAdBtn">বিজ্ঞাপন সংরক্ষণ করুন</button>
-<button id="cancelEditBtn" class="secondary" style="display:none">সম্পাদনা বাতিল করুন</button>
+<button type="button" id="saveAdBtn">বিজ্ঞাপন সংরক্ষণ করুন</button>
+<button type="button" id="cancelEditBtn" class="secondary" style="display:none">সম্পাদনা বাতিল করুন</button>
 
-<p class="small">নতুন বিজ্ঞাপন যোগ করলে সেটি তালিকায় দেখা যাবে। সম্পাদনা করতে বিজ্ঞাপনটি নির্বাচন করুন।</p>
 <div id="adList">বিজ্ঞাপন লোড হচ্ছে...</div>
 
 <hr>
-<button id="logoutBtn" class="secondary">লগআউট</button>
-<p id="message" role="status"></p>
-</section>
 
+<button type="button" id="logoutBtn" class="secondary">লগআউট</button>
+
+<p id="message" role="status"></p>
+
+</section>
 </main>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
- getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
- getFirestore,collection,addDoc,getDocs,query,where,doc,getDoc,
- updateDoc,writeBatch,serverTimestamp,deleteDoc
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ query,
+ where,
+ doc,
+ getDoc,
+ updateDoc,
+ writeBatch,
+ serverTimestamp,
+ deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
+ apiKey:"AIzaSyAxmo8flcBDdHBM3igdCqH0RxjTx4Npdqs",
  authDomain:"chapai-noor-news-24.firebaseapp.com",
  projectId:"chapai-noor-news-24",
  storageBucket:"chapai-noor-news-24.firebasestorage.app",
@@ -143,27 +176,69 @@ const firebaseConfig={
  measurementId:"G-HSGSDB1J69"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
+let app,auth,db;
 let selectedImageData="";
 let selectedAdImage="";
 let isAdmin=false;
 let editingAdId=null;
 
-function say(t){$("message").textContent=t}
+function say(message){
+ $("message").textContent=message;
+ $("loginMessage").textContent=message;
+}
 
-$("loginBtn").onclick=async()=>{
+function showLoginMessage(message){
+ $("loginMessage").textContent=message;
+}
+
+try{
+ app=initializeApp(firebaseConfig);
+ auth=getAuth(app);
+ db=getFirestore(app);
+}catch(error){
+ showLoginMessage("Firebase চালু হয়নি: "+error.message);
+ console.error(error);
+}
+
+// লগইন
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  showLoginMessage("ইমেইল এবং পাসওয়ার্ড লিখুন।");
+  return;
+ }
+
+ const button=$("loginBtn");
+ button.disabled=true;
+ button.textContent="লগইন হচ্ছে...";
+ showLoginMessage("Firebase-এর সঙ্গে সংযোগ করা হচ্ছে...");
+
  try{
-  say("লগইন হচ্ছে...");
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
- }catch(e){say("লগইন হয়নি: "+e.message)}
-};
+  await signInWithEmailAndPassword(auth,email,password);
+  showLoginMessage("লগইন সফল। অনুমতি যাচাই হচ্ছে...");
+ }catch(error){
+  console.error("Login error:",error);
+  showLoginMessage("লগইন ব্যর্থ: "+error.code+"\n"+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="লগইন করুন";
+ }
+});
 
+// Enter চাপলেও লগইন
+$("password").addEventListener("keydown",event=>{
+ if(event.key==="Enter") $("loginBtn").click();
+});
+
+$("email").addEventListener("keydown",event=>{
+ if(event.key==="Enter") $("loginBtn").click();
+});
+
+// Admin যাচাই
 onAuthStateChanged(auth,async user=>{
  if(!user){
   isAdmin=false;
@@ -171,12 +246,15 @@ onAuthStateChanged(auth,async user=>{
   $("dashboard").style.display="none";
   return;
  }
+
  try{
+  showLoginMessage("অ্যাডমিন অনুমতি যাচাই হচ্ছে...");
+
   const profile=await getDoc(doc(db,"users",user.uid));
   const data=profile.exists()?profile.data():null;
 
-  if(!data || !["admin","superadmin"].includes(data.role) || data.active===false){
-   say("এই অ্যাকাউন্টে Admin অনুমতি নেই।");
+  if(!data||!["admin","superadmin"].includes(data.role)||data.active===false){
+   showLoginMessage("এই অ্যাকাউন্টে Admin অনুমতি নেই।");
    await signOut(auth);
    return;
   }
@@ -184,28 +262,41 @@ onAuthStateChanged(auth,async user=>{
   isAdmin=true;
   $("login").style.display="none";
   $("dashboard").style.display="block";
+
   $("welcome").textContent="লগইন করেছেন: "+(user.email||"অ্যাডমিন");
+
+  say("অ্যাডমিন প্যানেলে স্বাগতম।");
 
   await loadSubmissions();
   await loadAds();
 
- }catch(e){
-  say("অ্যাডমিন অনুমতি যাচাই হয়নি: "+e.message);
-  await signOut(auth);
+ }catch(error){
+  console.error("Admin verification error:",error);
+  showLoginMessage("অ্যাডমিন যাচাই হয়নি: "+error.code+"\n"+error.message);
+
+  try{
+   await signOut(auth);
+  }catch(signOutError){
+   console.error(signOutError);
+  }
  }
 });
 
 // ছবি ছোট করা
 function compressImage(file){
  return new Promise((resolve,reject)=>{
-  if(!file || !file.type.startsWith("image/"))
-   return reject(new Error("একটি ছবি নির্বাচন করুন।"));
+  if(!file||!file.type.startsWith("image/")){
+   reject(new Error("একটি ছবি নির্বাচন করুন।"));
+   return;
+  }
 
   const reader=new FileReader();
+
   reader.onerror=()=>reject(new Error("ছবি পড়া যায়নি।"));
 
   reader.onload=()=>{
    const img=new Image();
+
    img.onerror=()=>reject(new Error("ছবি খোলা যায়নি।"));
 
    img.onload=()=>{
@@ -223,23 +314,27 @@ function compressImage(file){
     let quality=.72;
     let data=canvas.toDataURL("image/jpeg",quality);
 
-    while(data.length>780000 && quality>.35){
+    while(data.length>780000&&quality>.35){
      quality-=.08;
      data=canvas.toDataURL("image/jpeg",quality);
     }
 
-    if(data.length>780000)
-     return reject(new Error("ছবিটি অনেক বড়। ছোট ছবি দিন।"));
+    if(data.length>780000){
+     reject(new Error("ছবিটি অনেক বড়। ছোট ছবি দিন।"));
+     return;
+    }
 
     resolve(data);
    };
+
    img.src=reader.result;
   };
+
   reader.readAsDataURL(file);
  });
 }
 
-// সংবাদ লোড
+// Writer submissions
 async function loadSubmissions(){
  if(!isAdmin)return;
 
@@ -250,8 +345,8 @@ async function loadSubmissions(){
    collection(db,"writerSubmissions"),
    where("status","==","pending")
   );
-  const snap=await getDocs(q);
 
+  const snap=await getDocs(q);
   $("submissionList").innerHTML="";
 
   if(snap.empty){
@@ -260,12 +355,12 @@ async function loadSubmissions(){
   }
 
   snap.forEach(ds=>{
-   const d=ds.data();
+   const data=ds.data();
    const card=document.createElement("article");
    card.className="card";
 
    const h=document.createElement("h3");
-   h.textContent=d.title||"শিরোনাম নেই";
+   h.textContent=data.title||"শিরোনাম নেই";
 
    const badge=document.createElement("span");
    badge.className="badge";
@@ -273,18 +368,19 @@ async function loadSubmissions(){
 
    const meta=document.createElement("div");
    meta.className="meta";
-   meta.textContent="প্রতিবেদক: "+(d.author||"অজানা")+
-    " | বিভাগ: "+(d.category||"উল্লেখ নেই")+
-    " | ইমেইল: "+(d.writerEmail||"");
+   meta.textContent=
+    "প্রতিবেদক: "+(data.author||"অজানা")+
+    " | বিভাগ: "+(data.category||"উল্লেখ নেই")+
+    " | ইমেইল: "+(data.writerEmail||"");
 
    const body=document.createElement("p");
-   body.textContent=d.content||"";
+   body.textContent=data.content||"";
 
    card.append(h,badge,meta,body);
 
-   if(d.imageUrl && /^(https?:\/\/|data:image\/)/i.test(d.imageUrl)){
+   if(data.imageUrl&&/^(https?:\/\/|data:image\/)/i.test(data.imageUrl)){
     const img=document.createElement("img");
-    img.src=d.imageUrl;
+    img.src=data.imageUrl;
     img.alt="সংবাদের ছবি";
     img.style.cssText="width:100%;max-height:220px;object-fit:contain;border-radius:8px";
     card.append(img);
@@ -294,9 +390,8 @@ async function loadSubmissions(){
    actions.className="actions";
 
    const approve=document.createElement("button");
-   approve.className="approve";
    approve.textContent="অনুমোদন করে প্রকাশ";
-   approve.onclick=()=>approveSubmission(ds.id,d,approve);
+   approve.onclick=()=>approveSubmission(ds.id,data,approve);
 
    const reject=document.createElement("button");
    reject.className="reject";
@@ -308,14 +403,15 @@ async function loadSubmissions(){
    $("submissionList").append(card);
   });
 
- }catch(e){
-  $("submissionList").textContent="সংবাদ লোড হয়নি: "+e.message;
+ }catch(error){
+  $("submissionList").textContent=
+   "সংবাদ লোড হয়নি: "+error.code+"\n"+error.message;
  }
 }
 
 async function approveSubmission(id,data,button){
  if(!isAdmin)return;
- if(!confirm("এই সংবাদটি মূল নিউজ পোর্টালে প্রকাশ করবেন?"))return;
+ if(!confirm("এই সংবাদটি প্রকাশ করবেন?"))return;
 
  button.disabled=true;
 
@@ -347,8 +443,8 @@ async function approveSubmission(id,data,button){
   say("সংবাদ অনুমোদিত হয়েছে এবং পোর্টালে প্রকাশ করা হয়েছে।");
   await loadSubmissions();
 
- }catch(e){
-  say("অনুমোদন হয়নি: "+e.message);
+ }catch(error){
+  say("অনুমোদন হয়নি: "+error.code+"\n"+error.message);
   button.disabled=false;
  }
 }
@@ -365,18 +461,19 @@ async function rejectSubmission(id,button){
    rejectedAt:serverTimestamp(),
    rejectedBy:auth.currentUser.uid
   });
+
   say("সংবাদটি বাতিল করা হয়েছে।");
   await loadSubmissions();
 
- }catch(e){
-  say("বাতিল করা যায়নি: "+e.message);
+ }catch(error){
+  say("বাতিল করা যায়নি: "+error.code+"\n"+error.message);
   button.disabled=false;
  }
 }
 
 $("refreshSubmissions").onclick=loadSubmissions;
 
-// নিজের সংবাদ প্রকাশ
+// নিউজের ছবি
 $("photoFile").addEventListener("change",async()=>{
  selectedImageData="";
  $("imagePreview").style.display="none";
@@ -391,12 +488,13 @@ $("photoFile").addEventListener("change",async()=>{
   $("imagePreview").src=selectedImageData;
   $("imagePreview").style.display="block";
   say("ছবি যুক্ত হয়েছে।");
- }catch(e){
+ }catch(error){
   $("photoFile").value="";
-  say(e.message);
+  say(error.message);
  }
 });
 
+// নিউজ প্রকাশ
 $("publishBtn").onclick=async()=>{
  if(!isAdmin)return;
 
@@ -408,33 +506,33 @@ $("publishBtn").onclick=async()=>{
   return;
  }
 
- const btn=$("publishBtn");
- btn.disabled=true;
+ const button=$("publishBtn");
+ button.disabled=true;
 
  try{
-  const imageUrl=selectedImageData||$("imageUrl").value.trim();
-
   await addDoc(collection(db,"news"),{
    author:$("author").value.trim(),
    title,
    category:$("category").value.trim(),
    content,
    date:new Date().toISOString(),
-   imageUrl
+   imageUrl:selectedImageData||$("imageUrl").value.trim()
   });
 
   say("নিউজ সফলভাবে প্রকাশিত হয়েছে!");
 
-  ["author","title","category","content","imageUrl"].forEach(id=>$(id).value="");
+  ["author","title","category","content","imageUrl"].forEach(id=>{
+   $(id).value="";
+  });
+
   $("photoFile").value="";
   selectedImageData="";
-  $("imagePreview").removeAttribute("src");
   $("imagePreview").style.display="none";
 
- }catch(e){
-  say("প্রকাশ হয়নি: "+e.message);
+ }catch(error){
+  say("প্রকাশ হয়নি: "+error.code+"\n"+error.message);
  }finally{
-  btn.disabled=false;
+  button.disabled=false;
  }
 };
 
@@ -453,13 +551,13 @@ $("adPhoto").addEventListener("change",async()=>{
   $("adPreview").src=selectedAdImage;
   $("adPreview").style.display="block";
   say("বিজ্ঞাপনের ছবি যুক্ত হয়েছে।");
- }catch(e){
+ }catch(error){
   $("adPhoto").value="";
-  say(e.message);
+  say(error.message);
  }
 });
 
-// বিজ্ঞাপন ফর্ম পরিষ্কার
+// বিজ্ঞাপন ফর্ম রিসেট
 function resetAdForm(){
  editingAdId=null;
  selectedAdImage="";
@@ -472,11 +570,12 @@ function resetAdForm(){
  $("adActive").checked=true;
  $("adPreview").removeAttribute("src");
  $("adPreview").style.display="none";
+
  $("saveAdBtn").textContent="বিজ্ঞাপন সংরক্ষণ করুন";
  $("cancelEditBtn").style.display="none";
 }
 
-// বিজ্ঞাপন সংরক্ষণ / সম্পাদনা
+// বিজ্ঞাপন সংরক্ষণ
 $("saveAdBtn").onclick=async()=>{
  if(!isAdmin)return;
 
@@ -498,13 +597,18 @@ $("saveAdBtn").onclick=async()=>{
   return;
  }
 
- if(startDate && endDate && endDate<startDate){
+ if(startDate&&endDate&&endDate<startDate){
   say("শেষের তারিখ শুরুর তারিখের আগে হতে পারবে না।");
   return;
  }
 
- const btn=$("saveAdBtn");
- btn.disabled=true;
+ if(link&&!/^https?:\/\//i.test(link)){
+  say("ওয়েবসাইটের লিংক https:// অথবা http:// দিয়ে শুরু করুন।");
+  return;
+ }
+
+ const button=$("saveAdBtn");
+ button.disabled=true;
 
  try{
   const adData={
@@ -520,7 +624,7 @@ $("saveAdBtn").onclick=async()=>{
 
   if(editingAdId){
    await updateDoc(doc(db,"ads",editingAdId),adData);
-   say("বিজ্ঞাপন সফলভাবে আপডেট হয়েছে।");
+   say("বিজ্ঞাপন আপডেট হয়েছে।");
   }else{
    await addDoc(collection(db,"ads"),{
     ...adData,
@@ -532,10 +636,10 @@ $("saveAdBtn").onclick=async()=>{
   resetAdForm();
   await loadAds();
 
- }catch(e){
-  say("বিজ্ঞাপন সংরক্ষণ হয়নি: "+e.message);
+ }catch(error){
+  say("বিজ্ঞাপন সংরক্ষণ হয়নি: "+error.code+"\n"+error.message);
  }finally{
-  btn.disabled=false;
+  button.disabled=false;
  }
 };
 
@@ -589,6 +693,7 @@ async function loadAds(){
    const edit=document.createElement("button");
    edit.className="secondary";
    edit.textContent="সম্পাদনা";
+
    edit.onclick=()=>{
     editingAdId=ds.id;
     selectedAdImage="";
@@ -596,7 +701,10 @@ async function loadAds(){
     $("adBusiness").value=ad.businessName||"";
     $("adPhone").value=ad.phone||"";
     $("adLink").value=ad.link||"";
-    $("adImageUrl").value=ad.imageUrl?.startsWith("data:image/")?"":(ad.imageUrl||"");
+
+    $("adImageUrl").value=
+     ad.imageUrl?.startsWith("data:image/")?"":(ad.imageUrl||"");
+
     $("adStart").value=ad.startDate||"";
     $("adEnd").value=ad.endDate||"";
     $("adActive").checked=ad.active!==false;
@@ -612,25 +720,31 @@ async function loadAds(){
 
     $("saveAdBtn").textContent="পরিবর্তন সংরক্ষণ করুন";
     $("cancelEditBtn").style.display="block";
-    $("message").textContent="বিজ্ঞাপন সম্পাদনা করুন।";
+
+    say("বিজ্ঞাপন সম্পাদনা করুন।");
     $("adBusiness").scrollIntoView({behavior:"smooth",block:"center"});
    };
 
    const toggle=document.createElement("button");
    toggle.className="approve";
    toggle.textContent=ad.active===false?"চালু করুন":"বন্ধ করুন";
+
    toggle.onclick=async()=>{
     if(!confirm("বিজ্ঞাপনের অবস্থা পরিবর্তন করবেন?"))return;
+
     toggle.disabled=true;
+
     try{
      await updateDoc(doc(db,"ads",ds.id),{
       active:ad.active===false,
       updatedAt:serverTimestamp()
      });
+
      say("বিজ্ঞাপনের অবস্থা পরিবর্তন হয়েছে।");
      await loadAds();
-    }catch(e){
-     say("পরিবর্তন হয়নি: "+e.message);
+
+    }catch(error){
+     say("পরিবর্তন হয়নি: "+error.code+"\n"+error.message);
      toggle.disabled=false;
     }
    };
@@ -638,15 +752,19 @@ async function loadAds(){
    const del=document.createElement("button");
    del.className="delete";
    del.textContent="মুছে ফেলুন";
+
    del.onclick=async()=>{
     if(!confirm("এই বিজ্ঞাপন স্থায়ীভাবে মুছে ফেলবেন?"))return;
+
     del.disabled=true;
+
     try{
      await deleteDoc(doc(db,"ads",ds.id));
      say("বিজ্ঞাপন মুছে ফেলা হয়েছে।");
      await loadAds();
-    }catch(e){
-     say("মুছে ফেলা যায়নি: "+e.message);
+
+    }catch(error){
+     say("মুছে ফেলা যায়নি: "+error.code+"\n"+error.message);
      del.disabled=false;
     }
    };
@@ -656,13 +774,23 @@ async function loadAds(){
    $("adList").append(card);
   });
 
- }catch(e){
-  $("adList").textContent="বিজ্ঞাপন লোড হয়নি: "+e.message;
+ }catch(error){
+  $("adList").textContent=
+   "বিজ্ঞাপন লোড হয়নি: "+error.code+"\n"+error.message;
  }
 }
 
 $("cancelEditBtn").onclick=resetAdForm;
-$("logoutBtn").onclick=()=>signOut(auth);
+
+$("logoutBtn").onclick=async()=>{
+ try{
+  await signOut(auth);
+  showLoginMessage("আপনি লগআউট করেছেন।");
+ }catch(error){
+  say("লগআউট হয়নি: "+error.message);
+ }
+};
+
 </script>
 </body>
 </html>

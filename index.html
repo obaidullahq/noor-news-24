@@ -13,185 +13,69 @@
 
 <style>
 :root{
---green:#075b38;
---dark:#043d27;
---gold:#f5d36a;
---bg:#f3f7f3;
---text:#17251d;
---muted:#68796e;
+--green:#075b38;--dark:#043d27;--gold:#f5d36a;
+--bg:#f3f7f3;--text:#17251d;--muted:#68796e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:'Hind Siliguri',sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',sans-serif}
 .wrap{width:min(1100px,94%);margin:auto}
-
-.topline{
-background:var(--dark);color:white;padding:9px 0;font-size:14px
-}
-.topinner{
-display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
-}
+.topline{background:var(--dark);color:white;padding:9px 0;font-size:14px}
+.topinner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #today{line-height:1.8}
 #today div{color:#fff}
-
-.masthead{
-background:linear-gradient(135deg,#075b38,#043d27);
-padding:20px 0;
-border-bottom:4px solid var(--gold);
-}
-.brand{
-display:flex;align-items:center;gap:14px;
-text-decoration:none;color:white;
-}
-.logo{
-width:70px;height:70px;border-radius:15px;
-display:grid;place-items:center;
-background:#043d27;color:var(--gold);
-font-size:25px;font-weight:800;
-border:3px solid var(--gold);
-flex-shrink:0;
-box-shadow:0 0 16px #f5d36a70;
-}
-.brand h1{
-font-size:clamp(24px,5vw,38px);
-font-weight:800;margin:0;line-height:1.35;
-color:#ffe28b;
-text-shadow:0 0 5px #f5d36a,0 0 14px #e5bd5680;
-}
-.brand p{
-margin:3px 0 0;color:white;
-font-size:17px;font-weight:600;
-}
-
-.nav{
-background:var(--green);border-bottom:4px solid var(--gold)
-}
-.navinner{
-display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin
-}
-.nav a{
-color:white;text-decoration:none;padding:12px 15px;
-white-space:nowrap;font-weight:600;flex-shrink:0;
-}
+.masthead{background:linear-gradient(135deg,#075b38,#043d27);padding:20px 0;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:white}
+.logo{width:70px;height:70px;border-radius:15px;display:grid;place-items:center;background:#043d27;color:var(--gold);font-size:25px;font-weight:800;border:3px solid var(--gold);flex-shrink:0;box-shadow:0 0 16px #f5d36a70}
+.brand h1{font-size:clamp(24px,5vw,38px);font-weight:800;margin:0;line-height:1.35;color:#ffe28b;text-shadow:0 0 5px #f5d36a,0 0 14px #e5bd5680}
+.brand p{margin:3px 0 0;color:white;font-size:17px;font-weight:600}
+.nav{background:var(--green);border-bottom:4px solid var(--gold)}
+.navinner{display:flex;overflow-x:auto;gap:3px;scrollbar-width:thin}
+.nav a{color:white;text-decoration:none;padding:12px 15px;white-space:nowrap;font-weight:600;flex-shrink:0}
 .nav a:hover,.nav a.active{background:var(--dark)}
-
+.nav a.writer-link{color:var(--gold)}
 main{padding-top:18px}
-
-.breaking{
-background:white;padding:12px;border-left:5px solid #c7352b;
-display:flex;align-items:center;gap:12px;
-border-radius:7px;margin-bottom:20px;
-}
-.breaking strong{
-background:#c7352b;color:white;padding:5px 10px;
-border-radius:4px;white-space:nowrap
-}
+.breaking{background:white;padding:12px;border-left:5px solid #c7352b;display:flex;align-items:center;gap:12px;border-radius:7px;margin-bottom:20px}
+.breaking strong{background:#c7352b;color:white;padding:5px 10px;border-radius:4px;white-space:nowrap}
 .breaking span{font-weight:600}
-
-.hero{
-display:grid;grid-template-columns:1.2fr .8fr;
-background:var(--dark);color:white;
-border-radius:15px;overflow:hidden;margin-bottom:30px;
-}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;background:var(--dark);color:white;border-radius:15px;overflow:hidden;margin-bottom:30px}
 .hero-copy{padding:30px}
 .hero-copy .tag{color:var(--gold);font-weight:bold}
 .hero h2{font-size:clamp(25px,4vw,37px);line-height:1.5;margin:12px 0}
 .hero p{color:#dce9df;font-size:17px}
-.goldbtn{
-display:inline-block;background:var(--gold);color:#17251d;
-text-decoration:none;padding:10px 20px;border-radius:7px;
-font-weight:bold;margin-top:10px;
-}
-.hero-art{
-min-height:220px;display:grid;place-items:center;text-align:center;
-padding:20px;background:linear-gradient(145deg,#0d7549,#022d1c);
-}
-.hero-art div{
-color:#ffe28b;font-size:30px;font-weight:bold;
-text-shadow:0 0 12px #f5d36a;
-}
-
+.goldbtn{display:inline-block;background:var(--gold);color:#17251d;text-decoration:none;padding:10px 20px;border-radius:7px;font-weight:bold;margin-top:10px}
+.hero-art{min-height:220px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(145deg,#0d7549,#022d1c)}
+.hero-art div{color:#ffe28b;font-size:30px;font-weight:bold;text-shadow:0 0 12px #f5d36a}
 .section{margin:32px 0;scroll-margin-top:15px}
-.section-title{
-display:flex;align-items:center;justify-content:space-between;
-border-bottom:3px solid var(--green);margin-bottom:18px;
-}
-.section-title h2{
-margin:0;padding:9px 20px;color:white;
-background:var(--green);font-size:23px;
-}
+.section-title{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--green);margin-bottom:18px}
+.section-title h2{margin:0;padding:9px 20px;color:white;background:var(--green);font-size:23px}
 .section-title span{color:var(--muted)}
-
-.news-grid{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
-}
-.news-card{
-background:white;border:1px solid #e1e9e2;border-radius:13px;
-overflow:hidden;box-shadow:0 4px 15px #153b2110;min-width:0;
-}
-.news-card .thumb{
-width:100%;height:205px;
-background:linear-gradient(135deg,#e5efdf,#f5e9c8);
-display:grid;place-items:center;overflow:hidden;
-color:var(--green);font-weight:bold;
-}
-.news-card .thumb img{
-width:100%;height:100%;object-fit:cover;display:block
-}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.news-card{background:white;border:1px solid #e1e9e2;border-radius:13px;overflow:hidden;box-shadow:0 4px 15px #153b2110;min-width:0}
+.news-card .thumb{width:100%;height:205px;background:linear-gradient(135deg,#e5efdf,#f5e9c8);display:grid;place-items:center;overflow:hidden;color:var(--green);font-weight:bold}
+.news-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .no-image{padding:15px;text-align:center}
 .cardbody{padding:17px}
 .category{color:#987322;font-size:14px;font-weight:bold}
-.news-card h3{
-font-size:21px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere
-}
-.news-summary{
-color:#53645a;font-size:16px;line-height:1.8;margin:8px 0 12px;
-display:-webkit-box;-webkit-line-clamp:3;
--webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
-}
-.read-more{
-display:inline-block;background:var(--green);color:white;
-text-decoration:none;padding:9px 17px;border-radius:6px;
-font-size:16px;font-weight:700;
-}
+.news-card h3{font-size:21px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.news-summary{color:#53645a;font-size:16px;line-height:1.8;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.read-more{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:9px 17px;border-radius:6px;font-size:16px;font-weight:700}
 .read-more:hover{background:var(--dark)}
 .meta{display:block;margin-top:12px;color:#89938c;font-size:13px}
-
 .compact .news-card{display:flex;align-items:stretch}
 .compact .thumb{width:120px;height:auto;min-height:140px;flex-shrink:0}
 .compact .cardbody{flex:1;padding:13px;min-width:0}
 .compact .news-card h3{font-size:18px}
 .compact .news-summary{font-size:14px}
-
-.notice{
-background:white;border-left:4px solid var(--gold);
-padding:16px;border-radius:8px;margin:30px 0;line-height:1.8;
-}
-
+.notice{background:white;border-left:4px solid var(--gold);padding:16px;border-radius:8px;margin:30px 0;line-height:1.8}
 footer{background:var(--dark);color:white;margin-top:40px}
-.foot{
-padding:25px 0;display:flex;justify-content:space-between;gap:20px
-}
+.foot{padding:25px 0;display:flex;justify-content:space-between;gap:20px}
 .foot p{color:#d0e1d5}
 .foot a{color:var(--gold);text-decoration:none}
 .foot a:hover{text-decoration:underline}
-
-.footer-links{
-display:flex;
-align-items:center;
-flex-wrap:wrap;
-gap:9px;
-}
-.footer-links a{
-color:var(--gold);
-text-decoration:none;
-font-weight:600;
-}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.footer-links a{color:var(--gold);text-decoration:none;font-weight:600}
 .footer-links span{color:white}
-
 @media(max-width:750px){
 .news-grid{grid-template-columns:1fr}
 .hero{grid-template-columns:1fr}
@@ -250,6 +134,7 @@ font-weight:600;
 <a href="#entertainment">বিনোদন</a>
 <a href="#education">শিক্ষা</a>
 <a href="#others">অন্যান্য</a>
+<a class="writer-link" href="writer.html">✍️ রাইটার লগইন</a>
 </div>
 </nav>
 
@@ -273,12 +158,8 @@ font-weight:600;
 </section>
 
 <section id="latest" class="section">
-<div class="section-title">
-<h2>সর্বশেষ সংবাদ</h2><span>Latest News</span>
-</div>
-<div id="news-grid" class="news-grid">
-<p>সংবাদ লোড হচ্ছে...</p>
-</div>
+<div class="section-title"><h2>সর্বশেষ সংবাদ</h2><span>Latest News</span></div>
+<div id="news-grid" class="news-grid"><p>সংবাদ লোড হচ্ছে...</p></div>
 </section>
 
 <section id="national" class="section">
@@ -326,18 +207,15 @@ font-weight:600;
 চাঁপাই নূর নিউজে প্রকাশিত সংবাদ যাচাই করে পড়ুন।
 সংবাদ ও তথ্যের নির্ভরযোগ্য সূত্রকে গুরুত্ব দিন।
 </div>
-
 </main>
 
 <footer>
 <div class="wrap foot">
-
 <div>
 <h3>চাঁপাই নূর নিউজ</h3>
 <p>সত্যের পথে, অন্যায়ের বিরুদ্ধে</p>
 <p>চাঁপাইনবাবগঞ্জ, বাংলাদেশ</p>
 </div>
-
 <div>
 <h3>গুরুত্বপূর্ণ লিংক</h3>
 <div class="footer-links">
@@ -348,135 +226,73 @@ font-weight:600;
 <a href="privacy.html">গোপনীয়তা নীতি</a>
 </div>
 <p><a href="admin.html">অ্যাডমিন লগইন</a></p>
+<p><a href="writer.html">✍️ রাইটার লগইন</a></p>
 <p>© <span id="year"></span> চাঁপাই নূর নিউজ</p>
 </div>
-
 </div>
 </footer>
 
 <script>
-const dhakaOptions = {
- timeZone:"Asia/Dhaka",
- year:"numeric",
- month:"long",
- day:"numeric"
+const dhakaOptions={
+timeZone:"Asia/Dhaka",year:"numeric",month:"long",day:"numeric"
 };
 
-// বাংলাদেশি বাংলা ক্যালেন্ডার
 function getBanglaDate(date){
- const months = [
-  "বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র",
-  "আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ",
-  "ফাল্গুন","চৈত্র"
- ];
-
- const monthDays = [31,31,31,31,31,31,30,30,30,30,29,30];
-
- const parts = new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Asia/Dhaka",
-  year:"numeric",month:"numeric",day:"numeric"
- }).formatToParts(date);
-
- const getPart = type => Number(parts.find(p=>p.type===type).value);
-
- const year = getPart("year");
- const month = getPart("month");
- const day = getPart("day");
-
- // বাংলাদেশে বাংলা নববর্ষ ১৪ এপ্রিল
- let banglaYear = year - 593;
- let start = new Date(Date.UTC(year,3,14));
-
- if(month < 4 || (month === 4 && day < 14)){
-  banglaYear = year - 594;
-  start = new Date(Date.UTC(year-1,3,14));
- }
-
- const todayUTC = Date.UTC(year,month-1,day);
- let diff = Math.floor((todayUTC-start.getTime())/86400000);
-
- // অধিবর্ষে ফাল্গুন ৩০ দিন
- const leapYear = (y)=> (y%4===0 && y%100!==0) || y%400===0;
- if(leapYear(year) && diff >= 306) monthDays[10] = 30;
- else monthDays[10] = 29;
-
- let banglaMonth = 0;
- while(banglaMonth < 11 && diff >= monthDays[banglaMonth]){
-  diff -= monthDays[banglaMonth];
-  banglaMonth++;
- }
-
- const banglaDay = diff + 1;
- const bn = n => new Intl.NumberFormat("bn-BD").format(n);
-
- return bn(banglaDay)+" "+months[banglaMonth]+" "+bn(banglaYear);
+const months=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+const monthDays=[31,31,31,31,31,31,30,30,30,30,29,30];
+const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
+const getPart=type=>Number(parts.find(p=>p.type===type).value);
+const year=getPart("year"),month=getPart("month"),day=getPart("day");
+let banglaYear=year-593;
+let start=new Date(Date.UTC(year,3,14));
+if(month<4||(month===4&&day<14)){
+banglaYear=year-594;
+start=new Date(Date.UTC(year-1,3,14));
+}
+const todayUTC=Date.UTC(year,month-1,day);
+let diff=Math.floor((todayUTC-start.getTime())/86400000);
+const leapYear=y=>(y%4===0&&y%100!==0)||y%400===0;
+if(leapYear(year)&&diff>=306)monthDays[10]=30;
+else monthDays[10]=29;
+let banglaMonth=0;
+while(banglaMonth<11&&diff>=monthDays[banglaMonth]){
+diff-=monthDays[banglaMonth];banglaMonth++;
+}
+const banglaDay=diff+1;
+const bn=n=>new Intl.NumberFormat("bn-BD").format(n);
+return bn(banglaDay)+" "+months[banglaMonth]+" "+bn(banglaYear);
 }
 
 function updateDates(){
- const now = new Date();
-
- // বাংলা তারিখ
- try{
-  document.getElementById("bangla-date").textContent =
-   "বাংলা: "+getBanglaDate(now);
- }catch(error){
-  console.error("Bangla date error:",error);
-  document.getElementById("bangla-date").textContent =
-   "বাংলা তারিখ পাওয়া যায়নি";
- }
-
- // হিজরি তারিখ
- try{
-  const hijri = new Intl.DateTimeFormat(
-   "bn-BD-u-ca-islamic-umalqura",dhakaOptions
-  ).format(now);
-
-  document.getElementById("hijri-date").textContent =
-   "হিজরি: "+hijri;
- }catch(error){
-  try{
-   const hijri = new Intl.DateTimeFormat(
-    "ar-SA-u-ca-islamic",{
-     timeZone:"Asia/Dhaka",
-     year:"numeric",month:"long",day:"numeric"
-    }
-   ).format(now);
-
-   document.getElementById("hijri-date").textContent =
-    "হিজরি: "+hijri;
-  }catch(secondError){
-   document.getElementById("hijri-date").textContent =
-    "হিজরি তারিখ পাওয়া যায়নি";
-  }
- }
-
- // ইংরেজি তারিখ
- try{
-  const english = new Intl.DateTimeFormat(
-   "en-GB",dhakaOptions
-  ).format(now);
-
-  document.getElementById("english-date").textContent =
-   "English: "+english;
- }catch(error){
-  document.getElementById("english-date").textContent =
-   "English date unavailable";
- }
-
- document.getElementById("year").textContent =
- new Intl.DateTimeFormat("en",{
-  year:"numeric",
-  timeZone:"Asia/Dhaka"
- }).format(now);
+const now=new Date();
+try{
+document.getElementById("bangla-date").textContent="বাংলা: "+getBanglaDate(now);
+}catch(error){
+document.getElementById("bangla-date").textContent="বাংলা তারিখ পাওয়া যায়নি";
 }
-
+try{
+const hijri=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",dhakaOptions).format(now);
+document.getElementById("hijri-date").textContent="হিজরি: "+hijri;
+}catch(error){
+try{
+const hijri=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{timeZone:"Asia/Dhaka",year:"numeric",month:"long",day:"numeric"}).format(now);
+document.getElementById("hijri-date").textContent="হিজরি: "+hijri;
+}catch(secondError){
+document.getElementById("hijri-date").textContent="হিজরি তারিখ পাওয়া যায়নি";
+}
+}
+try{
+const english=new Intl.DateTimeFormat("en-GB",dhakaOptions).format(now);
+document.getElementById("english-date").textContent="English: "+english;
+}catch(error){
+document.getElementById("english-date").textContent="English date unavailable";
+}
+document.getElementById("year").textContent=new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Dhaka"}).format(now);
+}
 updateDates();
-
-// প্রতি ৬০ সেকেন্ডে তারিখ আপডেট
 setInterval(updateDates,60000);
 </script>
 
 <script type="module" src="app.js"></script>
-
 </body>
 </html>

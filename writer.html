@@ -45,42 +45,34 @@ button.secondary{background:#5b665f}
 <h2>নতুন সংবাদ জমা দিন</h2>
 <p class="meta" id="writerInfo"></p>
 <div class="note">আপনার সংবাদ প্রথমে অ্যাডমিনের কাছে যাবে। অনুমোদনের পর মূল ওয়েবসাইটে প্রকাশ হবে।</div>
-
 <input id="writerName" placeholder="প্রতিবেদকের নাম">
 <input id="title" placeholder="সংবাদের শিরোনাম">
-
 <label class="meta">আপনার নির্ধারিত বিভাগ</label>
 <select id="category" disabled>
 <option value="">বিভাগ লোড হচ্ছে...</option>
 </select>
-
 <textarea id="content" rows="9" placeholder="সংবাদের বিস্তারিত লিখুন"></textarea>
 <input id="imageUrl" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)">
-
 <button id="submitBtn">সংবাদ জমা দিন</button>
 <button id="logoutBtn" class="secondary">লগআউট</button>
 </section>
-
 <p id="message" role="status"></p>
 </main>
 </div>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
 getAuth,signInWithEmailAndPassword,
 onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import {
 getFirestore,doc,getDoc,collection,
 addDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_NEW_API_KEY",
+  apiKey: "AIzaSyAxmo8flcBDdHBM3igdqCqH0RxjTx4Npdqs",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
   projectId: "chapai-noor-news-24",
   storageBucket: "chapai-noor-news-24.firebasestorage.app",
@@ -114,13 +106,13 @@ async function checkWriter(user){
 
   if(!profile || profile.role!=="writer" || profile.active!==true){
    await signOut(auth);
-   showMessage("এই অ্যাকাউন্টে রাইটার অনুমতি নেই। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।");
+   showMessage("এই অ্যাকাউন্টে রাইটার অনুমতি নেই।");
    return;
   }
 
   if(!profile.category){
    await signOut(auth);
-   showMessage("আপনার অ্যাকাউন্টে কোনো বিভাগ নির্ধারণ করা হয়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।");
+   showMessage("আপনার অ্যাকাউন্টে কোনো বিভাগ নির্ধারণ করা হয়নি।");
    return;
   }
 
@@ -134,7 +126,6 @@ async function checkWriter(user){
   $("login").style.display="none";
   $("dashboard").style.display="block";
   $("writerInfo").textContent="লগইন: "+approvedWriter.email;
-
   $("writerName").value=approvedWriter.name;
 
   $("category").innerHTML="";
@@ -164,7 +155,7 @@ $("loginBtn").onclick=async()=>{
   showMessage("লগইন হচ্ছে...");
   await signInWithEmailAndPassword(auth,email,password);
  }catch(error){
-  showMessage("লগইন হয়নি: "+error.message);
+  showMessage("লগইন হয়নি: "+error.code+" "+error.message);
  }
 };
 
@@ -209,7 +200,6 @@ $("submitBtn").onclick=async()=>{
   $("title").value="";
   $("content").value="";
   $("imageUrl").value="";
-
   showMessage("সংবাদ অ্যাডমিনের কাছে জমা হয়েছে। অনুমোদনের পর প্রকাশ করা হবে।");
 
  }catch(error){

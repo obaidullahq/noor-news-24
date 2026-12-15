@@ -4,29 +4,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Firebase Login Test</title>
+<meta name="theme-color" content="#075b38">
+<title>Writer Firebase পরীক্ষা</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #edf3ed;
+  color: #193126;
+}
+.box {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+h2 { color: #075b38; }
+input, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 7px;
+  font-size: 16px;
+}
+input { border: 1px solid #ccc; }
+button {
+  border: 0;
+  background: #087443;
+  color: white;
+  font-weight: bold;
+}
+#result { line-height: 1.6; overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
+
+<div class="box">
 <h2>Writer Firebase পরীক্ষা</h2>
+
 <input id="email" type="email" placeholder="Writer Gmail">
 <input id="password" type="password" placeholder="Password">
+
 <button id="login">লগইন পরীক্ষা</button>
+
 <p id="result">প্রস্তুত</p>
+</div>
 
 <script type="module">
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth, signInWithEmailAndPassword}
+import {
+  getAuth,
+  signInWithEmailAndPassword
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "এখানে Admin Panel-এর আসল API Key বসান",
+  apiKey: "AIzaSyAxmo8flcBDdHBM3igdCqH0RxjTx4Npdqs",
   authDomain: "chapai-noor-news-24.firebaseapp.com",
   projectId: "chapai-noor-news-24",
   storageBucket: "chapai-noor-news-24.firebasestorage.app",
   messagingSenderId: "228001702623",
-  appId: "1:228001702623:web:0ae9082d1033edad35bf6a"
+  appId: "1:228001702623:web:0ae9082d1033edad35bf6a",
+  measurementId: "G-HSGSDB1J69"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -35,15 +79,28 @@ const auth = getAuth(app);
 document.getElementById("login").onclick = async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const result = document.getElementById("result");
+  const button = document.getElementById("login");
+
+  if (!email || !password) {
+    result.textContent = "ইমেইল ও পাসওয়ার্ড লিখুন।";
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "লগইন পরীক্ষা হচ্ছে...";
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    document.getElementById("result").textContent = "SUCCESS: Login হয়েছে!";
+    result.textContent = "SUCCESS: Writer Login সফল হয়েছে!";
   } catch (error) {
-    document.getElementById("result").textContent =
-      "ERROR: " + error.code + " " + error.message;
+    result.textContent =
+      "ERROR: " + error.code + "\n" + error.message;
+  } finally {
+    button.disabled = false;
   }
 };
 </script>
+
 </body>
 </html>

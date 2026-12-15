@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b38">
+<title>চাঁপাই নূর নিউজ | রাইটার প্যানেল</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#edf3ed;font-family:Arial,sans-serif;color:#183126}
+.wrap{max-width:560px;margin:22px auto;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 22px #00000012}
+.header{background:#075b38;color:#fff;text-align:center;padding:22px 16px;border-bottom:4px solid #d6ad35}
+.header h1{font-size:23px;margin:0 0 7px}
+.header p{margin:0;font-size:14px}
+main{padding:20px}
+h2{font-size:19px;color:#075b38;margin:4px 0 14px}
+input,textarea,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:16px}
+input,textarea{border:1px solid #cbd8ce;background:#fff}
+textarea{resize:vertical;line-height:1.6}
+button{border:0;background:#087443;color:#fff;font-weight:bold;cursor:pointer}
+button.secondary{background:#5b665f}
+#dashboard{display:none}
+#message{white-space:pre-wrap;line-height:1.6;color:#075b38;font-size:14px}
+.note{background:#fff8e5;border-left:4px solid #d6ad35;padding:11px;border-radius:7px;font-size:13px;line-height:1.6;margin:12px 0}
+.meta{font-size:13px;color:#66736a;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+<h1>চাঁপাই নূর নিউজ</h1>
+<p>রাইটার প্যানেল</p>
+</header>
+<main>
+<section id="login">
+<h2>রাইটার লগইন</h2>
+<input id="email" type="email" placeholder="আপনার অনুমোদিত Gmail" autocomplete="username">
+<input id="password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+<button id="loginBtn">লগইন করুন</button>
+<p class="meta">শুধুমাত্র অ্যাডমিনের অনুমোদিত রাইটার অ্যাকাউন্ট দিয়ে প্রবেশ করা যাবে।</p>
+</section>
+
+<section id="dashboard">
+<h2>নতুন সংবাদ জমা দিন</h2>
+<p class="meta" id="writerInfo"></p>
+<div class="note">আপনার পাঠানো সংবাদ প্রথমে অ্যাডমিনের কাছে পর্যালোচনার জন্য যাবে। অ্যাডমিন অনুমোদন না করা পর্যন্ত এটি মূল পোর্টালে প্রকাশ হবে না।</div>
+<input id="writerName" placeholder="আপনার প্রতিবেদক নাম">
+<input id="title" placeholder="সংবাদের শিরোনাম">
+<input id="category" placeholder="সংবাদের বিভাগ">
+<textarea id="content" rows="9" placeholder="সংবাদের বিস্তারিত লিখুন"></textarea>
+<input id="imageUrl" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)">
+<button id="submitBtn">সংবাদ জমা দিন</button>
+<button id="logoutBtn" class="secondary">লগআউট</button>
+</section>
+<p id="message" role="status"></p>
+</main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAxmo8flcBDdHBM3igdqCqH0RxjTx4Npdqs",
+  authDomain: "chapai-noor-news-24.firebaseapp.com",
+  projectId: "chapai-noor-news-24",
+  storageBucket: "chapai-noor-news-24.firebasestorage.app",
+  messagingSenderId: "228001702623",
+  appId: "1:228001702623:web:0ae9082d1033edad35bf6a",
+  measurementId: "G-HSGSDB1J69"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let approvedWriter = null;
+
+function showMessage(text){ $("message").textContent = text; }
+
+async function checkWriter(user){
+  if(!user) {
+    approvedWriter = null;
+    $("login").style.display = "block";
+    $("dashboard").style.display = "none";
+    return;
+  }
+  try {
+    const userSnap = await getDoc(doc(db,"users",user.uid));
+    const profile = userSnap.exists() ? userSnap.data() : null;
+    if(!profile || profile.role !== "writer" || profile.active === false){
+      await signOut(auth);
+      $("login").style.display = "block";
+      $("dashboard").style.display = "none";
+      showMessage("এই অ্যাকাউন্টে রাইটার অনুমতি নেই। অ্যাডমিনের সঙ্গে যোগাযোগ করুন।");
+      return;
+    }
+    approvedWriter = {uid:user.uid,email:user.email || "",name:profile.name || ""};
+    $("login").style.display = "none";
+    $("dashboard").style.display = "block";
+    $("writerInfo").textContent = "লগইন: " + approvedWriter.email;
+    $("writerName").value = approvedWriter.name;
+    showMessage("স্বাগতম। আপনার সংবাদ জমা দিতে পারবেন।");
+  } catch(error) {
+    await signOut(auth);
+    showMessage("অনুমতি যাচাই হয়নি: " + error.message + "। Firebase Rules পরীক্ষা করুন।");
+  }
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email || !password){showMessage("Gmail ও পাসওয়ার্ড লিখুন।");return;}
+  try{
+    showMessage("লগইন হচ্ছে...");
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){showMessage("লগইন হয়নি: "+error.message);}
+});
+
+onAuthStateChanged(auth,checkWriter);
+
+$("submitBtn").addEventListener("click",async()=>{
+  if(!auth.currentUser || !approvedWriter){showMessage("আগে অনুমোদিত রাইটার হিসেবে লগইন করুন।");return;}
+  const title=$("title").value.trim();
+  const content=$("content").value.trim();
+  if(!title || !content){showMessage("সংবাদের শিরোনাম ও বিস্তারিত লিখুন।");return;}
+  const imageUrl=$("imageUrl").value.trim();
+  if(imageUrl && !/^https?:\/\//i.test(imageUrl)){showMessage("ছবির লিংক http:// অথবা https:// দিয়ে শুরু হতে হবে।");return;}
+  try{
+    $("submitBtn").disabled=true;
+    showMessage("সংবাদ জমা হচ্ছে...");
+    await addDoc(collection(db,"writerSubmissions"),{
+      title,
+      category:$("category").value.trim(),
+      author:$("writerName").value.trim() || approvedWriter.name || "প্রতিবেদক",
+      content,
+      imageUrl,
+      writerUid:approvedWriter.uid,
+      writerEmail:approvedWriter.email,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+    $("title").value="";
+    $("category").value="";
+    $("content").value="";
+    $("imageUrl").value="";
+    showMessage("সংবাদ অ্যাডমিনের কাছে জমা হয়েছে। অনুমোদনের পর প্রকাশ করা হবে।");
+  }catch(error){
+    showMessage("সংবাদ জমা হয়নি: "+error.message+"। Firestore Rules সেট করতে হবে।");
+  }finally{$("submitBtn").disabled=false;}
+});
+
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+</script>
+</body>
+</html>

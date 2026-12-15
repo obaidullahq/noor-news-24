@@ -5,57 +5,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firebase Login Test</title>
+
 <style>
-body{font-family:Arial;background:#edf3ed;padding:20px}
-.box{max-width:450px;margin:40px auto;background:white;padding:22px;border-radius:12px}
-input,button{width:100%;padding:13px;margin:8px 0;box-sizing:border-box}
-button{background:#075b38;color:white;border:0;border-radius:7px}
-#result{white-space:pre-wrap;overflow-wrap:anywhere}
+body {
+  font-family: Arial, sans-serif;
+  background: #edf3ed;
+  padding: 20px;
+}
+.box {
+  max-width: 450px;
+  margin: 40px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #0002;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #075b38;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-size: 16px;
+}
+#result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 </style>
 </head>
+
 <body>
+
 <div class="box">
-<h2>Firebase Login Test</h2>
-<input id="email" type="email" placeholder="Gmail">
-<input id="password" type="password" placeholder="Password">
-<button id="login">Login Test</button>
-<p id="result"></p>
+  <h2>Firebase Login Test</h2>
+
+  <input id="email" type="email"
+    placeholder="আপনার Gmail">
+
+  <input id="password" type="password"
+    placeholder="Password">
+
+  <button id="login">Login Test</button>
+
+  <p id="result">লগইন পরীক্ষা করার জন্য প্রস্তুত।</p>
 </div>
 
 <script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-getAuth, signInWithEmailAndPassword, signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+// Firebase Configuration
 const firebaseConfig = {
-apiKey: "আপনার Firebase Config-এর API Key",
-authDomain: "chapai-noor-news-24.firebaseapp.com",
-projectId: "chapai-noor-news-24",
-storageBucket: "chapai-noor-news-24.firebasestorage.app",
-messagingSenderId: "228001702623",
-appId: "1:228001702623:web:1daede63429dc45a35bf6a"
+  apiKey: "এখানে Firebase-এর আসল API KEY বসান",
+  authDomain: "chapai-noor-news-24.firebaseapp.com",
+  projectId: "chapai-noor-news-24",
+  storageBucket: "chapai-noor-news-24.firebasestorage.app",
+  messagingSenderId: "228001702623",
+  appId: "1:228001702623:web:1daede63429dc45a35bf6a",
+  measurementId: "G-HSGSDB1J69"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-document.getElementById("login").onclick = async () => {
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
+const loginButton = document.getElementById("login");
 const result = document.getElementById("result");
 
-try {
-result.textContent = "পরীক্ষা চলছে...";
-const credential = await signInWithEmailAndPassword(auth,email,password);
-result.textContent = "SUCCESS: " + credential.user.email;
-await signOut(auth);
-} catch(error) {
-result.textContent = error.code + "\n" + error.message;
-}
-};
+loginButton.addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    result.textContent = "Gmail এবং Password দিন।";
+    return;
+  }
+
+  try {
+    loginButton.disabled = true;
+    result.textContent = "লগইন পরীক্ষা চলছে...";
+
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    result.textContent =
+      "SUCCESS!\nলগইন সফল হয়েছে:\n" +
+      credential.user.email;
+
+    await signOut(auth);
+
+  } catch (error) {
+
+    result.textContent =
+      "ERROR CODE: " + error.code +
+      "\nবিস্তারিত: " + error.message;
+
+  } finally {
+    loginButton.disabled = false;
+  }
+
+});
+
 </script>
 </body>
 </html>

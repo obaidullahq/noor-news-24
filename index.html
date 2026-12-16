@@ -29,6 +29,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri'
 .topinner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #today{line-height:1.8}
 #today div{color:#fff}
+#hijri-date{direction:rtl;text-align:left;font-family:Arial,sans-serif}
 
 .masthead{background:linear-gradient(135deg,#075b38,#043d27);padding:20px 0;border-bottom:4px solid var(--gold)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:white}
@@ -83,7 +84,6 @@ main{padding-top:18px}
 
 .notice{background:white;border-left:4px solid var(--gold);padding:16px;border-radius:8px;margin:30px 0;line-height:1.8}
 
-/* বিজ্ঞাপন ডিজাইন */
 .ad-section{margin:28px 0}
 .ad-heading{background:#075b38;color:#f5d36a;padding:12px 17px;border-left:5px solid #f5d36a;border-radius:7px;font-size:21px;margin-bottom:15px}
 .ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
@@ -134,7 +134,7 @@ footer{background:var(--dark);color:white;margin-top:40px}
 <span>সত্যের পথে, অন্যায়ের বিরুদ্ধে</span>
 <div id="today">
 <div id="bangla-date">বাংলা তারিখ লোড হচ্ছে...</div>
-<div id="hijri-date">হিজরি তারিখ লোড হচ্ছে...</div>
+<div id="hijri-date">التاريخ الهجري: جاري التحميل...</div>
 <div id="english-date">English date loading...</div>
 </div>
 </div>
@@ -187,7 +187,6 @@ footer{background:var(--dark);color:white;margin-top:40px}
 </div>
 </section>
 
-<!-- বিজ্ঞাপন -->
 <section class="ad-section">
 <h2 class="ad-heading">📢 আমাদের বিজ্ঞাপন</h2>
 <div id="ad-grid" class="ad-grid">
@@ -272,100 +271,138 @@ footer{background:var(--dark);color:white;margin-top:40px}
 </footer>
 
 <script>
-const dhakaOptions={
-timeZone:"Asia/Dhaka",
-year:"numeric",
-month:"long",
-day:"numeric"
+const dhakaOptions = {
+  timeZone: "Asia/Dhaka",
+  year: "numeric",
+  month: "long",
+  day: "numeric"
 };
 
-function getBanglaDate(date){
-const months=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
-const monthDays=[31,31,31,31,31,31,30,30,30,30,29,30];
+function getBanglaDate(date) {
+  const months = [
+    "বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ",
+    "ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ",
+    "পৌষ","মাঘ","ফাল্গুন","চৈত্র"
+  ];
 
-const parts=new Intl.DateTimeFormat("en-GB",{
-timeZone:"Asia/Dhaka",
-year:"numeric",
-month:"numeric",
-day:"numeric"
-}).formatToParts(date);
+  const monthDays = [31,31,31,31,31,31,30,30,30,30,29,30];
 
-const getPart=type=>Number(parts.find(p=>p.type===type).value);
-const year=getPart("year");
-const month=getPart("month");
-const day=getPart("day");
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(date);
 
-let banglaYear=year-593;
-let start=new Date(Date.UTC(year,3,14));
+  const getPart = type =>
+    Number(parts.find(p => p.type === type).value);
 
-if(month<4||(month===4&&day<14)){
-banglaYear=year-594;
-start=new Date(Date.UTC(year-1,3,14));
+  const year = getPart("year");
+  const month = getPart("month");
+  const day = getPart("day");
+
+  let banglaYear = year - 593;
+  let start = new Date(Date.UTC(year, 3, 14));
+
+  if (month < 4 || (month === 4 && day < 14)) {
+    banglaYear = year - 594;
+    start = new Date(Date.UTC(year - 1, 3, 14));
+  }
+
+  const todayUTC = Date.UTC(year, month - 1, day);
+  let diff = Math.floor((todayUTC - start.getTime()) / 86400000);
+
+  const leapYear = y =>
+    (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
+  monthDays[10] = leapYear(year) ? 30 : 29;
+
+  let banglaMonth = 0;
+
+  while (banglaMonth < 11 && diff >= monthDays[banglaMonth]) {
+    diff -= monthDays[banglaMonth];
+    banglaMonth++;
+  }
+
+  const banglaDay = diff + 1;
+  const bn = n => new Intl.NumberFormat("bn-BD").format(n);
+
+  return bn(banglaDay) + " " +
+    months[banglaMonth] + " " + bn(banglaYear);
 }
 
-const todayUTC=Date.UTC(year,month-1,day);
-let diff=Math.floor((todayUTC-start.getTime())/86400000);
+function updateDates() {
+  const now = new Date();
 
-const leapYear=y=>(y%4===0&&y%100!==0)||y%400===0;
+  // বাংলা তারিখ
+  try {
+    document.getElementById("bangla-date").textContent =
+      "বাংলা: " + getBanglaDate(now);
+  } catch (e) {
+    document.getElementById("bangla-date").textContent =
+      "বাংলা তারিখ পাওয়া যায়নি";
+  }
 
-if(leapYear(year)&&diff>=306)monthDays[10]=30;
-else monthDays[10]=29;
+  // আরবি হিজরি তারিখ
+  try {
+    const hijri = new Intl.DateTimeFormat(
+      "ar-SA-u-ca-islamic-umalqura",
+      {
+        timeZone: "Asia/Dhaka",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }
+    ).format(now);
 
-let banglaMonth=0;
+    document.getElementById("hijri-date").textContent =
+      "التاريخ الهجري: " + hijri;
 
-while(banglaMonth<11&&diff>=monthDays[banglaMonth]){
-diff-=monthDays[banglaMonth];
-banglaMonth++;
-}
+  } catch (e) {
+    try {
+      const hijri = new Intl.DateTimeFormat(
+        "ar-SA-u-ca-islamic",
+        {
+          timeZone: "Asia/Dhaka",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }
+      ).format(now);
 
-const banglaDay=diff+1;
-const bn=n=>new Intl.NumberFormat("bn-BD").format(n);
+      document.getElementById("hijri-date").textContent =
+        "التاريخ الهجري: " + hijri;
 
-return bn(banglaDay)+" "+months[banglaMonth]+" "+bn(banglaYear);
-}
+    } catch (error) {
+      document.getElementById("hijri-date").textContent =
+        "হিজরি তারিখ পাওয়া যায়নি";
+    }
+  }
 
-function updateDates(){
-const now=new Date();
+  // ইংরেজি তারিখ
+  try {
+    const english = new Intl.DateTimeFormat(
+      "en-GB", dhakaOptions
+    ).format(now);
 
-try{
-document.getElementById("bangla-date").textContent="বাংলা: "+getBanglaDate(now);
-}catch(error){
-document.getElementById("bangla-date").textContent="বাংলা তারিখ পাওয়া যায়নি";
-}
+    document.getElementById("english-date").textContent =
+      "English: " + english;
 
-try{
-const hijri=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",dhakaOptions).format(now);
-document.getElementById("hijri-date").textContent="হিজরি: "+hijri;
-}catch(error){
-try{
-const hijri=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{
-timeZone:"Asia/Dhaka",
-year:"numeric",
-month:"long",
-day:"numeric"
-}).format(now);
-document.getElementById("hijri-date").textContent="হিজরি: "+hijri;
-}catch(secondError){
-document.getElementById("hijri-date").textContent="হিজরি তারিখ পাওয়া যায়নি";
-}
-}
+  } catch (e) {
+    document.getElementById("english-date").textContent =
+      "English date unavailable";
+  }
 
-try{
-const english=new Intl.DateTimeFormat("en-GB",dhakaOptions).format(now);
-document.getElementById("english-date").textContent="English: "+english;
-}catch(error){
-document.getElementById("english-date").textContent="English date unavailable";
-}
-
-document.getElementById("year").textContent=
-new Intl.DateTimeFormat("en",{
-year:"numeric",
-timeZone:"Asia/Dhaka"
-}).format(now);
+  // বর্তমান বছর
+  document.getElementById("year").textContent =
+    new Intl.DateTimeFormat("en", {
+      year: "numeric",
+      timeZone: "Asia/Dhaka"
+    }).format(now);
 }
 
 updateDates();
-setInterval(updateDates,60000);
+setInterval(updateDates, 60000);
 </script>
 
 <script type="module" src="app.js"></script>

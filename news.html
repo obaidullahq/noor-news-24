@@ -11,28 +11,118 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Hind Siliguri',Arial,sans-serif;background:#f4f7f5;color:#222;line-height:1.8}
-header{background:#075b38;color:white;text-align:center;padding:12px;border-bottom:4px solid #d6ad35}
+
+body{
+ margin:0;
+ font-family:'Hind Siliguri',Arial,sans-serif;
+ background:#f4f7f5;
+ color:#222;
+ line-height:1.8;
+}
+
+header{
+ background:#075b38;
+ color:white;
+ text-align:center;
+ padding:12px;
+ border-bottom:4px solid #d6ad35;
+}
+
 header h2{margin:0;font-size:25px}
 header p{margin:2px 0;color:#f5d875}
-.container{max-width:900px;margin:18px auto;padding:15px}
-.back{display:inline-block;background:#d6ad35;color:#222;text-decoration:none;padding:8px 15px;border-radius:5px;margin-bottom:12px}
-.article{background:white;padding:22px;border-radius:10px;box-shadow:0 2px 12px #00000012}
-.category{display:inline-block;background:#075b38;color:white;padding:3px 12px;border-radius:4px;font-size:13px}
-h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
-.meta{color:#777;font-size:13px;border-bottom:1px solid #eee;padding-bottom:12px}
-.cover{display:block;width:100%;max-height:450px;object-fit:contain;border-radius:8px;margin:14px 0;background:#f3f3f3}
-.content{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
-.actions button{border:0;padding:11px 14px;border-radius:6px;color:white;background:#075b38;font-size:14px;cursor:pointer;flex:1 1 40%;min-height:44px;font-family:inherit}
+
+.container{
+ max-width:900px;
+ margin:18px auto;
+ padding:15px;
+}
+
+.back{
+ display:inline-block;
+ background:#d6ad35;
+ color:#222;
+ text-decoration:none;
+ padding:8px 15px;
+ border-radius:5px;
+ margin-bottom:12px;
+}
+
+.article{
+ background:white;
+ padding:22px;
+ border-radius:10px;
+ box-shadow:0 2px 12px #00000012;
+}
+
+.category{
+ display:inline-block;
+ background:#075b38;
+ color:white;
+ padding:3px 12px;
+ border-radius:4px;
+ font-size:13px;
+}
+
+h1{
+ font-size:27px;
+ line-height:1.5;
+ color:#123d2b;
+ margin:12px 0;
+}
+
+.meta{
+ color:#777;
+ font-size:13px;
+ border-bottom:1px solid #eee;
+ padding-bottom:12px;
+}
+
+.cover{
+ display:block;
+ width:100%;
+ max-height:450px;
+ object-fit:contain;
+ border-radius:8px;
+ margin:14px 0;
+ background:#f3f3f3;
+}
+
+.content{
+ font-size:18px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:25px;
+}
+
+.actions button{
+ border:0;
+ padding:11px 14px;
+ border-radius:6px;
+ color:white;
+ background:#075b38;
+ font-size:14px;
+ cursor:pointer;
+ flex:1 1 40%;
+ min-height:44px;
+ font-family:inherit;
+}
+
 .pdf{background:#bd3030!important}
 .photo{background:#b58a16!important;color:#111!important}
 .facebook{background:#1877f2!important}
 .whatsapp{background:#168b45!important}
+
 #message{margin-top:12px;color:#075b38;font-size:14px}
 #qrcode{margin-top:20px;text-align:center}
 #qr img{max-width:150px}
 #status{background:white;padding:20px;border-radius:8px;text-align:center}
+
 .print-sheet{display:none}
 
 @media(max-width:600px){
@@ -41,8 +131,14 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
  .article{padding:14px}
 }
 
+/* A4 NEWSPAPER DESIGN */
+
 @media print{
- @page{size:A4 portrait;margin:5mm}
+
+ @page{
+  size:A4 portrait;
+  margin:5mm;
+ }
 
  html,body{
   margin:0!important;
@@ -50,6 +146,15 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   background:white!important;
   -webkit-print-color-adjust:exact!important;
   print-color-adjust:exact!important;
+ }
+
+ body *{
+  visibility:hidden!important;
+ }
+
+ .print-sheet,
+ .print-sheet *{
+  visibility:visible!important;
  }
 
  header,footer,.back,.actions,#qrcode,#message,#status,.article{
@@ -64,28 +169,27 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
  }
 
  .print-sheet{
-  display:flex!important;
-  flex-direction:column;
+  display:block!important;
+  position:absolute;
+  top:0;
+  left:0;
   width:100%;
   height:286mm;
   overflow:hidden;
-  border:1px solid #075b38;
+  border:1.2px solid #075b38;
   padding:2mm;
   background:white;
   font-family:'Hind Siliguri',Arial,sans-serif;
-  break-after:avoid;
-  page-break-after:avoid;
  }
 
  .print-masthead{
-  height:35mm;
-  width:100%;
+  height:36mm;
   display:flex;
   align-items:center;
   justify-content:center;
   border-bottom:3px solid #d6ad35;
   overflow:hidden;
-  flex-shrink:0;
+  position:relative;
  }
 
  .print-logo{
@@ -100,23 +204,23 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   background:#075b38;
   color:white;
   padding:2mm 3mm;
-  font-size:9pt;
+  font-size:8.5pt;
   font-weight:600;
   margin:2mm 0;
   border-bottom:2px solid #d6ad35;
-  flex-shrink:0;
  }
 
  .print-meta span:last-child{text-align:right}
 
  .print-category{
-  align-self:center;
+  display:table;
+  margin:2mm auto;
   background:#075b38;
   color:white;
-  padding:1mm 5mm;
+  padding:1mm 7mm;
   font-size:9pt;
-  margin:1mm 0;
-  flex-shrink:0;
+  border-radius:3mm;
+  text-align:center;
  }
 
  .print-title{
@@ -127,58 +231,101 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   margin:2mm 0;
   padding-bottom:2mm;
   border-bottom:2px solid #d6ad35;
-  flex-shrink:0;
  }
 
  .print-author{
   text-align:center;
   color:#555;
   font-size:9pt;
-  margin:1mm 0;
-  flex-shrink:0;
+  margin:1mm 0 2mm;
  }
 
- .print-top{
+ /* ছবি বামে, লেখা ডানে */
+
+ .print-feature{
   display:grid;
-  grid-template-columns:47% 1fr;
-  gap:3mm;
+  grid-template-columns:58% 42%;
+  gap:2mm;
   align-items:start;
-  margin:2mm 0;
-  max-height:75mm;
+  height:119mm;
   overflow:hidden;
-  flex-shrink:0;
+  border-bottom:1px solid #aaa;
+  padding-bottom:2mm;
+ }
+
+ .print-left{
+  height:100%;
+  overflow:hidden;
+  padding-right:2mm;
  }
 
  .print-photo{
   display:block;
   width:100%;
-  height:68mm;
+  height:75mm;
   object-fit:cover;
-  border:2px solid #075b38;
+  border:1.5px solid #075b38;
   padding:1mm;
  }
 
- .print-intro{
-  font-size:10pt;
-  line-height:1.55;
+ .print-no-photo{
+  display:flex;
+  width:100%;
+  height:75mm;
+  align-items:center;
+  justify-content:center;
+  background:#edf4ed;
+  border:1px solid #075b38;
+  color:#075b38;
+  font-size:12pt;
+ }
+
+ .print-caption{
+  font-size:8.5pt;
+  line-height:1.4;
   text-align:justify;
-  overflow-wrap:anywhere;
+  margin-top:2mm;
   overflow:hidden;
  }
 
- .print-body{
-  flex:1;
-  min-height:0;
-  column-count:2;
-  column-gap:6mm;
-  column-rule:1px solid #aaa;
-  font-size:10pt;
+ .print-right{
+  height:100%;
+  border-left:1px solid #aaa;
+  padding-left:3mm;
+  overflow:hidden;
+ }
+
+ .print-intro{
+  font-size:9.5pt;
   line-height:1.55;
   text-align:justify;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+ }
+
+ /* নিচে দুই কলাম */
+
+ .print-body-heading{
+  font-size:11pt;
+  color:#075b38;
+  border-bottom:1px solid #d6ad35;
+  padding:1mm 0;
+  margin-top:2mm;
+  font-weight:700;
+ }
+
+ .print-body{
+  height:87mm;
+  column-count:2;
+  column-gap:5mm;
+  column-rule:1px solid #aaa;
+  font-size:9pt;
+  line-height:1.48;
+  text-align:justify;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
   overflow:hidden;
-  padding:1mm;
+  padding:1mm 2mm;
  }
 
  .print-reporter{
@@ -191,7 +338,6 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   font-weight:700;
   padding:2mm;
   margin-top:2mm;
-  flex-shrink:0;
  }
 
  .print-footer{
@@ -201,10 +347,9 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   padding:2mm;
   margin-top:2mm;
   font-size:9pt;
-  flex-shrink:0;
  }
 
- .print-footer strong{font-size:11pt}
+ .print-footer strong{font-size:12pt}
 }
 </style>
 </head>
@@ -238,8 +383,7 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
 
 <div class="actions">
 <button type="button" id="printBtn">🖨️ Print Copy</button>
-<button type="button" class="pdf" id="pdfBtn"
-onclick="window.print()">📄 PDF Save</button>
+<button type="button" class="pdf" id="pdfBtn">📄 PDF Save</button>
 <button type="button" class="photo" id="photoBtn">🖼️ Photo Card ডাউনলোড</button>
 <button type="button" class="facebook" id="facebookBtn">Facebook</button>
 <button type="button" class="whatsapp" id="whatsappBtn">WhatsApp</button>
@@ -255,6 +399,8 @@ onclick="window.print()">📄 PDF Save</button>
 
 </article>
 
+<!-- A4 NEWSPAPER -->
+
 <section class="print-sheet" id="printSheet">
 
 <div class="print-masthead">
@@ -268,21 +414,31 @@ alt="চাঁপাই নূর নিউজ">
 <span id="pDate"></span>
 </div>
 
-<span class="print-category" id="pCategory"></span>
+<div class="print-category" id="pCategory"></div>
 
 <h1 class="print-title" id="pTitle"></h1>
 
 <div class="print-author" id="pAuthor"></div>
 
-<div class="print-top">
+<div class="print-feature">
 
-<div id="pPhotoWrap" style="display:none">
-<img id="pPhoto" class="print-photo" alt="সংবাদের ছবি">
+ <div class="print-left">
+
+  <div id="pPhotoWrap">
+   <img id="pPhoto" class="print-photo" alt="সংবাদের ছবি">
+  </div>
+
+  <div class="print-caption" id="pCaption"></div>
+
+ </div>
+
+ <div class="print-right">
+  <div class="print-intro" id="pIntro"></div>
+ </div>
+
 </div>
 
-<div class="print-intro" id="pIntro"></div>
-
-</div>
+<div class="print-body-heading">সংবাদের বিস্তারিত</div>
 
 <div class="print-body" id="pBody"></div>
 
@@ -336,18 +492,27 @@ const message=$("message");
 let currentNews={};
 
 function formatDate(value){
+
  if(!value)return "তারিখ উল্লেখ নেই";
+
  const date=value.toDate?value.toDate():new Date(value);
+
  if(isNaN(date.getTime()))return "তারিখ উল্লেখ নেই";
+
  return date.toLocaleDateString("bn-BD",{
-  year:"numeric",month:"long",day:"numeric",
+  year:"numeric",
+  month:"long",
+  day:"numeric",
   timeZone:"Asia/Dhaka"
  });
 }
 
 function todayDate(){
+
  return new Date().toLocaleDateString("bn-BD",{
-  year:"numeric",month:"long",day:"numeric",
+  year:"numeric",
+  month:"long",
+  day:"numeric",
   timeZone:"Asia/Dhaka"
  });
 }
@@ -357,30 +522,37 @@ function showMessage(text){
 }
 
 function getNewsImage(data){
- const value=data.imageUrl||data.imageURL||data.image||
- data.photoUrl||data.photo||"";
+
+ const value=data.imageUrl||
+ data.imageURL||
+ data.image||
+ data.photoUrl||
+ data.photo||
+ "";
+
  return typeof value==="string"?value.trim():"";
 }
 
 function isUsableImage(value){
+
  return typeof value==="string"&&
  /^(https?:\/\/|data:image\/)/i.test(value);
 }
 
 function setImage(img,wrap,url){
+
  if(!isUsableImage(url)){
   wrap.style.display="none";
   return;
  }
+
  img.onload=()=>wrap.style.display="";
  img.onerror=()=>wrap.style.display="none";
  img.src=url;
- if(img.complete&&img.naturalWidth>0){
-  wrap.style.display="";
- }
+
 }
 
-/* সংবাদ লোড */
+/* NEWS LOAD */
 
 async function loadArticle(){
 
@@ -420,14 +592,14 @@ async function loadArticle(){
    $("cover").style.display="none";
   }
 
-  /* PDF-এর জন্য সংবাদ */
+  /* PRINT DATA */
 
   $("pTitle").textContent=title;
   $("pCategory").textContent=category;
   $("pPrintDate").textContent="প্রিন্টের তারিখ: "+todayDate();
   $("pDate").textContent="প্রকাশের তারিখ: "+dateText;
   $("pAuthor").textContent="প্রতিবেদক: "+author;
-  $("pReporter").textContent="রিপোর্ট: "+author;
+  $("pReporter").textContent="প্রতিবেদক: "+author;
 
   const paragraphs=String(body)
    .split(/\n\s*\n|\n/)
@@ -448,9 +620,15 @@ async function loadArticle(){
   }
 
   $("pIntro").textContent=intro;
+  $("pCaption").textContent=paragraphs.length>1?paragraphs[1]:"";
+
   $("pBody").textContent=remaining.join("\n\n");
 
-  setImage($("pPhoto"),$("pPhotoWrap"),imageURL);
+  if(isUsableImage(imageURL)){
+   setImage($("pPhoto"),$("pPhotoWrap"),imageURL);
+  }else{
+   $("pPhotoWrap").style.display="none";
+  }
 
   statusBox.style.display="none";
   article.style.display="block";
@@ -463,23 +641,30 @@ async function loadArticle(){
   $("qr").appendChild(qrImg);
 
  }catch(error){
+
   console.error(error);
   statusBox.textContent="সংবাদ লোড হয়নি। ইন্টারনেট ও Firebase পরীক্ষা করুন।";
+
  }
 }
 
-/* Print */
+/* PRINT AND PDF */
 
 function printNews(){
+
  $("pPrintDate").textContent="প্রিন্টের তারিখ: "+todayDate();
+
  window.print();
+
 }
 
 $("printBtn").addEventListener("click",printNews);
+$("pdfBtn").addEventListener("click",printNews);
 
-/* Photo Card */
+/* PHOTO CARD */
 
 function roundedRect(ctx,x,y,w,h,r){
+
  ctx.beginPath();
  ctx.moveTo(x+r,y);
  ctx.arcTo(x+w,y,x+w,y+h,r);
@@ -487,6 +672,7 @@ function roundedRect(ctx,x,y,w,h,r){
  ctx.arcTo(x,y+h,x,y,r);
  ctx.arcTo(x,y,x+w,y,r);
  ctx.closePath();
+
 }
 
 function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
@@ -496,13 +682,16 @@ function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
  let lines=[];
 
  for(const word of words){
+
   const test=line?line+" "+word:word;
+
   if(ctx.measureText(test).width>maxWidth&&line){
    lines.push(line);
    line=word;
   }else{
    line=test;
   }
+
  }
 
  if(line)lines.push(line);
@@ -510,9 +699,11 @@ function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
  if(lines.length>maxLines){
   lines=lines.slice(0,maxLines);
   let last=lines[maxLines-1];
+
   while(ctx.measureText(last+"…").width>maxWidth&&last.length){
    last=last.slice(0,-1);
   }
+
   lines[maxLines-1]=last+"…";
  }
 
@@ -559,6 +750,7 @@ async function downloadPhotoCard(){
   ctx.strokeRect(12,12,1176,1176);
 
   try{
+
    const logo=new Image();
    logo.src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai_noor_news_logo_final.png";
 
@@ -570,10 +762,12 @@ async function downloadPhotoCard(){
    ctx.drawImage(logo,40,30,1120,145);
 
   }catch(e){
+
    ctx.fillStyle="#e5bd42";
    ctx.font="bold 58px sans-serif";
    ctx.textAlign="center";
    ctx.fillText("চাঁপাই নূর নিউজ",600,100);
+
   }
 
   ctx.strokeStyle="#e5bd42";
@@ -584,11 +778,15 @@ async function downloadPhotoCard(){
   ctx.stroke();
 
   if(isUsableImage(imageURL)){
+
    try{
+
     const img=new Image();
+
     if(/^https?:\/\//i.test(imageURL)){
      img.crossOrigin="anonymous";
     }
+
     img.src=imageURL;
 
     await new Promise((resolve,reject)=>{
@@ -604,18 +802,18 @@ async function downloadPhotoCard(){
     ctx.save();
     roundedRect(ctx,boxX,boxY,boxW,boxH,18);
     ctx.clip();
-
-    /* ছবির মাপের ভুল ঠিক করা হয়েছে */
     ctx.drawImage(img,sx,sy,sw,sh,boxX,boxY,boxW,boxH);
-
     ctx.restore();
 
    }catch(e){
+
     ctx.fillStyle="#d6ad35";
     ctx.font="30px sans-serif";
     ctx.textAlign="center";
     ctx.fillText("সংবাদের ছবি পাওয়া যায়নি",600,400);
+
    }
+
   }
 
   roundedRect(ctx,55,630,300,62,12);
@@ -654,17 +852,21 @@ async function downloadPhotoCard(){
   showMessage("Photo Card ডাউনলোড হয়েছে!");
 
  }catch(error){
+
   console.error(error);
   showMessage("Photo Card তৈরি হয়নি। ছবির লিংক পরীক্ষা করুন।");
+
  }finally{
+
   btn.disabled=false;
   btn.textContent="🖼️ Photo Card ডাউনলোড";
+
  }
 }
 
 $("photoBtn").addEventListener("click",downloadPhotoCard);
 
-/* Facebook */
+/* FACEBOOK */
 
 $("facebookBtn").addEventListener("click",()=>{
  window.open(
@@ -673,37 +875,46 @@ $("facebookBtn").addEventListener("click",()=>{
  );
 });
 
-/* WhatsApp */
+/* WHATSAPP */
 
 $("whatsappBtn").addEventListener("click",()=>{
  const text=encodeURIComponent($("title").textContent+"\n"+location.href);
  window.open("https://wa.me/?text="+text,"_blank");
 });
 
-/* Share */
+/* SHARE */
 
 $("shareBtn").addEventListener("click",async()=>{
 
  if(navigator.share){
+
   try{
+
    await navigator.share({
     title:$("title").textContent,
     text:"চাঁপাই নূর নিউজ",
     url:location.href
    });
+
   }catch(error){
+
    if(error.name!=="AbortError"){
     showMessage("লিংক: "+location.href);
    }
+
   }
+
  }else{
+
   try{
    await navigator.clipboard.writeText(location.href);
    showMessage("সংবাদের লিংক কপি হয়েছে!");
   }catch(error){
    showMessage("লিংক কপি করুন: "+location.href);
   }
+
  }
+
 });
 
 loadArticle();

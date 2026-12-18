@@ -41,8 +41,6 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
  .article{padding:14px}
 }
 
-/* A4 NEWSPAPER PDF */
-
 @media print{
  @page{size:A4 portrait;margin:5mm}
 
@@ -75,6 +73,8 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
   padding:2mm;
   background:white;
   font-family:'Hind Siliguri',Arial,sans-serif;
+  break-after:avoid;
+  page-break-after:avoid;
  }
 
  .print-masthead{
@@ -238,7 +238,8 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
 
 <div class="actions">
 <button type="button" id="printBtn">🖨️ Print Copy</button>
-<button type="button" class="pdf" id="pdfBtn">📄 PDF Save</button>
+<button type="button" class="pdf" id="pdfBtn"
+onclick="window.print()">📄 PDF Save</button>
 <button type="button" class="photo" id="photoBtn">🖼️ Photo Card ডাউনলোড</button>
 <button type="button" class="facebook" id="facebookBtn">Facebook</button>
 <button type="button" class="whatsapp" id="whatsappBtn">WhatsApp</button>
@@ -253,8 +254,6 @@ h1{font-size:27px;line-height:1.5;color:#123d2b;margin:12px 0}
 </div>
 
 </article>
-
-<!-- A4 PRINT PAGE -->
 
 <section class="print-sheet" id="printSheet">
 
@@ -312,8 +311,6 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* FIREBASE SETTINGS */
-
 const firebaseConfig={
  apiKey:"AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs",
  authDomain:"chapai-noor-news-24.firebaseapp.com",
@@ -339,29 +336,18 @@ const message=$("message");
 let currentNews={};
 
 function formatDate(value){
-
  if(!value)return "তারিখ উল্লেখ নেই";
-
- const date=value.toDate
- ?value.toDate()
- :new Date(value);
-
+ const date=value.toDate?value.toDate():new Date(value);
  if(isNaN(date.getTime()))return "তারিখ উল্লেখ নেই";
-
  return date.toLocaleDateString("bn-BD",{
-  year:"numeric",
-  month:"long",
-  day:"numeric",
+  year:"numeric",month:"long",day:"numeric",
   timeZone:"Asia/Dhaka"
  });
 }
 
 function todayDate(){
-
  return new Date().toLocaleDateString("bn-BD",{
-  year:"numeric",
-  month:"long",
-  day:"numeric",
+  year:"numeric",month:"long",day:"numeric",
   timeZone:"Asia/Dhaka"
  });
 }
@@ -371,41 +357,30 @@ function showMessage(text){
 }
 
 function getNewsImage(data){
-
- const value=
- data.imageUrl||
- data.imageURL||
- data.image||
- data.photoUrl||
- data.photo||
- "";
-
+ const value=data.imageUrl||data.imageURL||data.image||
+ data.photoUrl||data.photo||"";
  return typeof value==="string"?value.trim():"";
 }
 
 function isUsableImage(value){
-
  return typeof value==="string"&&
  /^(https?:\/\/|data:image\/)/i.test(value);
 }
 
 function setImage(img,wrap,url){
-
  if(!isUsableImage(url)){
   wrap.style.display="none";
   return;
  }
-
  img.onload=()=>wrap.style.display="";
  img.onerror=()=>wrap.style.display="none";
  img.src=url;
-
  if(img.complete&&img.naturalWidth>0){
   wrap.style.display="";
  }
 }
 
-/* LOAD FIREBASE NEWS */
+/* সংবাদ লোড */
 
 async function loadArticle(){
 
@@ -445,11 +420,10 @@ async function loadArticle(){
    $("cover").style.display="none";
   }
 
-  /* PRINT DATA */
+  /* PDF-এর জন্য সংবাদ */
 
   $("pTitle").textContent=title;
   $("pCategory").textContent=category;
-
   $("pPrintDate").textContent="প্রিন্টের তারিখ: "+todayDate();
   $("pDate").textContent="প্রকাশের তারিখ: "+dateText;
   $("pAuthor").textContent="প্রতিবেদক: "+author;
@@ -463,20 +437,14 @@ async function loadArticle(){
   let intro="";
   let remaining=paragraphs;
 
-  if(data.description && String(data.description).trim()!==body.trim()){
-
+  if(data.description&&String(data.description).trim()!==body.trim()){
    intro=String(data.description).trim();
-
   }else if(paragraphs.length>1){
-
    intro=paragraphs[0];
    remaining=paragraphs.slice(1);
-
   }else{
-
    intro=paragraphs[0]||body;
    remaining=[];
-
   }
 
   $("pIntro").textContent=intro;
@@ -490,44 +458,28 @@ async function loadArticle(){
   document.title=title+" | চাঁপাই নূর নিউজ";
 
   const qrImg=document.createElement("img");
-
   qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(location.href);
-
   qrImg.alt="সংবাদের QR কোড";
-
   $("qr").appendChild(qrImg);
 
  }catch(error){
-
   console.error(error);
-
   statusBox.textContent="সংবাদ লোড হয়নি। ইন্টারনেট ও Firebase পরীক্ষা করুন।";
-
  }
 }
 
-/* PRINT PDF */
+/* Print */
 
 function printNews(){
-
  $("pPrintDate").textContent="প্রিন্টের তারিখ: "+todayDate();
-
- const logo=$(".print-logo");
-
- const waitForLogo=logo.complete
- ?Promise.resolve()
- :new Promise(resolve=>{
-  logo.onload=resolve;
-  logo.onerror=resolve;
- });
-
- waitForLogo.then(()=>window.print());
+ window.print();
 }
 
-/* PHOTO CARD */
+$("printBtn").addEventListener("click",printNews);
+
+/* Photo Card */
 
 function roundedRect(ctx,x,y,w,h,r){
-
  ctx.beginPath();
  ctx.moveTo(x+r,y);
  ctx.arcTo(x+w,y,x+w,y+h,r);
@@ -535,7 +487,6 @@ function roundedRect(ctx,x,y,w,h,r){
  ctx.arcTo(x,y+h,x,y,r);
  ctx.arcTo(x,y,x+w,y,r);
  ctx.closePath();
-
 }
 
 function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
@@ -545,9 +496,7 @@ function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
  let lines=[];
 
  for(const word of words){
-
   const test=line?line+" "+word:word;
-
   if(ctx.measureText(test).width>maxWidth&&line){
    lines.push(line);
    line=word;
@@ -561,11 +510,9 @@ function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
  if(lines.length>maxLines){
   lines=lines.slice(0,maxLines);
   let last=lines[maxLines-1];
-
   while(ctx.measureText(last+"…").width>maxWidth&&last.length){
    last=last.slice(0,-1);
   }
-
   lines[maxLines-1]=last+"…";
  }
 
@@ -579,7 +526,6 @@ function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
 async function downloadPhotoCard(){
 
  const btn=$("photoBtn");
-
  btn.disabled=true;
  btn.textContent="কার্ড তৈরি হচ্ছে...";
 
@@ -612,10 +558,7 @@ async function downloadPhotoCard(){
   ctx.lineWidth=12;
   ctx.strokeRect(12,12,1176,1176);
 
-  /* Logo */
-
   try{
-
    const logo=new Image();
    logo.src="https://raw.githubusercontent.com/obaidullahq/noor-news-24/main/assets/chapai_noor_news_logo_final.png";
 
@@ -627,12 +570,10 @@ async function downloadPhotoCard(){
    ctx.drawImage(logo,40,30,1120,145);
 
   }catch(e){
-
    ctx.fillStyle="#e5bd42";
-   ctx.font="bold 58px 'Hind Siliguri',sans-serif";
+   ctx.font="bold 58px sans-serif";
    ctx.textAlign="center";
    ctx.fillText("চাঁপাই নূর নিউজ",600,100);
-
   }
 
   ctx.strokeStyle="#e5bd42";
@@ -643,15 +584,11 @@ async function downloadPhotoCard(){
   ctx.stroke();
 
   if(isUsableImage(imageURL)){
-
    try{
-
     const img=new Image();
-
     if(/^https?:\/\//i.test(imageURL)){
      img.crossOrigin="anonymous";
     }
-
     img.src=imageURL;
 
     await new Promise((resolve,reject)=>{
@@ -667,12 +604,15 @@ async function downloadPhotoCard(){
     ctx.save();
     roundedRect(ctx,boxX,boxY,boxW,boxH,18);
     ctx.clip();
-    ctx.drawImage(img,sx,sy,sw,sh,boxX,boxY,boxH);
+
+    /* ছবির মাপের ভুল ঠিক করা হয়েছে */
+    ctx.drawImage(img,sx,sy,sw,sh,boxX,boxY,boxW,boxH);
+
     ctx.restore();
 
    }catch(e){
     ctx.fillStyle="#d6ad35";
-    ctx.font="30px 'Hind Siliguri',sans-serif";
+    ctx.font="30px sans-serif";
     ctx.textAlign="center";
     ctx.fillText("সংবাদের ছবি পাওয়া যায়নি",600,400);
    }
@@ -683,13 +623,13 @@ async function downloadPhotoCard(){
   ctx.fill();
 
   ctx.fillStyle="#fff";
-  ctx.font="bold 32px 'Hind Siliguri',sans-serif";
+  ctx.font="bold 32px sans-serif";
   ctx.textAlign="center";
   ctx.fillText(category,205,672);
 
   ctx.textAlign="left";
   ctx.fillStyle="#fff";
-  ctx.font="bold 54px 'Hind Siliguri',sans-serif";
+  ctx.font="bold 54px sans-serif";
 
   const lines=drawWrappedText(ctx,title,60,760,1080,72,4);
   const footerY=Math.max(920,780+lines*72);
@@ -698,12 +638,12 @@ async function downloadPhotoCard(){
   ctx.fillRect(55,footerY,1090,5);
 
   ctx.fillStyle="#fff";
-  ctx.font="30px 'Hind Siliguri',sans-serif";
+  ctx.font="30px sans-serif";
   ctx.fillText("প্রকাশ: "+dateText,65,footerY+60);
 
   ctx.textAlign="center";
   ctx.fillStyle="#f5d875";
-  ctx.font="bold 29px 'Hind Siliguri',sans-serif";
+  ctx.font="bold 29px sans-serif";
   ctx.fillText("চাঁপাইনবাবগঞ্জ, বাংলাদেশ",600,footerY+115);
 
   const link=document.createElement("a");
@@ -714,23 +654,17 @@ async function downloadPhotoCard(){
   showMessage("Photo Card ডাউনলোড হয়েছে!");
 
  }catch(error){
-
   console.error(error);
   showMessage("Photo Card তৈরি হয়নি। ছবির লিংক পরীক্ষা করুন।");
-
  }finally{
-
   btn.disabled=false;
   btn.textContent="🖼️ Photo Card ডাউনলোড";
-
  }
 }
 
-/* BUTTON ACTIONS */
-
-$("printBtn").addEventListener("click",printNews);
-$("pdfBtn").addEventListener("click",printNews);
 $("photoBtn").addEventListener("click",downloadPhotoCard);
+
+/* Facebook */
 
 $("facebookBtn").addEventListener("click",()=>{
  window.open(
@@ -739,15 +673,18 @@ $("facebookBtn").addEventListener("click",()=>{
  );
 });
 
+/* WhatsApp */
+
 $("whatsappBtn").addEventListener("click",()=>{
  const text=encodeURIComponent($("title").textContent+"\n"+location.href);
  window.open("https://wa.me/?text="+text,"_blank");
 });
 
+/* Share */
+
 $("shareBtn").addEventListener("click",async()=>{
 
  if(navigator.share){
-
   try{
    await navigator.share({
     title:$("title").textContent,
@@ -759,16 +696,13 @@ $("shareBtn").addEventListener("click",async()=>{
     showMessage("লিংক: "+location.href);
    }
   }
-
  }else{
-
   try{
    await navigator.clipboard.writeText(location.href);
    showMessage("সংবাদের লিংক কপি হয়েছে!");
   }catch(error){
    showMessage("লিংক কপি করুন: "+location.href);
   }
-
  }
 });
 

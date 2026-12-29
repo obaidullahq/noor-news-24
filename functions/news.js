@@ -1,6 +1,6 @@
 
 const FIREBASE_PROJECT = "chapai-noor-news-24";
-const FIREBASE_API_KEY = "AIzaSyAxmo8flcBDdHBM3igdqH0RxjTx4Npdqs";
+const FIREBASE_API_KEY = "AIzaSyAxmo8flcBDdHBM3igdHq0RxjTx4Npdqs";
 
 function escapeHTML(value) {
   return String(value || "").replace(/[&<>"']/g, c => ({
@@ -12,11 +12,15 @@ function escapeHTML(value) {
   })[c]);
 }
 
-function field(fields, name) {
+function getField(fields, name) {
   const item = fields?.[name];
   if (!item) return "";
-  return item.stringValue || item.integerValue ||
-    item.doubleValue || item.booleanValue || "";
+
+  return item.stringValue ||
+    item.integerValue ||
+    item.doubleValue ||
+    item.booleanValue ||
+    "";
 }
 
 export async function onRequest(context) {
@@ -24,11 +28,13 @@ export async function onRequest(context) {
   const url = new URL(request.url);
 
   const ua = request.headers.get("user-agent") || "";
-  const isBot = /facebookexternalhit|Facebot|Twitterbot|WhatsApp|LinkedInBot|TelegramBot|Pinterest/i.test(ua);
 
-  // সাধারণ দর্শকের জন্য পুরোনো news.html চালু থাকবে
+  const isBot =
+    /facebookexternalhit|Facebot|Twitterbot|WhatsApp|LinkedInBot|TelegramBot|Pinterest/i.test(ua);
+
+  // সাধারণ দর্শকদের জন্য আসল ওয়েবসাইট চালু থাকবে
   if (!isBot) {
-    return context.env.ASSETS.fetch(request);
+    return context.next();
   }
 
   const newsId = url.searchParams.get("news");
@@ -48,23 +54,24 @@ export async function onRequest(context) {
         const document = await response.json();
         const fields = document.fields || {};
 
-        title = field(fields, "title") || title;
+        title = getField(fields, "title") || title;
 
         description =
-          field(fields, "description") ||
-          field(fields, "content") ||
+          getField(fields, "description") ||
+          getField(fields, "content") ||
           description;
 
         image =
-          field(fields, "imageUrl") ||
-          field(fields, "image") ||
+          getField(fields, "imageUrl") ||
+          getField(fields, "image") ||
           image;
       }
     }
   } catch (error) {
-    console.error("Facebook preview error:", error);
+    console.error("News preview error:", error);
   }
 
+  // ছবির URL যাচাই
   if (!/^https?:\/\//i.test(image)) {
     image = "https://chapai-noor-news.pages.dev/favicon.png";
   }
@@ -81,25 +88,30 @@ export async function onRequest(context) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>${pageTitle} | চাঁপাই নূর নিউজ</title>
+
 <meta name="description" content="${pageDescription}">
+
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="চাঁপাই নূর নিউজ">
 <meta property="og:title" content="${pageTitle}">
 <meta property="og:description" content="${pageDescription}">
 <meta property="og:image" content="${pageImage}">
 <meta property="og:image:secure_url" content="${pageImage}">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:url" content="${pageUrl}">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${pageTitle}">
 <meta name="twitter:description" content="${pageDescription}">
 <meta name="twitter:image" content="${pageImage}">
-<meta http-equiv="refresh" content="0;url=${pageUrl}">
+
 </head>
 <body>
-<p>চাঁপাই নূর নিউজ</p>
-<a href="${pageUrl}">সংবাদটি পড়ুন</a>
+<h1>${pageTitle}</h1>
+<p>${pageDescription}</p>
+<img src="${pageImage}" alt="${pageTitle}">
+<a href="${pageUrl}">সম্পূর্ণ সংবাদ পড়ুন</a>
 </body>
 </html>`;
 
